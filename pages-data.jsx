@@ -205,38 +205,45 @@ function PyramidSVG({ fills, onRegion, alive }) {
     <svg viewBox="0 0 600 600" width="100%" height="100%" stroke={STROKE} strokeWidth={STROKE_W} strokeLinejoin="round" strokeLinecap="round">
       {/* sky */}
       <rect x="20" y="20" width="560" height="560" rx="28" {...reg(fills, onRegion, 'sky')} />
-      {/* sun */}
-      <g style={alive ? { animation: 'sun-pulse 2.2s ease-in-out infinite', transformOrigin: '460px 130px' } : null}>
-        <circle cx="460" cy="130" r="44" {...reg(fills, onRegion, 'sun')} />
+      <g style={alive ? { animation: 'sun-pulse 2.2s ease-in-out infinite', transformOrigin: '484px 110px' } : null}>
+      <circle cx="484" cy="110" r="44" {...reg(fills, onRegion, 'sun')} />
       </g>
-      {/* clouds */}
-      <path d="M 80 110 Q 80 90 102 90 Q 108 76 128 76 Q 148 76 152 90 Q 172 90 172 110 Z" {...reg(fills, onRegion, 'cloud')} />
-      {/* small background pyramids */}
-      <polygon points="120,420 230,210 340,420" {...reg(fills, onRegion, 'pyramid-small-l')} />
-      <polygon points="380,420 460,260 540,420" {...reg(fills, onRegion, 'pyramid-small-r')} />
-      {/* main great pyramid — two visible faces */}
-      <polygon points="260,460 300,150 540,460" {...reg(fills, onRegion, 'pyramid-shade')} />
-      <polygon points="60,460 300,150 300,460" {...reg(fills, onRegion, 'pyramid-light')} />
+      <path d="M 80 120 Q 80 98 104 98 Q 111 82 133 82 Q 155 82 160 98 Q 182 98 182 120 Z" {...reg(fills, onRegion, 'cloud')} />
+      {/* smaller pyramids behind */}
+      <path d="M 24 456 L 100 350 L 176 456 Z" {...reg(fills, onRegion, 'pyramid-small-l')} />
+      <path d="M 400 456 L 480 330 L 560 456 Z" {...reg(fills, onRegion, 'pyramid-small-r')} />
+      {/* the Great Pyramid: two faces and the lines of its stone blocks */}
+      <path d="M 290 144 L 340 464 L 512 456 Z" {...reg(fills, onRegion, 'pyramid-shade')} />
+      <path d="M 290 144 L 70 456 L 340 464 Z" {...reg(fills, onRegion, 'pyramid-light')} />
+      <path d="M 240 215 L 301 217 M 200 272 L 310 275 M 157 333 L 320 337 M 114 394 L 329 398 M 301 217 L 340 214 M 310 275 L 381 271 M 320 337 L 424 332 M 329 398 L 467 392" fill="none" strokeWidth="1.4" style={{ pointerEvents: 'none' }} />
       {/* sand */}
-      <path d="M 20 460 Q 200 442 300 460 Q 420 444 580 460 L 580 580 L 20 580 Z" {...reg(fills, onRegion, 'sand')} />
-      {/* sphinx body */}
-      <path d="M 70 510 Q 100 470 170 470 L 250 470 Q 270 470 270 490 L 270 560 L 70 560 Z" {...reg(fills, onRegion, 'sphinx-body')} />
-      {/* sphinx headdress */}
-      <path d="M 100 478 L 110 430 Q 130 410 170 410 Q 210 410 220 432 L 224 478 Z" {...reg(fills, onRegion, 'sphinx-head')} />
-      {/* sphinx face */}
-      <ellipse cx="162" cy="464" rx="32" ry="22" {...reg(fills, onRegion, 'sphinx-face')} />
-      <circle cx="152" cy="462" r="2.5" fill={STROKE} stroke="none" />
-      <circle cx="172" cy="462" r="2.5" fill={STROKE} stroke="none" />
-      <path d="M 154 475 Q 162 480 170 475" fill="none" stroke={STROKE} strokeWidth="2" />
+      <path d="M 20 452 Q 200 440 320 458 Q 440 442 580 454 L 580 552 Q 580 580 552 580 L 48 580 Q 20 580 20 552 Z" {...reg(fills, onRegion, 'sand')} />
       {/* palm tree */}
-      <path d="M 506 560 Q 510 460 522 380 Q 526 460 530 560 Z" {...reg(fills, onRegion, 'palm-trunk')} />
-      <path d="M 520 380 Q 480 360 446 380 Q 478 388 520 396 Z" {...reg(fills, onRegion, 'palm-leaf-l')} />
-      <path d="M 522 380 Q 564 358 596 380 Q 562 388 522 396 Z" {...reg(fills, onRegion, 'palm-leaf-r')} />
-      <path d="M 522 376 Q 510 340 504 308 Q 520 332 528 376 Z" {...reg(fills, onRegion, 'palm-leaf-u')} />
-      <path d="M 522 392 Q 496 416 484 440 Q 510 422 530 400 Z" {...reg(fills, onRegion, 'palm-leaf-d')} />
-      {/* cartouche */}
-      <rect x="300" y="510" width="120" height="48" rx="22" {...reg(fills, onRegion, 'cartouche')} />
-      <text x="360" y="542" textAnchor="middle" fontFamily="Fraunces, serif" fontSize="22" fontWeight="700" fill={STROKE} stroke="none" style={{ pointerEvents: 'none' }}>KHUFU</text>
+      <path d="M 504 548 Q 514 460 508 380 L 524 380 Q 530 460 532 548 Z" {...reg(fills, onRegion, 'palm-trunk')} />
+      <path d="M 509 410 L 526 406 M 511 436 L 528 432 M 511 462 L 530 458 M 509 488 L 531 484 M 507 514 L 532 510" fill="none" strokeWidth="1.6" style={{ pointerEvents: 'none' }} />
+      <path d="M 516 374 Q 474 378 450 424 Q 486 398 518 390 Z" {...reg(fills, onRegion, 'palm-leaf-d')} />
+      <path d="M 516 374 Q 552 380 566 424 Q 542 400 514 390 Z" {...reg(fills, onRegion, 'palm-leaf-dr')} />
+      <path d="M 516 372 Q 470 330 426 370 Q 472 364 516 386 Z" {...reg(fills, onRegion, 'palm-leaf-l')} />
+      <path d="M 516 372 Q 546 332 574 374 Q 546 366 516 386 Z" {...reg(fills, onRegion, 'palm-leaf-r')} />
+      <path d="M 514 376 Q 498 316 444 312 Q 490 336 508 380 Z" {...reg(fills, onRegion, 'palm-leaf-u')} />
+      <path d="M 518 376 Q 528 318 570 314 Q 540 338 524 380 Z" {...reg(fills, onRegion, 'palm-leaf-ur')} />
+      <path d="M 506 384 Q 498 402 510 406 Q 522 402 514 384 Z M 518 384 Q 512 404 524 408 Q 536 402 526 384 Z" {...reg(fills, onRegion, 'dates')} />
+      {/* ---- SPHINX: a lion lying down, with a pharaoh’s head ---- */}
+      <path d="M 158 562 L 150 500 Q 170 466 214 468 Q 280 470 312 484 Q 340 500 340 562 Z" {...reg(fills, onRegion, 'sphinx-body')} />
+      <path d="M 262 562 Q 252 508 296 502 Q 338 506 340 562 Z" {...reg(fills, onRegion, 'sphinx-haunch')} />
+      <path d="M 340 556 Q 366 556 362 530 Q 360 518 370 516 Q 380 522 374 540 Q 368 570 340 568 Z" {...reg(fills, onRegion, 'sphinx-tail')} />
+      <path d="M 104 476 L 160 476 L 172 540 L 92 540 Z" {...reg(fills, onRegion, 'sphinx-chest')} />
+      <path d="M 40 562 L 40 548 Q 42 534 58 534 L 178 534 Q 190 536 190 562 Z" {...reg(fills, onRegion, 'sphinx-paws')} />
+      <path d="M 40 549 L 188 549 M 50 536 L 50 548 M 62 534 L 62 548" fill="none" strokeWidth="1.6" style={{ pointerEvents: 'none' }} />
+      <path d="M 76 498 Q 78 416 98 402 Q 132 382 166 402 Q 186 416 188 498 Q 172 506 158 498 L 106 498 Q 92 506 76 498 Z" {...reg(fills, onRegion, 'sphinx-head')} />
+      <path d="M 84 446 L 104 450 M 80 464 L 106 466 M 78 482 L 106 482 M 180 446 L 160 450 M 184 464 L 158 466 M 186 482 L 158 482 M 104 414 Q 132 402 160 414" fill="none" strokeWidth="1.6" style={{ pointerEvents: 'none' }} />
+      <path d="M 104 422 Q 132 408 160 422 L 159 464 Q 152 486 132 490 Q 112 486 105 464 Z" {...reg(fills, onRegion, 'sphinx-face')} />
+      <circle cx="120" cy="443" r="2.8" fill={STROKE} stroke="none" style={{ pointerEvents: 'none' }} />
+      <circle cx="144" cy="443" r="2.8" fill={STROKE} stroke="none" style={{ pointerEvents: 'none' }} />
+      <path d="M 112 434 Q 120 430 127 434 M 137 434 Q 144 430 152 434 M 129 452 L 128 460 L 136 460 M 121 472 Q 132 478 143 472" fill="none" strokeWidth="2" style={{ pointerEvents: 'none' }} />
+      {/* Khufu’s name in a cartouche */}
+      <rect x="384" y="516" width="108" height="44" rx="21" {...reg(fills, onRegion, 'cartouche')} />
+      <text x="438" y="545" textAnchor="middle" fontFamily="Fraunces, serif" fontSize="21" fontWeight="800" fill={STROKE} stroke="none" style={{ pointerEvents: 'none' }}>KHUFU</text>
     </svg>
   );
 }
@@ -249,66 +256,59 @@ function LibertySVG({ fills, onRegion, alive }) {
     <svg viewBox="0 0 600 600" width="100%" height="100%" stroke={STROKE} strokeWidth={STROKE_W} strokeLinejoin="round" strokeLinecap="round">
       {/* sky */}
       <rect x="20" y="20" width="560" height="560" rx="28" {...reg(fills, onRegion, 'sky')} />
-      {/* small stars */}
-      <StarShape cx={500} cy={80} size={14} id="star-1" fills={fills} onRegion={onRegion} />
-      <StarShape cx={90} cy={110} size={12} id="star-2" fills={fills} onRegion={onRegion} />
-      {/* cloud */}
-      <path d="M 380 80 Q 380 60 400 60 Q 406 46 426 46 Q 446 46 450 60 Q 470 60 470 80 Z" {...reg(fills, onRegion, 'cloud')} />
-      {/* water */}
-      <path d="M 20 480 Q 80 470 140 480 Q 200 470 260 480 Q 320 470 380 480 Q 440 470 500 480 Q 560 470 580 480 L 580 580 L 20 580 Z" {...reg(fills, onRegion, 'water')} />
-      {/* boat */}
-      <path d="M 70 470 L 130 470 L 122 484 L 76 484 Z" {...reg(fills, onRegion, 'boat')} />
-      <line x1="98" y1="470" x2="98" y2="446" stroke={STROKE} strokeWidth="2" />
-      <path d="M 98 446 L 116 462 L 98 462 Z" fill={STROKE} stroke="none" />
-      {/* pedestal */}
-      <path d="M 230 480 L 370 480 L 360 380 L 240 380 Z" {...reg(fills, onRegion, 'pedestal')} />
-      <rect x="252" y="406" width="96" height="50" rx="3" {...reg(fills, onRegion, 'pedestal-plaque')} />
-      <text x="300" y="437" textAnchor="middle" fontFamily="Fraunces, serif" fontSize="18" fontWeight="800" fill={STROKE} stroke="none" style={{ pointerEvents: 'none' }}>MDCCLXXVI</text>
+      <StarShape cx={532} cy={66} size={14} id="star-1" fills={fills} onRegion={onRegion} />
+      <StarShape cx={74} cy={86} size={14} id="star-2" fills={fills} onRegion={onRegion} />
+      <path d="M 424 136 Q 424 114 448 114 Q 455 98 477 98 Q 499 98 504 114 Q 526 114 526 136 Z" {...reg(fills, onRegion, 'cloud')} />
+      <path d="M 20 494 Q 80 484 140 494 Q 200 484 260 494 Q 320 484 380 494 Q 440 484 500 494 Q 550 486 580 494 L 580 552 Q 580 580 552 580 L 48 580 Q 20 580 20 552 Z" {...reg(fills, onRegion, 'water')} />
+      {/* sailboat */}
+      <path d="M 88 424 L 88 486 L 132 486 Z" {...reg(fills, onRegion, 'boat-sail')} />
+      <path d="M 50 490 L 142 490 Q 134 512 120 512 L 72 512 Q 58 510 50 490 Z" {...reg(fills, onRegion, 'boat')} />
+      <path d="M 88 490 L 88 418" fill="none" strokeWidth="3" style={{ pointerEvents: 'none' }} />
+      {/* island and pedestal */}
+      <path d="M 176 500 L 424 500 L 446 520 L 154 520 Z" {...reg(fills, onRegion, 'island')} />
+      <path d="M 240 414 L 360 414 L 374 500 L 226 500 Z" {...reg(fills, onRegion, 'pedestal')} />
+      <rect x="230" y="398" width="140" height="18" rx="2" {...reg(fills, onRegion, 'pedestal-top')} />
+      <rect x="260" y="434" width="80" height="40" {...reg(fills, onRegion, 'pedestal-plaque')} />
+      <path d="M 276 434 L 276 474 M 292 434 L 292 474 M 308 434 L 308 474 M 324 434 L 324 474" fill="none" strokeWidth="1.6" style={{ pointerEvents: 'none' }} />
+      {/* torch, held high in her right hand (on our left) */}
+      <path d="M 189 74 L 207 74 L 203 148 L 193 148 Z" {...reg(fills, onRegion, 'torch-handle')} />
+      <path d="M 174 62 L 222 62 L 214 80 L 182 80 Z" {...reg(fills, onRegion, 'torch-cup')} />
+  <g style={alive ? { animation: 'flame-flicker 0.6s ease-in-out infinite', transformOrigin: '198px 62px' } : null}>
+      <path d="M 198 62 Q 174 56 184 38 Q 190 44 192 28 Q 200 34 206 28 Q 206 40 212 38 Q 222 56 198 62 Z" {...reg(fills, onRegion, 'flame')} />
+      </g>
+      <path d="M 280 208 Q 236 186 210 122 L 188 126 Q 200 202 262 240 Z" {...reg(fills, onRegion, 'arm-r')} />
+      <circle cx="198" cy="122" r="13" {...reg(fills, onRegion, 'hand-r')} />
+      <path d="M 189 118 L 207 118 M 188 125 L 208 125" fill="none" strokeWidth="1.4" style={{ pointerEvents: 'none' }} />
       {/* robe */}
-      <path d="M 220 380 Q 200 326 252 280 L 348 280 Q 400 326 380 380 Z" {...reg(fills, onRegion, 'robe-skirt')} />
-      <path d="M 252 280 Q 240 240 268 220 L 332 220 Q 360 240 348 280 Z" {...reg(fills, onRegion, 'robe-top')} />
-      {/* tablet (left arm holds it) */}
-      <g style={alive ? { animation: 'gentle-bob 3s ease-in-out infinite' } : null}>
-        <path d="M 188 296 L 252 268 L 252 332 L 188 360 Z" {...reg(fills, onRegion, 'tablet')} />
-        <line x1="200" y1="304" x2="244" y2="288" stroke={STROKE} strokeWidth="1.4" />
-        <line x1="200" y1="318" x2="244" y2="302" stroke={STROKE} strokeWidth="1.4" />
-        <line x1="200" y1="332" x2="244" y2="316" stroke={STROKE} strokeWidth="1.4" />
+      <path d="M 260 250 Q 246 320 240 398 L 360 398 Q 356 320 340 250 Z" {...reg(fills, onRegion, 'robe-skirt')} />
+      <path d="M 276 300 Q 264 350 262 394 M 296 282 Q 288 340 286 394 M 316 274 Q 312 340 312 394 M 334 270 Q 336 340 338 394" fill="none" strokeWidth="1.6" style={{ pointerEvents: 'none' }} />
+      <path d="M 260 252 Q 254 222 272 208 Q 300 196 328 208 Q 348 222 341 252 Q 300 270 260 252 Z" {...reg(fills, onRegion, 'robe-top')} />
+      <path d="M 322 204 L 344 220 Q 322 282 250 334 L 254 302 Q 296 262 322 204 Z" {...reg(fills, onRegion, 'robe-drape')} />
+      {/* tablet with the date of the Declaration of Independence */}
+      <path d="M 344 238 L 420 224 L 430 314 L 354 328 Z" {...reg(fills, onRegion, 'tablet')} />
+      <g transform="rotate(-10.5 387 276)" fill={STROKE} stroke="none" fontFamily="Fraunces, serif" fontSize="15" fontWeight="800" textAnchor="middle" style={{ pointerEvents: 'none' }}>
+        <text x="394" y="253">JULY</text>
+        <text x="394" y="271">IV</text>
+        <text x="394" y="289">MDCC</text>
+        <text x="394" y="307">LXXVI</text>
       </g>
-      {/* arm holding tablet */}
-      <path d="M 248 240 Q 232 252 226 286 L 246 296 Q 256 268 264 252 Z" {...reg(fills, onRegion, 'arm-l')} />
-      {/* torch arm (raised) */}
-      <g style={alive ? { animation: 'gentle-bob 2.6s ease-in-out infinite' } : null}>
-        <path d="M 332 220 L 358 156 L 384 132 L 396 142 L 372 168 L 354 232 Z" {...reg(fills, onRegion, 'arm-r')} />
-        {/* torch handle */}
-        <path d="M 372 132 L 408 92 L 422 102 L 386 142 Z" {...reg(fills, onRegion, 'torch-handle')} />
-        {/* flame */}
-        <g style={alive ? { animation: 'flame-flicker 0.6s ease-in-out infinite', transformOrigin: '414px 76px' } : null}>
-          <path d="M 414 96 Q 392 76 408 50 Q 416 64 420 64 Q 424 50 422 38 Q 438 62 432 86 Q 426 96 414 96 Z" {...reg(fills, onRegion, 'flame')} />
-        </g>
-      </g>
-      {/* face */}
-      <ellipse cx="300" cy="194" rx="32" ry="38" {...reg(fills, onRegion, 'face')} />
-      {/* hair */}
-      <path d="M 268 192 Q 268 160 300 156 Q 332 160 332 192 Q 318 178 300 178 Q 282 178 268 192 Z" {...reg(fills, onRegion, 'hair')} />
-      {/* face features */}
-      <circle cx="290" cy="196" r="2.4" fill={STROKE} stroke="none" />
-      <circle cx="310" cy="196" r="2.4" fill={STROKE} stroke="none" />
-      <path d="M 294 218 Q 300 222 306 218" fill="none" stroke={STROKE} strokeWidth="2" />
-      {/* crown — 7 points */}
-      <g>
-        {[0,1,2,3,4,5,6].map(i => {
-          const a = -Math.PI/2 + (i - 3) * 0.35;
-          const cx = 300 + Math.sin((i-3)*0.5) * 38;
-          const cy = 154 + Math.cos((i-3)*0.5) * -6;
-          const tx = cx + Math.cos(a) * 36;
-          const ty = cy + Math.sin(a) * 36;
-          const lx = cx + Math.cos(a + Math.PI/2) * 9;
-          const ly = cy + Math.sin(a + Math.PI/2) * 9;
-          const rx = cx - Math.cos(a + Math.PI/2) * 9;
-          const ry = cy - Math.sin(a + Math.PI/2) * 9;
-          return <polygon key={i} points={`${lx},${ly} ${tx},${ty} ${rx},${ry}`} {...reg(fills, onRegion, `crown-${i}`)} />;
-        })}
-      </g>
+      <path d="M 334 212 Q 362 236 360 290 L 372 318 Q 384 316 386 326 Q 380 340 358 334 Q 342 326 340 296 Q 342 264 328 250 Z" {...reg(fills, onRegion, 'arm-l')} />
+      {/* head and crown */}
+      <path d="M 288 180 L 312 180 L 316 208 Q 300 218 284 208 Z" {...reg(fills, onRegion, 'neck')} />
+      {[0, 1, 2, 3, 4, 5, 6].map(i => {
+        const a = (-90 + (i - 3) * 21) * Math.PI / 180, c = Math.cos(a), s = Math.sin(a);
+        const at = (r, side) => `${(300 + c * r - s * side).toFixed(1)},${(152 + s * r + c * side).toFixed(1)}`;
+        return <polygon key={i} points={`${at(28, -6)} ${at(68, 0)} ${at(28, 6)}`} {...reg(fills, onRegion, `crown-${i}`)} />;
+      })}
+      <path d="M 272 176 Q 262 120 300 118 Q 338 120 328 176 Q 300 196 272 176 Z" {...reg(fills, onRegion, 'hair')} />
+      <path d="M 278 148 Q 300 138 322 148 Q 326 174 312 188 Q 300 198 288 188 Q 274 174 278 148 Z" {...reg(fills, onRegion, 'face')} />
+      <path d="M 268 142 Q 300 118 332 142 L 329 126 Q 300 102 271 126 Z" {...reg(fills, onRegion, 'crown-band')} />
+      <circle cx="291" cy="161" r="2.4" fill={STROKE} stroke="none" style={{ pointerEvents: 'none' }} />
+      <circle cx="309" cy="161" r="2.4" fill={STROKE} stroke="none" style={{ pointerEvents: 'none' }} />
+      <path d="M 285 153 L 296 153 M 304 153 L 315 153 M 300 162 L 297 173 L 302 173 M 293 182 L 307 182" fill="none" strokeWidth="1.8" style={{ pointerEvents: 'none' }} />
+      {/* banner */}
+      <rect x="180" y="530" width="240" height="38" rx="6" {...reg(fills, onRegion, 'banner')} />
+      <text x="300" y="556" textAnchor="middle" fontFamily="Fraunces, serif" fontSize="20" fontWeight="800" fill={STROKE} stroke="none" style={{ pointerEvents: 'none' }}>NEW YORK · 1886</text>
     </svg>
   );
 }
@@ -497,7 +497,7 @@ const PAGES_DATA = [
     readingLevel: { lexile: 580, gradeBand: '2–3', guidedReading: 'K', wordCount: 24, complexity: 'Easy' },
     keyVocab: ['pyramid', 'pharaoh', 'desert', 'peak'],
     standards: ['RI.2.4', 'RI.2.1', 'RI.3.7'],
-    regions: ['sky','sun','cloud','pyramid-small-l','pyramid-small-r','pyramid-shade','pyramid-light','sand','sphinx-body','sphinx-head','sphinx-face','palm-trunk','palm-leaf-l','palm-leaf-r','palm-leaf-u','palm-leaf-d','cartouche'],
+    regions: ['sky','sun','cloud','pyramid-small-l','pyramid-small-r','pyramid-shade','pyramid-light','sand','palm-trunk','palm-leaf-d','palm-leaf-dr','palm-leaf-l','palm-leaf-r','palm-leaf-u','palm-leaf-ur','dates','sphinx-body','sphinx-haunch','sphinx-tail','sphinx-chest','sphinx-paws','sphinx-head','sphinx-face','cartouche'],
     quest: {
       heading: 'A Pharaoh\u2019s Riddle',
       author: 'Ancient Egypt · c. 2560 BC',
@@ -531,7 +531,7 @@ const PAGES_DATA = [
     readingLevel: { lexile: 740, gradeBand: '3–4', guidedReading: 'N', wordCount: 16, complexity: 'Moderate' },
     keyVocab: ['huddled', 'masses', 'yearning', 'colossus'],
     standards: ['RL.3.4', 'RL.4.1', 'SL.3.2', 'L.4.4'],
-    regions: ['sky','star-1','star-2','cloud','water','boat','pedestal','pedestal-plaque','robe-skirt','robe-top','tablet','arm-l','arm-r','torch-handle','flame','face','hair','crown-0','crown-1','crown-2','crown-3','crown-4','crown-5','crown-6'],
+    regions: ['sky','star-1','star-2','cloud','water','boat-sail','boat','island','pedestal','pedestal-top','pedestal-plaque','torch-handle','torch-cup','flame','arm-r','hand-r','robe-skirt','robe-top','robe-drape','tablet','arm-l','neck','crown-0','crown-1','crown-2','crown-3','crown-4','crown-5','crown-6','hair','face','crown-band','banner'],
     quest: {
       heading: '"The New Colossus"',
       author: 'Emma Lazarus · 1883',

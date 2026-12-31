@@ -320,12 +320,13 @@ for (const v of VARIANTS) {
       await setHidden(true);
       await page.waitForTimeout(300);
       const t1 = (await progress(page, ID)).timeMs || 0;
-      await page.waitForTimeout(1500);
+      // An hour passes while hidden (a pretend clock, so a slow computer can't fail this)
+      await page.evaluate(() => { const now = Date.now; Date.now = () => now() + 3600000; });
       await setHidden(false);
       await clickText(page, /Library$/);
       await page.waitForTimeout(300);
       const t2 = (await progress(page, ID)).timeMs || 0;
-      assert.ok(t1 > 0 && t2 - t1 < 500, `hidden time not counted (+${t2 - t1}ms)`);
+      assert.ok(t1 > 0 && t2 - t1 < 60000, `hidden time not counted (+${t2 - t1}ms)`);
 
       // Grown-ups dashboard: solve the gate, see the completed page
       await openDashboard(page);

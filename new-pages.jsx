@@ -11,63 +11,73 @@ function ApolloSVG({ fills, onRegion, alive }) {
     <svg viewBox="0 0 600 600" width="100%" height="100%" stroke={STROKE} strokeWidth={STROKE_W} strokeLinejoin="round" strokeLinecap="round">
       {/* black space background */}
       <rect x="20" y="20" width="560" height="560" rx="28" {...reg(fills, onRegion, 'space')} />
-      {/* stars */}
       <g style={alive ? { animation: 'twinkle 1.6s ease-in-out infinite' } : null}>
-        <StarShape cx={90}  cy={70}  size={10} id="star-1" fills={fills} onRegion={onRegion} />
-        <StarShape cx={510} cy={90}  size={9}  id="star-2" fills={fills} onRegion={onRegion} />
-        <StarShape cx={460} cy={180} size={7}  id="star-3" fills={fills} onRegion={onRegion} />
-        <StarShape cx={140} cy={150} size={7}  id="star-4" fills={fills} onRegion={onRegion} />
-        <StarShape cx={60}  cy={260} size={6}  id="star-5" fills={fills} onRegion={onRegion} />
+      <StarShape cx={80} cy={76} size={13} id="star-1" fills={fills} onRegion={onRegion} />
+      <StarShape cx={400} cy={66} size={12} id="star-2" fills={fills} onRegion={onRegion} />
+      <StarShape cx={330} cy={140} size={11} id="star-3" fills={fills} onRegion={onRegion} />
+      <StarShape cx={190} cy={130} size={11} id="star-4" fills={fills} onRegion={onRegion} />
+      <StarShape cx={250} cy={62} size={11} id="star-5" fills={fills} onRegion={onRegion} />
       </g>
-      {/* earth in distance */}
+      {/* Earth, far away */}
       <g style={alive ? { animation: 'gentle-bob 4s ease-in-out infinite' } : null}>
-        <circle cx="500" cy="200" r="48" {...reg(fills, onRegion, 'earth-sea')} />
-        <path d="M 466 184 Q 480 178 488 192 L 484 214 Q 472 220 462 210 Z" {...reg(fills, onRegion, 'earth-land-1')} />
-        <path d="M 512 224 Q 530 226 532 240 L 520 246 Q 506 240 504 230 Z" {...reg(fills, onRegion, 'earth-land-2')} />
+      <circle cx="505" cy="106" r="46" {...reg(fills, onRegion, 'earth-sea')} />
+      <path d="M 470 92 Q 480 72 500 74 Q 510 84 502 96 Q 506 112 490 120 Q 474 112 470 92 Z" {...reg(fills, onRegion, 'earth-land-1')} />
+      <path d="M 516 116 Q 530 106 536 118 Q 534 134 520 140 Q 510 130 516 116 Z" {...reg(fills, onRegion, 'earth-land-2')} />
       </g>
-      {/* moon surface */}
-      <path d="M 20 460 Q 300 380 580 460 L 580 580 L 20 580 Z" {...reg(fills, onRegion, 'moon-ground')} />
-      {/* craters */}
-      <ellipse cx="120" cy="490" rx="22" ry="8" {...reg(fills, onRegion, 'crater-1')} />
-      <ellipse cx="460" cy="500" rx="32" ry="10" {...reg(fills, onRegion, 'crater-2')} />
-      <ellipse cx="260" cy="522" rx="14" ry="5" {...reg(fills, onRegion, 'crater-3')} />
-      {/* boot print */}
-      <ellipse cx="200" cy="478" rx="10" ry="5" {...reg(fills, onRegion, 'bootprint')} />
-      {/* lunar lander */}
-      <g transform="translate(400, 300)">
-        <polygon points="-50,80 50,80 70,40 50,0 -50,0 -70,40" {...reg(fills, onRegion, 'lander-base')} />
-        <polygon points="-30,0 30,0 36,-44 -36,-44" {...reg(fills, onRegion, 'lander-top')} />
-        <rect x="-10" y="-32" width="20" height="20" {...reg(fills, onRegion, 'lander-window')} />
-        <line x1="0" y1="-44" x2="0" y2="-78" stroke={STROKE} strokeWidth="2" />
-        <circle cx="0" cy="-82" r="6" {...reg(fills, onRegion, 'lander-antenna')} />
-        <path d="M -50 80 L -78 128 L -88 128 L -64 76 Z" {...reg(fills, onRegion, 'lander-leg-l')} />
-        <path d="M  50 80 L  78 128 L  88 128 L  64 76 Z" {...reg(fills, onRegion, 'lander-leg-r')} />
-        <ellipse cx="-83" cy="130" rx="14" ry="5" {...reg(fills, onRegion, 'lander-pad-l')} />
-        <ellipse cx=" 83" cy="130" rx="14" ry="5" {...reg(fills, onRegion, 'lander-pad-r')} />
+      {/* Moon */}
+      <path d="M 20 440 Q 300 400 580 440 L 580 552 Q 580 580 552 580 L 48 580 Q 20 580 20 552 Z" {...reg(fills, onRegion, 'moon-ground')} />
+      <ellipse cx="76" cy="540" rx="30" ry="10" {...reg(fills, onRegion, 'crater-1')} />
+      <ellipse cx="514" cy="532" rx="36" ry="11" {...reg(fills, onRegion, 'crater-2')} />
+      <ellipse cx="330" cy="496" rx="24" ry="8" {...reg(fills, onRegion, 'crater-3')} />
+      <ellipse cx="226" cy="500" rx="9" ry="15" {...reg(fills, onRegion, 'bootprint')} />
+      <path d="M 219 493 L 233 493 M 218 500 L 234 500 M 219 507 L 233 507" fill="none" strokeWidth="1.6" style={{ pointerEvents: 'none' }} />
+      {/* lunar lander, with the ladder on its front leg */}
+      <g transform="translate(446, 404)">
+      <path d="M -72 -34 L -112 52 L -98 52 L -58 -4 Z" {...reg(fills, onRegion, 'lander-leg-l')} />
+      <path d="M 72 -34 L 112 52 L 98 52 L 58 -4 Z" {...reg(fills, onRegion, 'lander-leg-r')} />
+      <ellipse cx="-105" cy="56" rx="19" ry="7" {...reg(fills, onRegion, 'lander-pad-l')} />
+      <ellipse cx="105" cy="56" rx="19" ry="7" {...reg(fills, onRegion, 'lander-pad-r')} />
+      <path d="M -18 0 L 18 0 L 32 26 L -32 26 Z" {...reg(fills, onRegion, 'lander-engine')} />
+      <path d="M -70 0 L 70 0 L 80 -14 L 80 -44 L 66 -58 L -66 -58 L -80 -44 L -80 -14 Z" {...reg(fills, onRegion, 'lander-base')} />
+      <path d="M -46 -58 L -58 -86 L -44 -122 L -18 -138 L 18 -138 L 44 -122 L 58 -86 L 46 -58 Z" {...reg(fills, onRegion, 'lander-top')} />
+      <path d="M -30 -58 L -30 0 M 30 -58 L 30 0" fill="none" strokeWidth="1.6" style={{ pointerEvents: 'none' }} />
+      <path d="M -36 -112 L -10 -112 L -18 -90 Z" {...reg(fills, onRegion, 'lander-window')} />
+      <path d="M 36 -112 L 10 -112 L 18 -90 Z" {...reg(fills, onRegion, 'lander-window-r')} />
+      <rect x="-13" y="-84" width="26" height="26" rx="3" {...reg(fills, onRegion, 'lander-hatch')} />
+      <rect x="-11" y="-58" width="22" height="108" {...reg(fills, onRegion, 'lander-ladder')} />
+      <path d="M -11 -40 L 11 -40 M -11 -22 L 11 -22 M -11 -4 L 11 -4 M -11 14 L 11 14 M -11 32 L 11 32" fill="none" strokeWidth="1.6" style={{ pointerEvents: 'none' }} />
+      <ellipse cx="0" cy="56" rx="19" ry="7" {...reg(fills, onRegion, 'lander-pad-front')} />
+      <path d="M 0 -138 L 0 -156" fill="none" strokeWidth="3" style={{ pointerEvents: 'none' }} />
+      <circle cx="0" cy="-165" r="9" {...reg(fills, onRegion, 'lander-antenna')} />
       </g>
+      {/* US flag, on a pole with a bar along the top because there is no wind on the Moon */}
+      <path d="M 262 462 L 262 246 L 354 246" fill="none" strokeWidth="4" style={{ pointerEvents: 'none' }} />
+      <rect x="264" y="248" width="90" height="58" {...reg(fills, onRegion, 'flag-fabric')} />
+      <path d="M 264 256.3 L 354 256.3 M 264 264.6 L 354 264.6 M 264 272.9 L 354 272.9 M 264 281.2 L 354 281.2 M 264 289.5 L 354 289.5 M 264 297.8 L 354 297.8" fill="none" strokeWidth="1.2" style={{ pointerEvents: 'none' }} />
+      <rect x="264" y="248" width="38" height="33" {...reg(fills, onRegion, 'flag-canton')} />
       {/* astronaut */}
-      <g transform="translate(180, 340)">
-        <ellipse cx="0" cy="40" rx="32" ry="50" {...reg(fills, onRegion, 'astro-suit')} />
-        <circle cx="0" cy="-10" r="26" {...reg(fills, onRegion, 'astro-helmet')} />
-        {/* visor */}
-        <path d="M -16 -16 Q 0 -28 16 -16 Q 18 -2 0 4 Q -18 -2 -16 -16 Z" fill="#1A1A22" stroke="none" />
-        <path d="M -10 -18 Q -4 -22 0 -20" stroke="#FFC857" strokeWidth="2" fill="none" />
-        <path d="M -28 20 Q -50 30 -52 56 L -42 60 Q -32 40 -22 36 Z" {...reg(fills, onRegion, 'astro-arm-l')} />
-        <path d="M  28 20 Q  50 12  56 -10 L 46 -14 Q 34 8 22 20 Z" {...reg(fills, onRegion, 'astro-arm-r')} />
-        <rect x="-22" y="14" width="14" height="36" rx="2" {...reg(fills, onRegion, 'astro-pack')} />
-      </g>
-      {/* US flag */}
-      <g style={alive ? { animation: 'wave-flag 2s ease-in-out infinite', transformOrigin: '270px 380px' } : null}>
-        <line x1="270" y1="280" x2="270" y2="462" stroke={STROKE} strokeWidth="3" />
-        <rect x="270" y="280" width="80" height="50" {...reg(fills, onRegion, 'flag-fabric')} />
-        <rect x="270" y="280" width="34" height="22" {...reg(fills, onRegion, 'flag-canton')} />
-        <line x1="270" y1="295" x2="350" y2="295" stroke={STROKE} strokeWidth="1.4" />
-        <line x1="270" y1="310" x2="350" y2="310" stroke={STROKE} strokeWidth="1.4" />
-        <line x1="270" y1="325" x2="350" y2="325" stroke={STROKE} strokeWidth="1.4" />
+      <g transform="translate(132, 506)">
+      <rect x="-42" y="-174" width="84" height="84" rx="12" {...reg(fills, onRegion, 'astro-pack')} />
+      <path d="M -3 -88 L -36 -88 L -40 -18 L -6 -18 Z" {...reg(fills, onRegion, 'astro-leg-l')} />
+      <path d="M 3 -88 L 36 -88 L 40 -18 L 6 -18 Z" {...reg(fills, onRegion, 'astro-leg-r')} />
+      <path d="M -44 -20 L -4 -20 L -4 0 L -50 0 Q -53 -14 -44 -20 Z" {...reg(fills, onRegion, 'astro-boot-l')} />
+      <path d="M 44 -20 L 4 -20 L 4 0 L 50 0 Q 53 -14 44 -20 Z" {...reg(fills, onRegion, 'astro-boot-r')} />
+      <path d="M -32 -164 Q -64 -152 -64 -104 L -62 -86 L -40 -86 L -40 -106 Q -40 -126 -30 -134 Z" {...reg(fills, onRegion, 'astro-arm-l')} />
+      <path d="M 32 -164 Q 56 -152 68 -176 L 80 -198 L 98 -188 L 86 -160 Q 66 -122 32 -130 Z" {...reg(fills, onRegion, 'astro-arm-r')} />
+      <circle cx="-51" cy="-78" r="12" {...reg(fills, onRegion, 'astro-glove-l')} />
+      <circle cx="93" cy="-202" r="13" {...reg(fills, onRegion, 'astro-glove-r')} />
+      <path d="M -34 -166 Q 0 -178 34 -166 L 37 -84 Q 0 -74 -37 -84 Z" {...reg(fills, onRegion, 'astro-suit')} />
+      <path d="M -36 -98 Q 0 -88 36 -98 M -38 -44 L -6 -44 M 6 -44 L 38 -44 M -62 -100 L -40 -100" fill="none" strokeWidth="1.6" style={{ pointerEvents: 'none' }} />
+      <rect x="-17" y="-146" width="34" height="26" rx="4" {...reg(fills, onRegion, 'astro-chest')} />
+      <circle cx="-7" cy="-133" r="2.4" fill={STROKE} stroke="none" style={{ pointerEvents: 'none' }} />
+      <circle cx="7" cy="-133" r="2.4" fill={STROKE} stroke="none" style={{ pointerEvents: 'none' }} />
+      <circle cx="0" cy="-198" r="34" {...reg(fills, onRegion, 'astro-helmet')} />
+      <rect x="-23" y="-214" width="46" height="32" rx="15" {...reg(fills, onRegion, 'astro-visor')} />
+      <path d="M -13 -204 Q -6 -209 2 -208" fill="none" strokeWidth="2.4" style={{ pointerEvents: 'none' }} />
       </g>
       {/* banner */}
-      <rect x="180" y="522" width="240" height="40" rx="6" {...reg(fills, onRegion, 'banner')} />
-      <text x="300" y="548" textAnchor="middle" fontFamily="Fraunces, serif" fontSize="20" fontWeight="800" fill={STROKE} stroke="none" style={{ pointerEvents: 'none' }}>APOLLO 11 · JULY 1969</text>
+      <rect x="165" y="530" width="270" height="38" rx="6" {...reg(fills, onRegion, 'banner')} />
+      <text x="300" y="556" textAnchor="middle" fontFamily="Fraunces, serif" fontSize="20" fontWeight="800" fill={STROKE} stroke="none" style={{ pointerEvents: 'none' }}>APOLLO 11 · JULY 1969</text>
     </svg>
   );
 }
@@ -263,7 +273,7 @@ const NEW_PAGES = [
     bgPreview: '#1A1A2E',
     fact: "Astronauts Neil Armstrong and Buzz Aldrin were the first people to walk on the Moon — 238,000 miles from home.",
     Component: ApolloSVG,
-    regions: ['space','star-1','star-2','star-3','star-4','star-5','earth-sea','earth-land-1','earth-land-2','moon-ground','crater-1','crater-2','crater-3','bootprint','lander-base','lander-top','lander-window','lander-antenna','lander-leg-l','lander-leg-r','lander-pad-l','lander-pad-r','astro-suit','astro-helmet','astro-arm-l','astro-arm-r','astro-pack','flag-fabric','flag-canton','banner'],
+    regions: ['space','star-1','star-2','star-3','star-4','star-5','earth-sea','earth-land-1','earth-land-2','moon-ground','crater-1','crater-2','crater-3','bootprint','lander-leg-l','lander-leg-r','lander-pad-l','lander-pad-r','lander-engine','lander-base','lander-top','lander-window','lander-window-r','lander-hatch','lander-ladder','lander-pad-front','lander-antenna','flag-fabric','flag-canton','astro-pack','astro-leg-l','astro-leg-r','astro-boot-l','astro-boot-r','astro-arm-l','astro-arm-r','astro-glove-l','astro-glove-r','astro-suit','astro-chest','astro-helmet','astro-visor','banner'],
     readingLevel: { lexile: 760, gradeBand: '3–4', guidedReading: 'N', wordCount: 16, complexity: 'Moderate' },
     keyVocab: ['leap', 'mankind', 'module', 'tranquility'],
     standards: ['RI.3.1', 'RI.3.7', 'SL.3.2', 'L.3.4'],
