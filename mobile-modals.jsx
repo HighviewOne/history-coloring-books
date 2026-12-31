@@ -64,6 +64,7 @@ function MobileCelebration({ page, fills, strokes, tweaks, onClose, onLibrary, o
   const [stage, setStage] = useStateMMod(0);
   const [sheetIn, setSheetIn] = useStateMMod(false);
   const anim = tweaks.animation_style || 'alive';
+  const sideways = useSidewaysPhone();
   const dialog = useDialog(onClose);
 
   useEffectMMod(() => {
@@ -125,9 +126,12 @@ function MobileCelebration({ page, fills, strokes, tweaks, onClose, onLibrary, o
           </h2>
         </div>
 
+        {/* Picture, then sticker + buttons: stacked, or side by side on a sideways phone */}
+        <div style={sideways ? { display: 'flex', gap: 16, alignItems: 'flex-start' } : { display: 'contents' }}>
         {/* Colored preview */}
         <div style={{
           position: 'relative',
+          ...(sideways ? { width: '60vh', flexShrink: 0 } : {}),
           aspectRatio: '1 / 1',
           background: page.bgPreview,
           border: '2px solid var(--ink)',
@@ -146,6 +150,7 @@ function MobileCelebration({ page, fills, strokes, tweaks, onClose, onLibrary, o
           {anim !== 'confetti' && <MSparkles count={anim === 'mini-scene' ? 18 : 12} />}
         </div>
 
+        <div style={sideways ? { flex: 1, minWidth: 0 } : { display: 'contents' }}>
         {/* Sticker reveal */}
         <div style={{
           padding: 12,
@@ -217,6 +222,8 @@ function MobileCelebration({ page, fills, strokes, tweaks, onClose, onLibrary, o
             boxShadow: '2px 2px 0 var(--ink)',
             fontFamily: 'var(--font-display)', fontWeight: 700, fontSize: 12,
           }}>Back to Library</button>
+        </div>
+        </div>
         </div>
       </div>
     </div>
@@ -309,6 +316,7 @@ function MobileSpeechGame({ page, tweaks, onClose, onSolved, onQuestEvent }) {
   const { quest, picks, focusIdx, wrongIdx, solved, isReading, currentBlank, usedWords } = w;
   const dialog = useDialog(() => { w.stopSpeech(); onClose(); });
   const [sheetIn, setSheetIn] = useStateMMod(false);
+  const sideways = useSidewaysPhone();
 
   useEffectMMod(() => { const t = setTimeout(() => setSheetIn(true), 30); return () => clearTimeout(t); }, []);
 
@@ -383,6 +391,8 @@ function MobileSpeechGame({ page, tweaks, onClose, onSolved, onQuestEvent }) {
           }}>✕</button>
         </div>
 
+        {/* Speech, then word choices: stacked, or side by side on a sideways phone */}
+        <div style={sideways ? { flex: 1, minHeight: 0, display: 'flex', gap: 12 } : { display: 'contents' }}>
         {/* Speech body — scroll area */}
         <div style={{ flex: 1, overflowY: 'auto', WebkitOverflowScrolling: 'touch', minHeight: 0 }}>
           <div style={{
@@ -404,6 +414,7 @@ function MobileSpeechGame({ page, tweaks, onClose, onSolved, onQuestEvent }) {
           </div>
         </div>
 
+        <div style={sideways ? { width: '42%', flexShrink: 0, overflowY: 'auto', paddingRight: 3 } : { display: 'contents' }}>
         {/* Score dots + hint */}
         <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexShrink: 0, padding: '4px 0 8px' }}>
           <span style={{ display: 'flex', gap: 4 }}>
@@ -471,6 +482,8 @@ function MobileSpeechGame({ page, tweaks, onClose, onSolved, onQuestEvent }) {
             animation: 'pop 480ms ease-out',
           }}>🎉 Junior Historian unlocked!</div>
         )}
+        </div>
+        </div>
       </div>
     </div>
   );
