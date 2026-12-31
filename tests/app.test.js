@@ -803,6 +803,58 @@ test('printed report: one page, even with everything finished', async () => {
   await ctx.close();
 });
 
+test('assigned link: copied from the dashboard, opens that picture on each kind of screen', async () => {
+  const a = await openApp('History Coloring Books.html', {}, { permissions: ['clipboard-read', 'clipboard-write'] });
+  await openDashboard(a.page);
+  await a.page.evaluate(() => document.querySelector('button[aria-label="Copy link to The Liberty Bell"]').click());
+  await a.page.waitForFunction(() => /✓ Copied/.test(document.body.innerText));
+  const link = await a.page.evaluate(() => navigator.clipboard.readText());
+  assert.equal(link, base + '?page=liberty-bell');
+  // Copying refused: the link is shown, selected, to copy by hand
+  await a.page.evaluate(() => { navigator.clipboard.writeText = () => Promise.reject(new Error('no')); document.querySelector('button[aria-label="Copy link to President Lincoln"]').click(); });
+  await a.page.waitForSelector('input[aria-label="Link to President Lincoln"]');
+  assert.equal(await a.page.evaluate(() => getSelection().toString() || document.activeElement.value), base + '?page=lincoln');
+  assert.deepEqual(a.errors, []);
+  await a.ctx.close();
+
+  for (const [size, opts, file] of [
+    ['computer', {}, 'History Coloring Books.html'],
+    ['tablet', { viewport: { width: 768, height: 1024 }, hasTouch: true }, 'History Coloring Books.html'],
+    ['phone', { viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true }, 'History Coloring Books Mobile.html'],
+    ['sideways phone', { viewport: { width: 844, height: 390 }, hasTouch: true, isMobile: true }, 'History Coloring Books Mobile.html'],
+  ]) {
+    const { ctx, page, errors } = await openApp('index.html', {}, opts);
+    await page.goto(link);
+    await page.waitForSelector('[data-region="yoke"][tabindex]');
+    const address = () => decodeURIComponent(page.url().slice(base.length));
+    assert.equal(address(), file + '?page=liberty-bell', size);
+    assert.equal((await progress(page, 'liberty-bell')).opens, 1, `${size}: counted as opened once`);
+    // Reloading stays on the picture and keeps the coloring; leaving it clears the address
+    await fillRegion(page, 'Sky', 'body');
+    await page.reload();
+    await page.waitForSelector('[data-region="yoke"][tabindex]');
+    assert.equal((await progress(page, 'liberty-bell')).fills.body, '#4361EE', `${size}: coloring kept`);
+    await page.evaluate(() => [...document.querySelectorAll('button')].find(b => /library/i.test(b.innerText + (b.getAttribute('aria-label') || ''))).click());
+    await page.waitForFunction(() => document.querySelectorAll('svg').length > 20);
+    assert.equal(address(), file, `${size}: address cleared`);
+    assert.deepEqual(errors, []);
+    await ctx.close();
+  }
+});
+
+test('assigned link: a wrong page name opens the library with a friendly note', async () => {
+  for (const html of ['History Coloring Books.html', 'History Coloring Books Mobile.html']) {
+    const { ctx, page, errors } = await openApp(html + '?page=no-such-page');
+    assert.match(await bodyText(page), /doesn't match a picture/);
+    await openLibertyBell(page);
+    await page.evaluate(() => [...document.querySelectorAll('button')].find(b => /library/i.test(b.innerText + (b.getAttribute('aria-label') || ''))).click());
+    await page.waitForFunction(() => document.querySelectorAll('svg').length > 20);
+    assert.doesNotMatch(await bodyText(page), /doesn't match a picture/);
+    assert.deepEqual(errors, []);
+    await ctx.close();
+  }
+});
+
 test('installable: manifest and icons load, and React comes from this site', async () => {
   const { ctx, page, errors } = await openApp('index.html');
   const res = await page.evaluate(async () => {
@@ -837,6 +889,8 @@ test('offline: after one visit, the start page and both versions work with no co
     await page.goto(base + encodeURI(html));
     await page.waitForFunction(() => document.querySelectorAll('svg').length > 20, null, { timeout: 15000 });
   }
+  await page.goto(base + '?page=liberty-bell');
+  await page.waitForSelector('[data-region="yoke"][tabindex]', { timeout: 15000 }); // an assigned link works offline too
   await page.goto(base);
   assert.match(await bodyText(page), /Coloring/i);
   // An unknown page in the app falls back to the start page instead of the browser's offline error.

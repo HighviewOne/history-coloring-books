@@ -41,6 +41,8 @@ CI must be green.
   jumps to the corner. `gentle-bob` uses `translate` for this reason (a test checks every page).
 - `page-frame.jsx` wraps every page's art: it clips to the rounded frame and draws the outline on top, so ground and sky
   can be plain rectangles. It must load after all page files. It covers `PAGES_DATA` only, not direct uses like `<MLKSVG>`.
+- Assigned links: `/?page=<id>` → `index.html` picks phone or desktop → `useAssignedPage` opens the page. Page ids are now
+  public addresses (and progress keys): never rename one. `?page=` is dropped from the address when the child leaves the page.
 - Printing: `PrintReport` is a portal on `<body>`, and print CSS hides `#root`. It must fit one page with all 62
   pages finished (a test prints it). The app saves on leaving, so seed test progress from `index.html`, not the app.
 - Word Quest scores use `quest.first` (first answer per blank); `correct`/`wrong` count every tap, replays included.

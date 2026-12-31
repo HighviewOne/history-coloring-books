@@ -13,9 +13,10 @@ function MobileApp() {
     auto_narrate: true,
   });
 
-  const [screen, setScreen] = useStateMApp('library');
-  const [activeId, setActiveId] = useStateMApp(null);
   const [progressMap, progress, saveFailed] = useProgressStore();
+  const { assignedId, badLink, clearLink } = useAssignedPage(progress.markOpened);
+  const [screen, setScreen] = useStateMApp(assignedId ? 'color' : 'library');
+  const [activeId, setActiveId] = useStateMApp(assignedId);
 
   useEffectMApp(() => { applyTheme(tweaks.theme); }, [tweaks.theme]);
   useAudioTweaks(tweaks);
@@ -25,6 +26,7 @@ function MobileApp() {
   useTimeOnTask(screen === 'color', activeId, progress.addTime);
 
   const handleOpen = (id) => {
+    clearLink();
     setActiveId(id);
     setScreen('color');
     progress.markOpened(id);
@@ -34,7 +36,7 @@ function MobileApp() {
     progress.markComplete(id);
     setScreen('celebrate');
   };
-  const goLibrary = () => { setScreen('library'); setActiveId(null); };
+  const goLibrary = () => { clearLink(); setScreen('library'); setActiveId(null); };
 
   return (
     <div style={{
@@ -56,6 +58,8 @@ function MobileApp() {
           Progress isn't saving — this browser's storage is full or turned off (private browsing). Clearing brush strokes on a page frees up space.
         </div>
       )}
+
+      {badLink && screen === 'library' && <BadLinkNotice />}
 
       {screen === 'library' && (
         <MobileLibraryScreen progressMap={progressMap} onOpen={handleOpen}

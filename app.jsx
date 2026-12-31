@@ -13,9 +13,10 @@ function App() {
     age_density: 'mid',
   });
 
-  const [screen, setScreen] = useStateApp('library'); // 'library' | 'color' | 'celebrate' | 'quest' | 'dashboard'
-  const [activeId, setActiveId] = useStateApp(null);
   const [progressMap, progress, saveFailed] = useProgressStore();
+  const { assignedId, badLink, clearLink } = useAssignedPage(progress.markOpened);
+  const [screen, setScreen] = useStateApp(assignedId ? 'color' : 'library'); // 'library' | 'color' | 'celebrate' | 'quest' | 'dashboard'
+  const [activeId, setActiveId] = useStateApp(assignedId);
 
   useEffectApp(() => { applyTheme(tweaks.theme); }, [tweaks.theme]);
   useAudioTweaks(tweaks);
@@ -50,6 +51,7 @@ function App() {
   useTimeOnTask(screen === 'color', activeId, progress.addTime);
 
   const handleOpen = (id) => {
+    clearLink();
     setActiveId(id);
     setScreen('color');
     progress.markOpened(id);
@@ -65,7 +67,7 @@ function App() {
     setScreen('celebrate');
   };
 
-  const goLibrary = () => { setScreen('library'); setActiveId(null); };
+  const goLibrary = () => { clearLink(); setScreen('library'); setActiveId(null); };
 
   // Cycle helpers for radio tweaks
   const themeOptions = [
@@ -98,6 +100,8 @@ function App() {
       )}
 
       {/* Screen stack */}
+      {badLink && screen === 'library' && <BadLinkNotice />}
+
       {screen === 'library' && (
         <LibraryScreen progressMap={progressMap} onOpen={handleOpen} onGrownUps={() => setScreen('dashboard')} />
       )}
