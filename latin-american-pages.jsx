@@ -1,7 +1,7 @@
 // =================================================================
 // Latin & South American history coloring pages — 4 additions:
 //   • Machu Picchu (Inca, c. 1450)
-//   • The Aztec Sun Stone (1479)
+//   • The Aztec Sun Stone (early 1500s)
 //   • The Mayan Pyramid at Chichén Itzá
 //   • Christ the Redeemer, Rio de Janeiro (1931)
 // =================================================================
@@ -108,7 +108,7 @@ function MachuPicchuSVG({ fills, onRegion, alive }) {
   );
 }
 
-// ----- 28. AZTEC SUN STONE — 1479 -----
+// ----- 28. AZTEC SUN STONE — early 1500s -----
 function AztecSunStoneSVG({ fills, onRegion, alive }) {
   const cx = 300, cy = 296;
   return (
@@ -214,7 +214,7 @@ function AztecSunStoneSVG({ fills, onRegion, alive }) {
 
       {/* banner */}
       <rect x="160" y="540" width="280" height="36" rx="6" {...reg(fills, onRegion, 'banner')} />
-      <text x="300" y="564" textAnchor="middle" fontFamily="Fraunces, serif" fontSize="18" fontWeight="800" fill={STROKE} stroke="none" style={{ pointerEvents: 'none' }}>AZTEC SUN STONE · 1479</text>
+      <text x="300" y="564" textAnchor="middle" fontFamily="Fraunces, serif" fontSize="18" fontWeight="800" fill={STROKE} stroke="none" style={{ pointerEvents: 'none' }}>AZTEC SUN STONE · 1500s</text>
     </svg>
   );
 }
@@ -480,12 +480,12 @@ const LATIN_AMERICAN_PAGES = [
   {
     id: 'aztec-sun-stone',
     title: 'The Aztec Sun Stone',
-    subtitle: 'Tenochtitlan, 1479',
+    subtitle: "Tenochtitlan, early 1500s",
     collection: 'world',
     eraLabel: 'Aztec Empire',
     eraColor: '#A23B23',
     bgPreview: '#E8C292',
-    fact: "The Aztec Sun Stone is carved from a single block of basalt almost twelve feet wide and weighs 24 tons. At its center is the face of the sun god Tonatiuh.",
+    fact: "The Aztec Sun Stone is carved from a single block of basalt almost twelve feet wide and weighs 24 tons. The face at its center is probably the sun god Tonatiuh.",
     Component: AztecSunStoneSVG,
     readingLevel: { lexile: 820, gradeBand: '4–5', guidedReading: 'P', wordCount: 26, complexity: 'Challenging' },
     keyVocab: ['Aztec', 'calendar', 'glyph', 'basalt', 'cosmos'],
@@ -493,7 +493,7 @@ const LATIN_AMERICAN_PAGES = [
     regions: ['background','ring-serpent','ring-days','ring-inner','box-tl','box-tr','box-bl','box-br','face-disc','headdress','face','tongue','cheek-l','cheek-r','ear-l','ear-r','ray-0','ray-1','ray-2','ray-3','ray-4','ray-5','ray-6','ray-7','ray-8','ray-9','ray-10','ray-11','ray-12','ray-13','ray-14','ray-15','banner'],
     quest: {
       heading: 'The Calendar Stone',
-      author: 'Aztec Empire · 1479',
+      author: "Aztec Empire · early 1500s",
       lines: [
         'I am a great stone calendar made by the {0}.',
         'At my center is the face of the {1}.',
@@ -519,7 +519,7 @@ const LATIN_AMERICAN_PAGES = [
     eraLabel: 'Maya Civilization',
     eraColor: '#2E7D5F',
     bgPreview: '#CDDEC5',
-    fact: "The Maya pyramid called El Castillo has exactly 365 steps — one for every day of the year. Twice a year, sunlight on the staircase casts the shadow of a slithering serpent.",
+    fact: "The Maya pyramid called El Castillo has four staircases with 91 steps each. Add the platform on top and you get 365 — one for every day of the year. Twice a year, sunlight on the staircase casts the shadow of a slithering serpent.",
     Component: MayanPyramidSVG,
     readingLevel: { lexile: 800, gradeBand: '4–5', guidedReading: 'O', wordCount: 30, complexity: 'Challenging' },
     keyVocab: ['Maya', 'pyramid', 'temple', 'serpent', 'astronomer'],
@@ -530,7 +530,7 @@ const LATIN_AMERICAN_PAGES = [
       author: 'Maya · c. 1000 AD',
       lines: [
         'I am a step pyramid hidden in the {0}.',
-        'My great staircase has 365 {1}, one for each day.',
+        'Counting my top, I have 365 {1}, one for each day.',
         'The Maya watched the stars from my high {2}.',
       ],
       blanks: [

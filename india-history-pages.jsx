@@ -3,7 +3,7 @@
 //   • The Taj Mahal (Mughal Empire, 1653)
 //   • Mahatma Gandhi (Indian Independence)
 //   • Maharaja on Elephant (Royal India)
-//   • Lord Ganesh (Hindu Mythology)
+//   • Lord Ganesh (Hindu Tradition)
 // =================================================================
 
 // ----- 39. THE TAJ MAHAL — Agra, 1653 -----
@@ -629,18 +629,18 @@ const INDIA_PAGES = [
     title: 'Lord Ganesh',
     subtitle: 'Remover of Obstacles',
     collection: 'world',
-    eraLabel: 'Hindu Mythology',
+    eraLabel: "Hindu Tradition",
     eraColor: '#E89C20',
     bgPreview: '#F8E5BD',
-    fact: "Ganesh is the elephant-headed god of wisdom. Stories say his right tusk broke when he used it as a pen to write the great Indian epic, the Mahabharata. His tiny mouse Mushika carries him everywhere.",
+    fact: "Hindus honor Ganesh as the elephant-headed god of wisdom. Sacred stories say his right tusk broke when he used it as a pen to write the great Indian epic, the Mahabharata. His tiny mouse Mushika carries him everywhere.",
     Component: GaneshSVG,
     readingLevel: { lexile: 760, gradeBand: '3–4', guidedReading: 'N', wordCount: 32, complexity: 'Moderate' },
-    keyVocab: ['Ganesh', 'wisdom', 'obstacle', 'lotus', 'mythology'],
+    keyVocab: ['Ganesh', 'wisdom', 'obstacle', 'lotus', 'tradition'],
     standards: ['RL.4.3', 'RL.4.1', 'L.4.4', 'SL.4.2'],
     regions: ['background','halo','lotus-base','petal-1','petal-2','petal-3','petal-4','petal-5','legs','foot-l','foot-r','dhoti','belt','belly','arm-1','hand-1','modak','arm-2','hand-2','lotus-l','lotus-r','lotus-c','arm-3','hand-3','axe-head','arm-4','hand-4','head','ear-l','ear-r','trunk','tusk-l','tusk-r-broken','tilak','crown-band','crown-1','crown-2','crown-3','crown-4','crown-gem','mouse-body','mouse-head','mouse-ear','banner'],
     quest: {
       heading: 'The Wise God',
-      author: 'Hindu Mythology',
+      author: "Hindu Tradition",
       lines: [
         'I am the god with the head of an {0}.',
         'I bring good luck and remove {1}.',

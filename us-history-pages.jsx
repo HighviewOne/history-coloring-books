@@ -290,7 +290,7 @@ const US_HISTORY_PAGES = [
     eraLabel: 'Colonial America',
     eraColor: '#6B4423',
     bgPreview: '#D9CBA5',
-    fact: "The Mayflower carried 102 passengers across the Atlantic Ocean in 1620 — a journey of 66 stormy days and nights.",
+    fact: "The Mayflower carried 102 passengers across the Atlantic Ocean in 1620. They built Plymouth at a place called Patuxet, in the homeland of the Wampanoag people.",
     Component: MayflowerSVG,
     regions: ['sky','sun','cloud-l','cloud-r','sea','fore-top','fore-main','main-top','main-main','mizzen-sail','flag-fore','flag-main','flag-mizzen','hull','stern-cabin','stern-window','prow','hull-stripe','plymouth-rock','pilgrim-coat','pilgrim-collar','pilgrim-face','pilgrim-hat-brim','pilgrim-hat-top','banner'],
     readingLevel: { lexile: 720, gradeBand: '3–4', guidedReading: 'N', wordCount: 26, complexity: 'Moderate' },
@@ -298,16 +298,17 @@ const US_HISTORY_PAGES = [
     standards: ['RI.4.4', 'RI.4.1', 'SL.4.2', 'L.4.4'],
     quest: {
       heading: 'The Mayflower Compact',
-      author: 'Pilgrims of Plymouth · 1620',
+      author: "Signed aboard the Mayflower · 1620",
       lines: [
-        'We sailed across the wide {0}',
-        'to make a new {1} at Plymouth Rock.',
-        'We promise to live by fair and just {2}.',
+        "We combine ourselves {0}",
+        "into a civil body politic,",
+        "to frame just and equal {1}",
+        "for the general good of the {2}.",
       ],
       blanks: [
-        { answer: 'ocean', choices: ['ocean', 'orchard', 'oven',   'organ'] },
-        { answer: 'home',  choices: ['home',  'hat',     'hill',   'horse'] },
-        { answer: 'laws',  choices: ['laws',  'leaves',  'lakes',  'lambs'] },
+        { answer: "together", choices: ["together", "tomorrow", "sideways", "upstairs"] },
+        { answer: "laws", choices: ["laws", "leaves", "lakes", "lambs"] },
+        { answer: "Colony", choices: ["Colony", "Cookie", "Camel", "Carrot"] },
       ],
       voice: {
         // Deep, somber, English-Puritan feel
@@ -324,7 +325,7 @@ const US_HISTORY_PAGES = [
     eraLabel: 'Westward Expansion',
     eraColor: '#5A7D4A',
     bgPreview: '#D4E2C5',
-    fact: "Lewis and Clark traveled over 8,000 miles with their guide Sacagawea — the first Americans to cross the continent and reach the Pacific.",
+    fact: "Lewis and Clark traveled about 8,000 miles to the Pacific and back, across the homelands of many Native nations. Sacagawea, a young Shoshone woman, helped them as an interpreter.",
     Component: LewisClarkSVG,
     regions: ['sky','sun','cloud','mountain-l','mountain-c','mountain-r','snow-l','snow-c','river','bank','tree-trunk-1','tree-leaves-1','tree-trunk-2','tree-leaves-2','eagle-wings','eagle-head','canoe','paddle-l','paddle-r','lewis-coat','lewis-face','lewis-hat','sac-dress','sac-face','sac-hair','clark-coat','clark-face','clark-hat','banner'],
     readingLevel: { lexile: 740, gradeBand: '3–4', guidedReading: 'N', wordCount: 20, complexity: 'Moderate' },
@@ -332,16 +333,16 @@ const US_HISTORY_PAGES = [
     standards: ['RI.3.7', 'RI.3.1', 'L.3.4', 'SL.3.2'],
     quest: {
       heading: 'Corps of Discovery',
-      author: 'William Clark\u2019s Journal · 1805',
+      author: "William Clark’s Journal · November 7, 1805",
       lines: [
-        'We follow the great {0} west',
-        'across the wild {1}',
-        'to reach the great Pacific {2}.',
+        "Great {0} in camp!",
+        "We are in {1} of the ocean,",
+        "this great {2} Ocean.",
       ],
       blanks: [
-        { answer: 'river',     choices: ['river',     'recipe',  'rocket',   'raisin'] },
-        { answer: 'mountains', choices: ['mountains', 'mailboxes','meadows', 'muffins'] },
-        { answer: 'Ocean',     choices: ['Ocean',     'Onion',   'Oven',     'Octopus'] },
+        { answer: "joy", choices: ["joy", "jam", "juice", "jelly"] },
+        { answer: "view", choices: ["view", "vest", "van", "vase"] },
+        { answer: "Pacific", choices: ["Pacific", "Pickle", "Pancake", "Popcorn"] },
       ],
       voice: {
         // Confident American explorer voice
@@ -362,20 +363,20 @@ const US_HISTORY_PAGES = [
     Component: WrightSVG,
     regions: ['sky','sun','cloud-l','cloud-r','dune-far','sand','top-wing','bottom-wing','engine','pilot-body','pilot-head','pilot-cap','propeller-l','propeller-r','rudder-front','rudder-back','wilbur-coat','wilbur-face','wilbur-cap','banner'],
     readingLevel: { lexile: 660, gradeBand: '2–3', guidedReading: 'L', wordCount: 22, complexity: 'Easy' },
-    keyVocab: ['flight', 'invention', 'wings', 'machine'],
+    keyVocab: ['flight', 'invention', 'telegram', 'machine'],
     standards: ['RI.3.4', 'RI.3.1', 'SL.3.2'],
     quest: {
       heading: 'Telegram from Kitty Hawk',
-      author: 'Orville Wright · December 17, 1903',
+      author: "Orville Wright · December 17, 1903",
       lines: [
-        'Today we flew our flying {0}!',
-        'We sailed above the windy {1}.',
-        'Mankind has finally found its {2}!',
+        "Success four {0} Thursday morning",
+        "all against twenty one mile {1}",
+        "… inform press, home {2}.",
       ],
       blanks: [
-        { answer: 'machine', choices: ['machine', 'monkey',  'muffin',  'mailbox'] },
-        { answer: 'dunes',   choices: ['dunes',   'doors',   'donuts',  'drums'] },
-        { answer: 'wings',   choices: ['wings',   'wagons',  'whistles','wallets'] },
+        { answer: "flights", choices: ["flights", "flutes", "forks", "flowers"] },
+        { answer: "wind", choices: ["wind", "wagon", "waffle", "whale"] },
+        { answer: "Christmas", choices: ["Christmas", "crayons", "carrots", "cookies"] },
       ],
       voice: {
         // Bright, hopeful, slightly Midwestern inventor
@@ -392,7 +393,7 @@ const US_HISTORY_PAGES = [
     eraLabel: 'World War II',
     eraColor: '#1F4D7A',
     bgPreview: '#FFD23F',
-    fact: "During World War II, more than 6 million women went to work building planes, ships, and tanks. 'Rosie the Riveter' came to stand for all of them.",
+    fact: "During World War II, more than 6 million women joined the workforce, and many of them built planes, ships, and tanks. 'Rosie the Riveter' came to stand for all of them.",
     Component: RosieSVG,
     regions: ['bg','speech','shirt-body','shirt-vee','collar-l','collar-r','bicep','sleeve-roll','forearm','fist','face','hair-l','hair-r','bandana','bandana-knot','lips','banner'],
     readingLevel: { lexile: 600, gradeBand: '2–3', guidedReading: 'K', wordCount: 18, complexity: 'Easy' },

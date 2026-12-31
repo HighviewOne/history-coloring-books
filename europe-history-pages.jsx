@@ -354,7 +354,7 @@ const EUROPE_HISTORY_PAGES = [
     eraLabel: 'Middle Ages',
     eraColor: '#605244',
     bgPreview: '#C9D4DE',
-    fact: "Medieval castles took 20 to 30 years to build — and once finished, a small army of knights, servants, and animals lived inside.",
+    fact: "Many big stone castles took about 5 to 10 years to build — and once finished, knights, soldiers, servants, and animals lived inside.",
     Component: CastleSVG,
     regions: ['sky','sun','cloud','mountain-l','mountain-r','hill','moat','castle-body','tower-left','tower-right','keep','tower-roof-l','tower-roof-r','keep-roof','window-l','window-c','window-r','gate','drawbridge','flag-l','flag-c','flag-r','knight-armor','knight-helmet','knight-plume','shield','banner'],
     readingLevel: { lexile: 600, gradeBand: '2–3', guidedReading: 'L', wordCount: 22, complexity: 'Easy' },
@@ -396,10 +396,10 @@ const EUROPE_HISTORY_PAGES = [
     standards: ['RL.4.4', 'RL.4.1', 'L.4.4', 'SL.4.2'],
     quest: {
       heading: 'The Bard\u2019s Lines',
-      author: 'William Shakespeare · 1599–1603',
+      author: "William Shakespeare · c. 1595–1600",
       lines: [
         'All the world\u2019s a {0}.',
-        'What is in a {1}?',
+        'What\u2019s in a {1}?',
         'Brevity is the soul of {2}.',
       ],
       blanks: [

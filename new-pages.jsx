@@ -238,8 +238,6 @@ function VikingSVG({ fills, onRegion, alive }) {
       <circle cx="244" cy="354" r="1.5" fill={STROKE} stroke="none" />
       <path d="M 234 360 Q 240 364 246 360" fill="none" stroke={STROKE} strokeWidth="1.4" />
       <path d="M 226 346 Q 240 332 254 346 L 250 354 L 230 354 Z" {...reg(fills, onRegion, 'viking-helmet')} />
-      <path d="M 226 346 L 218 336 L 222 344 Z" {...reg(fills, onRegion, 'horn-l')} />
-      <path d="M 254 346 L 262 336 L 258 344 Z" {...reg(fills, onRegion, 'horn-r')} />
       {/* oars */}
       <line x1="220" y1="442" x2="200" y2="492" stroke={STROKE} strokeWidth="3" />
       <line x1="290" y1="442" x2="280" y2="494" stroke={STROKE} strokeWidth="3" />
@@ -299,7 +297,7 @@ const NEW_PAGES = [
     eraLabel: 'Imperial China',
     eraColor: '#9B2335',
     bgPreview: '#F5E2C8',
-    fact: "The Great Wall is over 13,000 miles long — people have been adding to it for more than 2,000 years.",
+    fact: "Counting every part, the Great Wall is over 13,000 miles long — built and rebuilt over more than 2,000 years.",
     Component: GreatWallSVG,
     regions: ['sky','sun','cloud','mountain-far-l','mountain-far-r','mountain-near','tower-base-l','tower-cap-l','tower-roof-l','wall-rise','tower-base-r','tower-cap-r','tower-roof-r','wall-fall','lantern-body','lantern-cap','tassel','dragon-banner','banner'],
     readingLevel: { lexile: 590, gradeBand: '2–3', guidedReading: 'L', wordCount: 22, complexity: 'Easy' },
@@ -334,24 +332,24 @@ const NEW_PAGES = [
     eraLabel: 'Renaissance',
     eraColor: '#7B5E3A',
     bgPreview: '#E8DCC2',
-    fact: "Leonardo filled thousands of notebook pages with sketches — flying machines, helicopters, even tanks — 500 years before they were invented.",
+    fact: "Leonardo filled thousands of notebook pages with sketches — even flying machines and tanks, about 400 years before anyone built ones that worked.",
     Component: LeonardoSVG,
     regions: ['wall','window-frame','window-sky','window-hill','easel-tray','canvas','portrait-bg','portrait-dress','portrait-face','portrait-hair','leo-robe','leo-sleeve','leo-face','leo-cap','leo-cap-feather','leo-beard','leo-brush','desk','notebook','quill','ink-pot','ink-pot-rim','candle-stick','candle-flame','banner'],
     readingLevel: { lexile: 850, gradeBand: '4–5', guidedReading: 'P', wordCount: 21, complexity: 'Challenging' },
-    keyVocab: ['simplicity', 'shadow', 'sketch', 'invention'],
+    keyVocab: ['curious', 'shadow', 'sketch', 'invention'],
     standards: ['RL.4.4', 'RI.4.1', 'L.4.4', 'SL.4.2'],
     quest: {
-      heading: 'From Leonardo\u2019s Notebook',
-      author: 'Leonardo da Vinci · c. 1500',
+      heading: "A Painter’s Riddle",
+      author: "Florence · c. 1503",
       lines: [
-        'Learning never tires the {0}.',
-        'I paint with light and {1}.',
-        'Simplicity is the truest {2}.',
+        "I fill my notebooks with ideas from my curious {0}.",
+        "I paint with light and {1}.",
+        "I sketch wings like the wings of a {2}.",
       ],
       blanks: [
-        { answer: 'mind',   choices: ['mind',   'mug',      'moon',      'milk'] },
-        { answer: 'shadow', choices: ['shadow', 'sandwich', 'spoon',     'sock'] },
-        { answer: 'beauty', choices: ['beauty', 'beaver',   'breakfast', 'badger'] },
+        { answer: "mind", choices: ["mind", "mug", "moon", "milk"] },
+        { answer: "shadow", choices: ["shadow", "sandwich", "spoon", "sock"] },
+        { answer: "bird", choices: ["bird", "button", "banana", "bathtub"] },
       ],
       voice: {
         // Thoughtful, warm — older European-tinged narrator
@@ -368,9 +366,9 @@ const NEW_PAGES = [
     eraLabel: 'Viking Age',
     eraColor: '#3A6B7C',
     bgPreview: '#CDE0EA',
-    fact: "Viking longships were so light a crew of 60 could carry them between rivers — and fast enough to sail across the North Sea.",
+    fact: "Viking longships were light enough to drag over land between rivers — and fast enough to sail across the North Sea.",
     Component: VikingSVG,
-    regions: ['sky','sun','cloud','sea-far','sea-near','sail','sail-stripe-1','sail-stripe-2','hull','hull-rail','dragon-prow','dragon-tail','shield-1','shield-2','shield-3','shield-4','shield-5','shield-6','viking-cloak','viking-face','viking-helmet','horn-l','horn-r','oar-blade-1','oar-blade-2','oar-blade-3','banner'],
+    regions: ['sky','sun','cloud','sea-far','sea-near','sail','sail-stripe-1','sail-stripe-2','hull','hull-rail','dragon-prow','dragon-tail','shield-1','shield-2','shield-3','shield-4','shield-5','shield-6','viking-cloak','viking-face','viking-helmet','oar-blade-1','oar-blade-2','oar-blade-3','banner'],
     readingLevel: { lexile: 580, gradeBand: '2–3', guidedReading: 'K', wordCount: 19, complexity: 'Easy' },
     keyVocab: ['longship', 'prow', 'saga', 'northern'],
     standards: ['RL.2.4', 'RL.2.1', 'SL.2.2'],

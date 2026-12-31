@@ -37,6 +37,8 @@ CI must be green.
   is hidden. Tests read saved progress via a helper that dispatches `pagehide` first.
 - The Tweaks panel only opens on a `__activate_edit_mode` postMessage (built for a design-tool host);
   the mobile ⚙️ button posts it to its own window. Desktop settings live in the Grown-ups dashboard.
+- Page facts: check each against a museum, archive or encyclopedia, and say "legend says" when it is one.
+  Never credit made-up Word Quest lines to a real person or document: quote the real words, or write it as a riddle.
 - A phone turned sideways (`useSidewaysPhone` in `mobile-coloring.jsx`) gets the full screen and
   side-by-side layouts. Its media query is repeated in the mobile HTML (CSS and script): change all three.
 - `sw.js` waits 3 s for the network, then shows the cached copy; the late response updates the cache.
