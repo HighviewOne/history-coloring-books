@@ -262,10 +262,10 @@ function App() {
           }} />
           <TweakButton label="Auto-fill current page" secondary onClick={() => {
             if (!activePage) return alert('Open a page first');
-            const palette = CRAYONS.filter(c => c.hex !== '#FFFFFF');
+            const palette = CRAYONS.filter(c => c.hex !== WHITE_HEX);
             const fills = {};
             activePage.regions.forEach((r,i) => { fills[r] = palette[i % palette.length].hex; });
-            progress.patch(activePage.id, { fills });
+            progress.patch(activePage.id, { fills, dice: [] });
           }} />
         </TweakSection>
       </TweaksPanel>

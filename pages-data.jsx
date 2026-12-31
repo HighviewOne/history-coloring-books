@@ -170,7 +170,6 @@ function MLKSVG({ fills, onRegion, alive }) {
       <text x="300" y="430" textAnchor="middle" fontFamily="Fraunces, serif" fontSize="20" fontWeight="800" fill={STROKE} stroke="none" style={{ pointerEvents: 'none' }}>1963</text>
       {/* microphone */}
       <line x1="300" y1="380" x2="300" y2="328" stroke={STROKE} strokeWidth="3" />
-      <ellipse cx="300" cy="316" rx="14" ry="20" {...reg(fills, onRegion, 'mic-head')} />
       {/* suit */}
       <path d="M 220 380 Q 220 320 300 308 Q 380 320 380 380 Z" {...reg(fills, onRegion, 'suit')} />
       {/* lapels */}
@@ -463,7 +462,7 @@ const PAGES_DATA = [
     readingLevel: { lexile: 700, gradeBand: '3–4', guidedReading: 'M', wordCount: 30, complexity: 'Moderate' },
     keyVocab: ['dream', 'creed', 'meaning', 'rise'],
     standards: ['RI.3.4', 'RI.3.1', 'SL.3.2'],
-    regions: ['sky','sun','cloud-l','cloud-r','crowd','podium','podium-seal','mic-head','suit','lapel-l','lapel-r','shirt','tie','neck','face','hair'],
+    regions: ['sky','sun','cloud-l','cloud-r','crowd','podium','podium-seal','suit','lapel-l','lapel-r','shirt','tie','neck','face','hair'],
     quest: {
       heading: '"I Have a Dream"',
       author: 'Dr. Martin Luther King Jr. · 1963',
@@ -592,6 +591,10 @@ const PAGES_DATA = [
 // ============================================================
 // Crayon palette
 // ============================================================
+// White as a color. It looks the same as ERASER_HEX ('#FFFFFF' = not colored),
+// but counts as colored: a child who leaves the clouds white can still finish.
+const WHITE_HEX = '#FFFFFE';
+
 const CRAYONS = [
   { name: 'Cherry',   hex: '#E63946' },
   { name: 'Orange',   hex: '#F77F00' },
@@ -608,7 +611,7 @@ const CRAYONS = [
   { name: 'Cocoa',    hex: '#7B4B25' },
   { name: 'Slate',    hex: '#4A5568' },
   { name: 'Ink',      hex: '#1B1B1B' },
-  { name: 'Cloud',    hex: '#FFFFFF' }, // eraser
+  { name: 'Cloud',    hex: WHITE_HEX },
 ];
 
 // Theme presets — used to flip CSS vars on the root container
@@ -627,7 +630,7 @@ const THEMES = {
     vars: {
       '--paper': '#FFFDF5', '--paper-2': '#FFF3DD', '--ink': '#222244',
       '--ink-soft': '#5A5A88', '--rule': '#FFD9A8',
-      '--accent': '#FF5A5F', '--accent-2': '#4361EE', '--accent-3': '#FFD23F',
+      '--accent': '#CF2236', '--accent-2': '#4361EE', '--accent-3': '#FFD23F',
       '--bg-app': '#FFC2C9',
     }
   },

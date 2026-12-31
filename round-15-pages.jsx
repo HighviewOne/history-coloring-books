@@ -187,7 +187,6 @@ function SilkRoadSVG({ fills, onRegion, alive }) {
         <rect x="36" y="0" width="8" height="38" {...reg(fills, onRegion, 'camel2-leg-br')} />
         <path d="M -28 0 Q -28 -28 -8 -34 L 46 -34 Q 60 -28 60 0 Q 50 6 30 4 L 0 4 Q -20 6 -28 0 Z" {...reg(fills, onRegion, 'camel2-body')} />
         <path d="M -8 -34 Q 0 -52 12 -34 Z" {...reg(fills, onRegion, 'camel2-hump-1')} />
-        <path d="M 14 -34 Q 26 -54 38 -34 Z" {...reg(fills, onRegion, 'camel2-hump-2')} />
         <path d="M -28 -10 Q -50 -30 -50 -60 L -40 -62 Q -38 -38 -28 -22 Z" {...reg(fills, onRegion, 'camel2-neck')} />
         <ellipse cx="-48" cy="-64" rx="10" ry="7" {...reg(fills, onRegion, 'camel2-head')} />
         <circle cx="-52" cy="-64" r="1.2" fill={STROKE} stroke="none" />
@@ -322,7 +321,6 @@ function JoanOfArcSVG({ fills, onRegion, alive }) {
       </g>
 
       {/* shoulder pauldrons */}
-      <path d="M 248 152 Q 232 134 250 124 Q 266 132 268 152 Z" {...reg(fills, onRegion, 'pauldron-l')} />
       <path d="M 352 152 Q 368 134 350 124 Q 334 132 332 152 Z" {...reg(fills, onRegion, 'pauldron-r')} />
 
       {/* left arm — holding banner (vertical pole) */}
@@ -450,7 +448,6 @@ function HarrietTubmanSVG({ fills, onRegion, alive }) {
       </g>
 
       {/* path through woods */}
-      <path d="M 240 580 Q 280 540 300 480 Q 320 440 340 400 L 360 400 L 340 440 Q 320 480 300 540 Q 280 580 260 580 Z" {...reg(fills, onRegion, 'path')} />
 
       {/* ground */}
       <path d="M 20 400 L 580 400 L 580 580 L 20 580 Z" {...reg(fills, onRegion, 'ground')} />
@@ -589,7 +586,7 @@ const ROUND_15_PAGES = [
     readingLevel: { lexile: 820, gradeBand: '4–5', guidedReading: 'P', wordCount: 36, complexity: 'Challenging' },
     keyVocab: ['caravan', 'merchant', 'trade', 'silk', 'oasis'],
     standards: ['RI.4.7', 'RI.4.4', 'RI.4.1', 'SL.4.2'],
-    regions: ['sky','sun','cloud','pagoda-base','pagoda-roof-1','pagoda-tier','pagoda-roof-2','mountains','desert-back','dune','ground','caravanserai','caravanserai-roof','caravanserai-door','camel1-leg-fl','camel1-leg-fr','camel1-leg-bl','camel1-leg-br','camel1-body','camel1-hump-1','camel1-hump-2','camel1-neck','camel1-head','camel1-ear','camel1-tail','marco-body','marco-face','marco-hat','marco-hat-brim','camel2-leg-fl','camel2-leg-fr','camel2-leg-bl','camel2-leg-br','camel2-body','camel2-hump-1','camel2-hump-2','camel2-neck','camel2-head','cargo-bundle','silk-roll','camel3-leg-fl','camel3-leg-fr','camel3-leg-bl','camel3-leg-br','camel3-body','camel3-hump-1','camel3-hump-2','camel3-neck','camel3-head','banner'],
+    regions: ['sky','sun','cloud','pagoda-base','pagoda-roof-1','pagoda-tier','pagoda-roof-2','mountains','desert-back','dune','ground','caravanserai','caravanserai-roof','caravanserai-door','camel1-leg-fl','camel1-leg-fr','camel1-leg-bl','camel1-leg-br','camel1-body','camel1-hump-1','camel1-hump-2','camel1-neck','camel1-head','camel1-ear','camel1-tail','marco-body','marco-face','marco-hat','marco-hat-brim','camel2-leg-fl','camel2-leg-fr','camel2-leg-bl','camel2-leg-br','camel2-body','camel2-hump-1','camel2-neck','camel2-head','cargo-bundle','silk-roll','camel3-leg-fl','camel3-leg-fr','camel3-leg-bl','camel3-leg-br','camel3-body','camel3-hump-1','camel3-hump-2','camel3-neck','camel3-head','banner'],
     quest: {
       heading: 'The Road to Cathay',
       author: 'Venice & China · 1271',
@@ -622,7 +619,7 @@ const ROUND_15_PAGES = [
     readingLevel: { lexile: 860, gradeBand: '4–5', guidedReading: 'P', wordCount: 36, complexity: 'Challenging' },
     keyVocab: ['armor', 'fleur-de-lis', 'siege', 'Maid of Orléans'],
     standards: ['RI.4.4', 'RI.4.1', 'L.4.4', 'SL.4.2'],
-    regions: ['sky','halo','castle-l','castle-tower-l','castle-tower-r','castle-flag','ground','horse-leg-fl','horse-leg-fr','horse-leg-bl','horse-leg-br','hoof-fl','hoof-fr','hoof-bl','hoof-br','horse-body','horse-head','horse-mane-1','horse-mane-2','horse-ear','horse-tail','saddle-blanket','leg-armor','breastplate','fleur-de-lis','pauldron-l','pauldron-r','arm-l','hand-l','banner-cloth','arm-r','hand-r','sword-hilt','neck','face','hair','banner'],
+    regions: ['sky','halo','castle-l','castle-tower-l','castle-tower-r','castle-flag','ground','horse-leg-fl','horse-leg-fr','horse-leg-bl','horse-leg-br','hoof-fl','hoof-fr','hoof-bl','hoof-br','horse-body','horse-head','horse-mane-1','horse-mane-2','horse-ear','horse-tail','saddle-blanket','leg-armor','breastplate','fleur-de-lis','pauldron-r','arm-l','hand-l','banner-cloth','arm-r','hand-r','sword-hilt','neck','face','hair','banner'],
     quest: {
       heading: 'The Maid of Orléans',
       author: 'France · 1429',
@@ -655,7 +652,7 @@ const ROUND_15_PAGES = [
     readingLevel: { lexile: 880, gradeBand: '4–5', guidedReading: 'P', wordCount: 38, complexity: 'Challenging' },
     keyVocab: ['conductor', 'freedom', 'fugitive', 'abolition', 'Polaris'],
     standards: ['RI.4.4', 'RI.4.1', 'L.4.4', 'SL.4.2'],
-    regions: ['sky','moon','tree-trunk-0','tree-bot-0','tree-mid-0','tree-top-0','tree-trunk-1','tree-bot-1','tree-mid-1','tree-top-1','tree-trunk-2','tree-bot-2','tree-mid-2','tree-top-2','tree-trunk-3','tree-bot-3','tree-mid-3','tree-top-3','tree-trunk-4','tree-bot-4','tree-mid-4','tree-top-4','tree-trunk-5','tree-bot-5','tree-mid-5','tree-top-5','tree-trunk-6','tree-bot-6','tree-mid-6','tree-top-6','path','ground','tubman-skirt','tubman-boot-l','tubman-boot-r','tubman-coat','tubman-apron','tubman-arm-r','lantern','lantern-top','lantern-bot','lantern-flame','tubman-arm-l','tubman-face','tubman-headscarf','tubman-knot','fig1-skirt','fig1-coat','fig1-face','fig1-scarf','child-body','child-face','fig2-pants','fig2-coat','fig2-hat','fig2-hat-brim','fig2-face','bindle','banner'],
+    regions: ['sky','moon','tree-trunk-0','tree-bot-0','tree-mid-0','tree-top-0','tree-trunk-1','tree-bot-1','tree-mid-1','tree-top-1','tree-trunk-2','tree-bot-2','tree-mid-2','tree-top-2','tree-trunk-3','tree-bot-3','tree-mid-3','tree-top-3','tree-trunk-4','tree-bot-4','tree-mid-4','tree-top-4','tree-trunk-5','tree-bot-5','tree-mid-5','tree-top-5','tree-trunk-6','tree-bot-6','tree-mid-6','tree-top-6','ground','tubman-skirt','tubman-boot-l','tubman-boot-r','tubman-coat','tubman-apron','tubman-arm-r','lantern','lantern-top','lantern-bot','lantern-flame','tubman-arm-l','tubman-face','tubman-headscarf','tubman-knot','fig1-skirt','fig1-coat','fig1-face','fig1-scarf','child-body','child-face','fig2-pants','fig2-coat','fig2-hat','fig2-hat-brim','fig2-face','bindle','banner'],
     quest: {
       heading: 'Follow the Star',
       author: 'Maryland → Pennsylvania · 1850s',

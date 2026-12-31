@@ -48,7 +48,7 @@ function MCollectionTab({ tab, active, onClick }) {
         padding: '1px 7px', borderRadius: 999,
         background: active ? 'var(--paper)' : 'var(--ink)',
         color: active ? 'var(--ink)' : 'var(--paper)',
-        fontSize: 10, fontWeight: 800,
+        fontSize: 11, fontWeight: 800,
       }}>{tab.count}</span>
     </button>
   );
@@ -57,16 +57,15 @@ function MCollectionTab({ tab, active, onClick }) {
 function MPageCard({ page, progress, onOpen }) {
   const Comp = page.Component;
   const total = page.regions.length;
-  const colored = progress?.fills
-    ? Object.keys(progress.fills).filter(k => page.regions.includes(k) && progress.fills[k] !== '#FFFFFF').length
-    : 0;
+  const colored = countColored(page, progress);
   const pct = total ? Math.round((colored / total) * 100) : 0;
-  const started = colored > 0 || progress?.completed;
+  const started = hasStarted(progress);
   const fills = progress?.fills || {};
 
   return (
     <button onClick={() => onOpen(page.id)} style={{
       textAlign: 'left',
+      minWidth: 0, // let the grid keep both columns on screen
       padding: 10,
       background: 'var(--paper)',
       border: '2px solid var(--ink)',
@@ -95,7 +94,7 @@ function MPageCard({ page, progress, onOpen }) {
             position: 'absolute', top: 6, right: 6,
             background: 'var(--ink)', color: 'var(--paper)',
             borderRadius: 999, padding: '2px 7px',
-            fontFamily: 'var(--font-display)', fontWeight: 800, fontSize: 9,
+            fontFamily: 'var(--font-display)', fontWeight: 800, fontSize: 11,
             letterSpacing: '0.08em',
           }}>{pct === 100 ? '✓ DONE' : '🏅 STICKER'}</div>
         )}
@@ -105,8 +104,9 @@ function MPageCard({ page, progress, onOpen }) {
           display: 'inline-block',
           background: page.eraColor, color: '#fff',
           borderRadius: 999, padding: '1px 8px',
-          fontSize: 8, fontWeight: 800, letterSpacing: '0.1em',
+          fontSize: 11, fontWeight: 800, letterSpacing: '0.02em',
           textTransform: 'uppercase',
+          boxSizing: 'border-box', maxWidth: '100%', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis',
           marginBottom: 4,
           border: '1px solid var(--ink)',
         }}>{page.eraLabel}</div>
@@ -119,11 +119,11 @@ function MPageCard({ page, progress, onOpen }) {
           <div style={{ flex: 1, height: 6, background: 'var(--paper-2)', border: '1.5px solid var(--ink)', borderRadius: 999, overflow: 'hidden' }}>
             <div style={{ width: pct + '%', height: '100%', background: pct === 100 ? '#5A8F4A' : 'var(--accent-3)' }} />
           </div>
-          <div style={{ fontFamily: 'var(--font-display)', fontSize: 10, fontWeight: 800, color: 'var(--ink-soft)', minWidth: 26, textAlign: 'right' }}>{pct}%</div>
+          <div style={{ fontFamily: 'var(--font-display)', fontSize: 11, fontWeight: 800, color: 'var(--ink-soft)', minWidth: 26, textAlign: 'right' }}>{pct}%</div>
         </div>
       ) : (
         <div style={{
-          fontFamily: 'var(--font-display)', fontSize: 10, fontWeight: 800,
+          fontFamily: 'var(--font-display)', fontSize: 11, fontWeight: 800,
           color: 'var(--ink-soft)', letterSpacing: '0.1em', textTransform: 'uppercase',
           textAlign: 'center', paddingTop: 2,
         }}>✏️ Tap to begin</div>
@@ -183,7 +183,7 @@ function MobileLibraryScreen({ progressMap, onOpen, onGrownUps, onSettings }) {
           </div>
           <div style={{ flex: 1, minWidth: 0 }}>
             <div style={{
-              fontFamily: 'var(--font-display)', fontSize: 9, fontWeight: 800,
+              fontFamily: 'var(--font-display)', fontSize: 11, fontWeight: 800,
               color: 'var(--accent)', letterSpacing: '0.16em', textTransform: 'uppercase',
               lineHeight: 1,
             }}>{returning ? 'Welcome back, explorer' : 'Welcome, explorer'}</div>
@@ -246,13 +246,13 @@ function MobileLibraryScreen({ progressMap, onOpen, onGrownUps, onSettings }) {
           }}>
             <div style={{ position: 'relative', height: 156, background: '#FFE9B8', borderBottom: '2px solid var(--ink)' }}>
               <div style={{ position: 'absolute', inset: 0, padding: 12 }}>
-                <MLKSVG fills={{ sun: '#FFC857', sky: '#CFEAF8', 'cloud-l': '#FFFFFF', 'cloud-r': '#FFFFFF', face: '#C9824C', hair: '#3A1F0F', suit: '#1B1B1B', tie: '#7A1A78', shirt: '#FFFDF5', podium: '#7B4B25', 'podium-seal': '#F4A6BC', 'mic-head': '#4A5568', 'lapel-l': '#0E0E10', 'lapel-r': '#0E0E10', crowd: '#3A0CA3', neck: '#C9824C' }} onRegion={null} alive={true} />
+                <MLKSVG fills={{ sun: '#FFC857', sky: '#CFEAF8', 'cloud-l': '#FFFFFF', 'cloud-r': '#FFFFFF', face: '#C9824C', hair: '#3A1F0F', suit: '#1B1B1B', tie: '#7A1A78', shirt: '#FFFDF5', podium: '#7B4B25', 'podium-seal': '#F4A6BC', 'lapel-l': '#0E0E10', 'lapel-r': '#0E0E10', crowd: '#3A0CA3', neck: '#C9824C' }} onRegion={null} alive={true} />
               </div>
               <div style={{
                 position: 'absolute', top: 10, left: 10,
                 background: 'var(--accent-2)', color: '#fff',
                 borderRadius: 999, padding: '3px 10px',
-                fontSize: 9, fontWeight: 800, letterSpacing: '0.12em', textTransform: 'uppercase',
+                fontSize: 11, fontWeight: 800, letterSpacing: '0.12em', textTransform: 'uppercase',
                 border: '1.5px solid var(--ink)',
               }}>This week</div>
             </div>
@@ -262,7 +262,7 @@ function MobileLibraryScreen({ progressMap, onOpen, onGrownUps, onSettings }) {
                 <span style={{ color: 'var(--accent)' }}>Hear the story.</span>
               </h2>
               <p style={{ margin: '6px 0 12px', fontSize: 13, color: 'var(--ink-soft)', lineHeight: 1.4 }}>
-                Tap any picture to color it in. Finish to earn a sticker and hear a famous speech.
+                Tap any picture to color it in. Finish to earn a sticker, then try the Word Quest.
               </p>
               <button onClick={() => onOpen('mlk')} style={{
                 display: 'inline-flex', alignItems: 'center', gap: 8,
@@ -277,7 +277,7 @@ function MobileLibraryScreen({ progressMap, onOpen, onGrownUps, onSettings }) {
                   width: 22, height: 22, borderRadius: 999, background: '#fff',
                   color: 'var(--accent)',
                   display: 'flex', alignItems: 'center', justifyContent: 'center',
-                  fontSize: 10,
+                  fontSize: 11,
                 }}>▶</span>
                 Start "I Have a Dream"
               </button>
@@ -290,7 +290,7 @@ function MobileLibraryScreen({ progressMap, onOpen, onGrownUps, onSettings }) {
             marginBottom: 10,
           }}>
             <h3 style={{ margin: 0, fontFamily: 'var(--font-display)', fontSize: 18, fontWeight: 900, letterSpacing: '-0.01em' }}>Coloring Pages</h3>
-            <div style={{ fontFamily: 'var(--font-display)', fontSize: 10, fontWeight: 800, color: 'var(--ink-soft)', letterSpacing: '0.1em', textTransform: 'uppercase' }}>
+            <div style={{ fontFamily: 'var(--font-display)', fontSize: 11, fontWeight: 800, color: 'var(--ink-soft)', letterSpacing: '0.1em', textTransform: 'uppercase' }}>
               {filtered.length} {filtered.length === 1 ? 'page' : 'pages'}
             </div>
           </div>

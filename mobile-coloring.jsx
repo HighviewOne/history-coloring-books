@@ -21,9 +21,8 @@ function useSidewaysPhone() {
 }
 
 function MCrayonSwatch({ crayon, active, onClick }) {
-  const isEraser = crayon.hex === '#FFFFFF';
   return (
-    <button onClick={onClick} title={crayon.name} style={{
+    <button onClick={onClick} title={crayon.name} aria-label={crayon.name + ' crayon'} aria-pressed={active} style={{
       position: 'relative',
       width: 40, height: 52, flexShrink: 0,
       background: 'transparent', border: 'none', padding: 0,
@@ -33,10 +32,9 @@ function MCrayonSwatch({ crayon, active, onClick }) {
       WebkitTapHighlightColor: 'transparent',
     }}>
       <svg viewBox="0 0 56 90" width="40" height="52" style={{ display: 'block' }}>
-        <polygon points="14,4 42,4 36,22 20,22" fill={isEraser ? '#F4A6BC' : crayon.hex} stroke="#1A1A22" strokeWidth="3" strokeLinejoin="round" />
-        <rect x="10" y="22" width="36" height="58" rx="4" fill={isEraser ? '#FFFDF5' : crayon.hex} stroke="#1A1A22" strokeWidth="3" />
+        <polygon points="14,4 42,4 36,22 20,22" fill={crayon.hex} stroke="#1A1A22" strokeWidth="3" strokeLinejoin="round" />
+        <rect x="10" y="22" width="36" height="58" rx="4" fill={crayon.hex} stroke="#1A1A22" strokeWidth="3" />
         <rect x="10" y="44" width="36" height="14" fill="#FFFDF5" stroke="#1A1A22" strokeWidth="2" />
-        {isEraser && <text x="28" y="38" textAnchor="middle" fontSize="14" fontWeight="900" fill="#1A1A22">✕</text>}
       </svg>
       {active && (
         <div style={{
@@ -50,9 +48,9 @@ function MCrayonSwatch({ crayon, active, onClick }) {
 
 function MToolButton({ icon, label, onClick, disabled, active }) {
   return (
-    <button onClick={onClick} disabled={disabled} style={{
+    <button onClick={onClick} disabled={disabled} aria-pressed={active} style={{
       display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 2,
-      padding: '6px 8px',
+      padding: '6px 4px',
       minWidth: 52,
       background: active ? 'var(--ink)' : 'var(--paper)',
       color: active ? 'var(--paper)' : (disabled ? 'var(--ink-soft)' : 'var(--ink)'),
@@ -61,8 +59,7 @@ function MToolButton({ icon, label, onClick, disabled, active }) {
       boxShadow: active ? 'none' : (disabled ? 'none' : '2px 2px 0 var(--ink)'),
       opacity: disabled ? 0.4 : 1,
       cursor: disabled ? 'not-allowed' : 'pointer',
-      fontFamily: 'var(--font-display)', fontWeight: 800, fontSize: 9, letterSpacing: '0.04em',
-      textTransform: 'uppercase',
+      fontFamily: 'var(--font-display)', fontWeight: 800, fontSize: 11, lineHeight: 1.1,
       flexShrink: 0,
       WebkitTapHighlightColor: 'transparent',
       transform: active ? 'translate(2px, 2px)' : 'none',
@@ -89,6 +86,8 @@ function MobileColoringScreen({ page, progress, onProgress, onBack, onComplete, 
       overflow: 'hidden',
     }} className="paper-grain" data-screen-label="02 Coloring">
 
+      <ScreenReaderStatus>{c.status}</ScreenReaderStatus>
+
       {/* Top bar */}
       <div style={{
         flexShrink: 0,
@@ -111,7 +110,8 @@ function MobileColoringScreen({ page, progress, onProgress, onBack, onComplete, 
             <div style={{
               background: page.eraColor, color: '#fff',
               padding: '1px 7px', borderRadius: 999,
-              fontSize: 8, fontWeight: 800, letterSpacing: '0.1em', textTransform: 'uppercase',
+              fontSize: 11, fontWeight: 800, letterSpacing: '0.02em', textTransform: 'uppercase',
+              maxWidth: '100%', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis',
               border: '1px solid var(--ink)',
             }}>{page.eraLabel}</div>
           </div>
@@ -137,6 +137,18 @@ function MobileColoringScreen({ page, progress, onProgress, onBack, onComplete, 
             color: 'var(--ink)',
           }}>{pct}%</div>
         </div>
+        {c.canFinish && (
+          <button onClick={c.finish} style={{
+            height: 42, padding: '0 10px', flexShrink: 0,
+            background: '#2D6A4F', color: '#fff',
+            border: '2px solid var(--ink)', borderRadius: 12,
+            boxShadow: '2px 2px 0 var(--ink)',
+            fontFamily: 'var(--font-display)', fontWeight: 800, fontSize: 13,
+            whiteSpace: 'nowrap', cursor: 'pointer',
+            animation: 'pop 360ms ease-out',
+            WebkitTapHighlightColor: 'transparent',
+          }}>I'm done</button>
+        )}
         <button onClick={() => onShowQuest(page.id)} title="Word Quest" aria-label="Word Quest" style={{
           width: 42, height: 42, flexShrink: 0,
           background: 'var(--accent-2)', color: '#fff',
@@ -172,7 +184,7 @@ function MobileColoringScreen({ page, progress, onProgress, onBack, onComplete, 
           boxShadow: '5px 6px 0 rgba(0,0,0,0.18)',
           padding: 10,
         }} className="paper-fiber">
-          <div style={{ position: 'relative', width: '100%', height: '100%' }}>
+          <div ref={c.artRef} style={{ position: 'relative', width: '100%', height: '100%' }}>
             <Comp fills={fills} onRegion={c.handleRegion} alive={false} />
             <StrokesLayer strokes={strokes} />
             <BrushCanvas
@@ -194,7 +206,7 @@ function MobileColoringScreen({ page, progress, onProgress, onBack, onComplete, 
         </div>
 
         {/* Mid-progress hint pop */}
-        {c.showHint && (
+        {c.tip && (
           <div style={{
             position: 'absolute', bottom: 12, left: 12, right: 12,
             background: 'var(--ink)', color: 'var(--paper)',
@@ -204,8 +216,8 @@ function MobileColoringScreen({ page, progress, onProgress, onBack, onComplete, 
             display: 'flex', gap: 10, alignItems: 'flex-start',
           }}>
             <div style={{ flex: 1 }}>
-              <div style={{ fontFamily: 'var(--font-hand)', fontSize: 16, color: 'var(--accent-3)', lineHeight: 1 }}>halfway there!</div>
-              <div style={{ fontSize: 12, marginTop: 4, lineHeight: 1.4 }}>{page.fact}</div>
+              <div style={{ fontFamily: 'var(--font-hand)', fontSize: 16, color: 'var(--accent-3)', lineHeight: 1 }}>{c.tip.title}</div>
+              <div style={{ fontSize: 12, marginTop: 4, lineHeight: 1.4 }}>{c.tip.text}</div>
             </div>
             <button onClick={c.closeHint} aria-label="Close tip" style={{ background: 'transparent', color: 'var(--paper)', border: 'none', fontSize: 20, lineHeight: 1, padding: 0, flexShrink: 0 }}>×</button>
           </div>
@@ -231,7 +243,7 @@ function MobileColoringScreen({ page, progress, onProgress, onBack, onComplete, 
             padding: '0 14px 4px',
           }}>
             <div style={{
-              fontFamily: 'var(--font-display)', fontSize: 10, fontWeight: 800,
+              fontFamily: 'var(--font-display)', fontSize: 11, fontWeight: 800,
               color: '#fff', letterSpacing: '0.1em', textTransform: 'uppercase',
               textShadow: '1px 1px 0 rgba(0,0,0,0.25)',
             }}>Crayon Box</div>
@@ -268,8 +280,8 @@ function MobileColoringScreen({ page, progress, onProgress, onBack, onComplete, 
               background: 'var(--paper)', border: '2px dashed var(--rule)',
               borderRadius: 10, alignItems: 'center', flexShrink: 0,
             }}>
-              {[{w:5,px:8},{w:10,px:12},{w:20,px:18}].map(s => (
-                <button key={s.w} onClick={() => c.setBrushWidth(s.w)} style={{
+              {[{w:5,px:8,name:'Small'},{w:10,px:12,name:'Medium'},{w:20,px:18,name:'Large'}].map(s => (
+                <button key={s.w} onClick={() => c.setBrushWidth(s.w)} aria-label={s.name + ' brush'} aria-pressed={brushWidth === s.w} style={{
                   width: 28, height: 28, padding: 0,
                   background: brushWidth === s.w ? 'var(--ink)' : 'var(--paper-2)',
                   border: '2px solid var(--ink)', borderRadius: 999,
@@ -282,7 +294,7 @@ function MobileColoringScreen({ page, progress, onProgress, onBack, onComplete, 
           )}
           <div style={{ width: 1, alignSelf: 'stretch', background: 'var(--rule)', flexShrink: 0, margin: '0 2px' }} />
           <MToolButton icon="↶" label="Undo" onClick={c.handleUndo} disabled={!c.canUndo} />
-          <MToolButton icon="🧽" label="Erase" onClick={c.toggleErase} active={brushMode === 'erase' || color === '#FFFFFF'} />
+          <MToolButton icon="🧽" label="Erase" onClick={c.toggleErase} active={c.erasing} />
           <MToolButton icon="🎲" label="Random" onClick={c.handleRandom} />
           <MToolButton icon="🗑" label="Clear" onClick={c.handleClear} disabled={!c.canClear} />
         </div>

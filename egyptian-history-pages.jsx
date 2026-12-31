@@ -487,7 +487,6 @@ function ScribeSVG({ fills, onRegion, alive }) {
   return (
     <svg viewBox="0 0 600 600" width="100%" height="100%" stroke={STROKE} strokeWidth={STROKE_W} strokeLinejoin="round" strokeLinecap="round">
       {/* sky */}
-      <rect x="20" y="20" width="560" height="560" rx="28" {...reg(fills, onRegion, 'sky')} />
 
       {/* sandstone wall behind */}
       <rect x="20" y="20" width="560" height="380" {...reg(fills, onRegion, 'wall')} />
@@ -625,7 +624,6 @@ function ScribeSVG({ fills, onRegion, alive }) {
       {/* face — profile (facing right toward writing) */}
       <path d="M 168 244 Q 168 296 200 300 Q 240 300 244 254 Q 242 220 220 210 Q 188 210 168 244 Z" {...reg(fills, onRegion, 'face')} />
       {/* ear */}
-      <path d="M 174 264 Q 162 264 160 274 Q 168 280 174 278 Z" {...reg(fills, onRegion, 'ear')} />
       <circle cx="170" cy="272" r="2" fill={STROKE} stroke="none" />
       {/* wig — black, sleek bob */}
       <path d="M 168 236 Q 162 192 220 188 Q 252 196 252 236 Q 244 232 244 252 L 168 250 Z" {...reg(fills, onRegion, 'wig')} />
@@ -767,7 +765,7 @@ const EGYPTIAN_PAGES = [
     readingLevel: { lexile: 700, gradeBand: '3–4', guidedReading: 'N', wordCount: 26, complexity: 'Moderate' },
     keyVocab: ['scribe', 'papyrus', 'hieroglyph', 'reed', 'cartouche'],
     standards: ['RI.3.7', 'RI.3.4', 'RI.4.1', 'SL.3.2'],
-    regions: ['sky','wall','cartouche','floor','mat','legs','foot','kilt','belt','torso','collar','arm-l','hand-l','arm-r','hand-r','papyrus','palette','neck','face','ear','wig','wig-back','banner'],
+    regions: ['wall','cartouche','floor','mat','legs','foot','kilt','belt','torso','collar','arm-l','hand-l','arm-r','hand-r','papyrus','palette','neck','face','wig','wig-back','banner'],
     quest: {
       heading: 'The Scribe\u2019s Craft',
       author: 'Ancient Egypt · 1500 BC',

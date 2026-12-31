@@ -311,7 +311,6 @@ function ToriiGateSVG({ fills, onRegion, alive }) {
       {/* nuki (second beam below) */}
       <rect x="156" y="262" width="288" height="22" {...reg(fills, onRegion, 'nuki')} />
       {/* center support post connecting beams */}
-      <rect x="294" y="244" width="12" height="20" {...reg(fills, onRegion, 'support')} />
       {/* gakuzuka (center plaque between beams above nuki) */}
       <rect x="282" y="226" width="36" height="40" {...reg(fills, onRegion, 'plaque')} />
       <text x="300" y="248" textAnchor="middle" fontFamily="Fraunces, serif" fontSize="22" fontWeight="900" fill={STROKE} stroke="none" style={{ pointerEvents: 'none' }}>神</text>
@@ -527,7 +526,7 @@ const JAPAN_PAGES = [
     readingLevel: { lexile: 760, gradeBand: '3–4', guidedReading: 'N', wordCount: 30, complexity: 'Moderate' },
     keyVocab: ['shrine', 'sacred', 'torii', 'tide', 'Shinto'],
     standards: ['RI.4.7', 'RI.4.4', 'RI.3.7', 'SL.4.2'],
-    regions: ['sky','sun','cloud-1','cloud-2','mountain-l','mountain-r','sea','shore','kasagi','kasagi-tip-l','kasagi-tip-r','nuki','support','plaque','pillar-l','pillar-r','collar-l-top','collar-l-bot','collar-r-top','collar-r-bot','strut-l','strut-r','boat','boat-sail','banner'],
+    regions: ['sky','sun','cloud-1','cloud-2','mountain-l','mountain-r','sea','shore','kasagi','kasagi-tip-l','kasagi-tip-r','nuki','plaque','pillar-l','pillar-r','collar-l-top','collar-l-bot','collar-r-top','collar-r-bot','strut-l','strut-r','boat','boat-sail','banner'],
     quest: {
       heading: 'Gate of the Spirits',
       author: 'Japan · Shinto Shrine',

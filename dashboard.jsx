@@ -37,7 +37,7 @@ function EraCoverage({ pages, progressMap }) {
       m[p.eraLabel].pages.push(p);
       const pr = progressMap[p.id];
       if (pr?.completed) m[p.eraLabel].completed += 1;
-      else if (pr?.fills && Object.keys(pr.fills).length > 0) m[p.eraLabel].started += 1;
+      else if (hasStarted(pr)) m[p.eraLabel].started += 1;
     });
     return m;
   }, [pages, progressMap]);
@@ -130,7 +130,7 @@ function Recommendations({ pages, progressMap, onOpen }) {
     });
     if (questPractice) out.push({
       tag: 'Word Quest practice',
-      reason: 'Got close last time — one more round will earn the sticker.',
+      reason: 'Got close last time — one more round could solve it.',
       page: questPractice,
     });
 
@@ -165,7 +165,7 @@ function Recommendations({ pages, progressMap, onOpen }) {
             alignSelf: 'flex-start',
             background: r.page.eraColor, color: '#fff',
             padding: '2px 10px', borderRadius: 999,
-            fontSize: 10, fontWeight: 800, letterSpacing: '0.08em', textTransform: 'uppercase',
+            fontSize: 11, fontWeight: 800, letterSpacing: '0.08em', textTransform: 'uppercase',
           }}>{r.tag}</div>
           <div style={{ display: 'flex', gap: 12, alignItems: 'center' }}>
             <div style={{ width: 60, height: 60, borderRadius: 10, background: r.page.bgPreview, border: '2px solid var(--ink)', overflow: 'hidden', flex: '0 0 60px' }}>
@@ -275,8 +275,7 @@ function DashboardScreen({ progressMap, pages, tweaks, setTweak, voiceList, onBa
     pages.forEach(p => {
       const pr = progressMap[p.id];
       if (!pr) return;
-      const c = pr.fills ? Object.keys(pr.fills).filter(k => pr.fills[k] !== '#FFFFFF').length : 0;
-      if (c > 0) started += 1;
+      if (hasStarted(pr)) started += 1;
       if (pr.completed) completed += 1;
       if (pr.questSolved) questsSolved += 1;
       questCorrect += pr.quest?.correct || 0;
@@ -294,8 +293,8 @@ function DashboardScreen({ progressMap, pages, tweaks, setTweak, voiceList, onBa
     const arr = pages.slice();
     if (sortBy === 'lexile') arr.sort((a, b) => (a.readingLevel?.lexile || 0) - (b.readingLevel?.lexile || 0));
     else if (sortBy === 'status') arr.sort((a, b) => {
-      const sa = progressMap[a.id]?.completed ? 0 : (progressMap[a.id]?.fills ? 1 : 2);
-      const sb = progressMap[b.id]?.completed ? 0 : (progressMap[b.id]?.fills ? 1 : 2);
+      const sa = progressMap[a.id]?.completed ? 0 : (hasStarted(progressMap[a.id]) ? 1 : 2);
+      const sb = progressMap[b.id]?.completed ? 0 : (hasStarted(progressMap[b.id]) ? 1 : 2);
       return sa - sb;
     });
     return arr;
@@ -406,7 +405,7 @@ function DashboardScreen({ progressMap, pages, tweaks, setTweak, voiceList, onBa
         {/* KPIs */}
         <div style={{ display: 'flex', gap: 14, flexWrap: 'wrap', marginTop: 22 }}>
           <KpiCard icon="📖" value={`${stats.completed}/${stats.n}`} label="Pages completed" sub={`${stats.started} started`} accent="#5A8F4A" />
-          <KpiCard icon="📜" value={stats.questsSolved} label="Word Quests solved" sub={stats.questsSolved === stats.completed ? 'on every finished page' : 'stickers earned'} accent="var(--accent-2)" />
+          <KpiCard icon="📜" value={stats.questsSolved} label="Word Quests solved" sub={stats.questsSolved === stats.completed ? 'on every finished page' : `of ${stats.n}`} accent="var(--accent-2)" />
           <KpiCard icon="🎯" value={stats.accuracy !== null ? stats.accuracy + '%' : '—'} label="Quest accuracy" sub={stats.accuracy !== null ? `${stats.questCorrect} correct / ${stats.questWrong} retries` : 'No attempts yet'} accent="var(--accent)" />
           <KpiCard icon="⏱" value={totalTime} label="Time on task" sub="All pages combined" accent="var(--accent-3)" />
         </div>
@@ -496,7 +495,7 @@ function DashboardScreen({ progressMap, pages, tweaks, setTweak, voiceList, onBa
                 </div>
                 {p.keyVocab && p.keyVocab.length > 0 && (
                   <>
-                    <div style={{ fontSize: 10, color: 'var(--ink-soft)', textTransform: 'uppercase', letterSpacing: '0.08em', fontWeight: 800, marginBottom: 3 }}>Key vocab</div>
+                    <div style={{ fontSize: 11, color: 'var(--ink-soft)', textTransform: 'uppercase', letterSpacing: '0.08em', fontWeight: 800, marginBottom: 3 }}>Key vocab</div>
                     <div style={{ fontSize: 12, color: 'var(--ink)', fontStyle: 'italic', lineHeight: 1.4 }}>
                       {p.keyVocab.join(', ')}
                     </div>

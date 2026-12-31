@@ -1,16 +1,17 @@
 // =================================================================
 // Coloring Screen — the heart of the app.
-// Tap a region with the selected crayon to fill it. Eraser to reset.
+// Tap a region with the selected crayon to fill it. Erase to reset.
 // Undo, palette, brush info, completion detection.
 // =================================================================
 const { useState: useStateCol, useEffect: useEffectCol, useRef: useRefCol, useMemo: useMemoCol } = React;
 
 function CrayonSwatch({ crayon, active, onClick }) {
-  const isEraser = crayon.hex === '#FFFFFF';
   return (
     <button
       onClick={onClick}
       title={crayon.name}
+      aria-label={crayon.name + ' crayon'}
+      aria-pressed={active}
       style={{
         position: 'relative',
         width: 56, height: 64,
@@ -23,10 +24,10 @@ function CrayonSwatch({ crayon, active, onClick }) {
       {/* crayon body */}
       <svg viewBox="0 0 56 90" width="56" height="64" style={{ display: 'block' }}>
         {/* tip */}
-        <polygon points="14,4 42,4 36,22 20,22" fill={isEraser ? '#F4A6BC' : crayon.hex} stroke="#1A1A22" strokeWidth="2.5" strokeLinejoin="round" />
+        <polygon points="14,4 42,4 36,22 20,22" fill={crayon.hex} stroke="#1A1A22" strokeWidth="2.5" strokeLinejoin="round" />
         <line x1="22" y1="14" x2="34" y2="14" stroke="#1A1A22" strokeWidth="1.5" />
         {/* body */}
-        <rect x="10" y="22" width="36" height="58" rx="4" fill={isEraser ? '#FFFDF5' : crayon.hex} stroke="#1A1A22" strokeWidth="2.5" />
+        <rect x="10" y="22" width="36" height="58" rx="4" fill={crayon.hex} stroke="#1A1A22" strokeWidth="2.5" />
         {/* label band */}
         <rect x="10" y="44" width="36" height="14" fill="#FFFDF5" stroke="#1A1A22" strokeWidth="1.5" />
         {/* Full name; the long ones (Sunshine, Caramel, Bubblegum) are squeezed to fit the band */}
@@ -34,9 +35,6 @@ function CrayonSwatch({ crayon, active, onClick }) {
           {...(crayon.name.length > 6 ? { textLength: 33, lengthAdjust: 'spacingAndGlyphs' } : {})}>{crayon.name.toUpperCase()}</text>
         {/* tip highlight */}
         <polygon points="20,22 36,22 32,30 24,30" fill="rgba(0,0,0,0.18)" />
-        {isEraser && (
-          <text x="28" y="38" textAnchor="middle" fontSize="14" fontWeight="900" fill="#1A1A22" stroke="none">✕</text>
-        )}
       </svg>
       {active && (
         <div style={{
@@ -48,13 +46,13 @@ function CrayonSwatch({ crayon, active, onClick }) {
   );
 }
 
-function ToolButton({ icon, label, onClick, disabled, color }) {
+function ToolButton({ icon, label, onClick, disabled, color, active }) {
   return (
-    <button onClick={onClick} disabled={disabled} style={{
+    <button onClick={onClick} disabled={disabled} aria-pressed={active} style={{
       display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 4,
       padding: '10px 12px',
-      background: 'var(--paper)',
-      color: disabled ? 'var(--ink-soft)' : 'var(--ink)',
+      background: active ? 'var(--ink)' : 'var(--paper)',
+      color: active ? 'var(--paper)' : disabled ? 'var(--ink-soft)' : 'var(--ink)',
       border: '2.5px solid var(--ink)',
       borderRadius: 14,
       boxShadow: disabled ? 'none' : '3px 3px 0 var(--ink)',
@@ -77,9 +75,11 @@ function ColoringScreen({ page, progress, onProgress, onBack, onComplete, onShow
   return (
     <div style={{ width: '100%', height: '100%', display: 'flex', flexDirection: 'column', background: 'var(--paper)' }} className="paper-grain">
 
+      <ScreenReaderStatus>{c.status}</ScreenReaderStatus>
+
       {/* Top bar */}
       <div style={{
-        display: 'flex', alignItems: 'center', gap: 16,
+        display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 16, rowGap: 8, // a narrow screen puts the buttons on their own row
         padding: '12px 22px',
         background: 'var(--paper-2)',
         borderBottom: '2.5px solid var(--ink)',
@@ -102,10 +102,11 @@ function ColoringScreen({ page, progress, onProgress, onBack, onComplete, onShow
             <div style={{
               background: page.eraColor, color: '#fff',
               padding: '2px 10px', borderRadius: 999,
-              fontSize: 10, fontWeight: 800, letterSpacing: '0.1em', textTransform: 'uppercase',
+              fontSize: 11, fontWeight: 800, letterSpacing: '0.06em', textTransform: 'uppercase',
+              flexShrink: 0, whiteSpace: 'nowrap',
               border: '1.5px solid var(--ink)',
             }}>{page.eraLabel}</div>
-            <div style={{ fontSize: 12, color: 'var(--ink-soft)', fontWeight: 600 }}>{page.subtitle}</div>
+            <div style={{ fontSize: 12, color: 'var(--ink-soft)', fontWeight: 600, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{page.subtitle}</div>
           </div>
           <div style={{ fontFamily: 'var(--font-display)', fontSize: 24, fontWeight: 800, lineHeight: 1.05, letterSpacing: '-0.01em' }}>{page.title}</div>
         </div>
@@ -127,6 +128,17 @@ function ColoringScreen({ page, progress, onProgress, onBack, onComplete, onShow
               color: 'var(--ink)', letterSpacing: '-0.02em',
             }}>{pct}%</div>
           </div>
+          {c.canFinish && (
+            <button onClick={c.finish} style={{
+              padding: '10px 16px',
+              background: '#2D6A4F', color: '#fff',
+              border: '2.5px solid var(--ink)', borderRadius: 14,
+              boxShadow: '3px 3px 0 var(--ink)',
+              fontFamily: 'var(--font-display)', fontWeight: 800, fontSize: 14,
+              minHeight: 53, whiteSpace: 'nowrap', cursor: 'pointer',
+              animation: 'pop 360ms ease-out',
+            }}>✓ I'm done</button>
+          )}
           <button onClick={() => onShowQuest(page.id)} style={{
             padding: '10px 16px 10px 12px',
             background: 'var(--accent-2)', color: '#fff',
@@ -166,7 +178,7 @@ function ColoringScreen({ page, progress, onProgress, onBack, onComplete, onShow
             ].map(t => {
               const active = mode === t.id;
               return (
-                <button key={t.id} onClick={() => c.selectMode(t.id)} style={{
+                <button key={t.id} onClick={() => c.selectMode(t.id)} aria-pressed={active} style={{
                   display: 'flex', alignItems: 'center', gap: 4,
                   padding: '6px 4px',
                   background: active ? 'var(--ink)' : 'transparent',
@@ -191,12 +203,12 @@ function ColoringScreen({ page, progress, onProgress, onBack, onComplete, onShow
               border: '2.5px dashed var(--rule)', borderRadius: 12,
               display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 6,
             }}>
-              <div style={{ fontFamily: 'var(--font-display)', fontSize: 10, fontWeight: 800, color: 'var(--ink-soft)', textTransform: 'uppercase', letterSpacing: '0.06em' }}>Size</div>
+              <div style={{ fontFamily: 'var(--font-display)', fontSize: 11, fontWeight: 800, color: 'var(--ink-soft)', textTransform: 'uppercase', letterSpacing: '0.06em' }}>Size</div>
               <div style={{ display: 'flex', flexDirection: 'column', gap: 6, alignItems: 'center' }}>
-                {[{ w: 5, px: 8 }, { w: 12, px: 14 }, { w: 24, px: 22 }].map(s => {
+                {[{ w: 5, px: 8, name: 'Small' }, { w: 12, px: 14, name: 'Medium' }, { w: 24, px: 22, name: 'Large' }].map(s => {
                   const active = brushWidth === s.w;
                   return (
-                    <button key={s.w} onClick={() => c.setBrushWidth(s.w)} style={{
+                    <button key={s.w} onClick={() => c.setBrushWidth(s.w)} aria-label={s.name + ' brush'} aria-pressed={active} style={{
                       width: 34, height: 34, padding: 0,
                       background: active ? 'var(--ink)' : 'var(--paper-2)',
                       border: '2px solid var(--ink)', borderRadius: 999,
@@ -211,7 +223,7 @@ function ColoringScreen({ page, progress, onProgress, onBack, onComplete, onShow
           )}
 
           <ToolButton icon="↶" label="Undo" onClick={c.handleUndo} disabled={!c.canUndo} />
-          <ToolButton icon="🧽" label={mode === 'brush' ? (brushMode === 'erase' ? 'Erasing' : 'Erase') : 'Erase'} onClick={c.toggleErase} />
+          <ToolButton icon="🧽" label={mode === 'brush' ? (brushMode === 'erase' ? 'Erasing' : 'Erase') : 'Erase'} onClick={c.toggleErase} active={c.erasing} />
           <ToolButton icon="🎲" label="Random" onClick={c.handleRandom} />
           <ToolButton icon="🗑" label="Clear" onClick={c.handleClear} disabled={!c.canClear} />
           <div style={{ flex: 1 }} />
@@ -239,7 +251,7 @@ function ColoringScreen({ page, progress, onProgress, onBack, onComplete, onShow
             boxShadow: '10px 12px 0 rgba(0,0,0,0.18)',
             padding: 18,
           }} className="paper-fiber">
-            <div style={{ position: 'relative', width: '100%', height: '100%' }}>
+            <div ref={c.artRef} style={{ position: 'relative', width: '100%', height: '100%' }}>
               <Comp fills={fills} onRegion={c.handleRegion} alive={false} />
               <StrokesLayer strokes={strokes} />
               <BrushCanvas
@@ -262,7 +274,7 @@ function ColoringScreen({ page, progress, onProgress, onBack, onComplete, onShow
           </div>
 
           {/* Mid-progress hint pop-up */}
-          {c.showHint && (
+          {c.tip && (
             <div style={{
               position: 'absolute', bottom: 24, right: 24,
               maxWidth: 340,
@@ -273,9 +285,9 @@ function ColoringScreen({ page, progress, onProgress, onBack, onComplete, onShow
             }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: 12 }}>
                 <div>
-                  <div style={{ fontFamily: 'var(--font-hand)', fontSize: 20, color: 'var(--accent-3)', lineHeight: 1 }}>halfway there!</div>
-                  <div style={{ fontSize: 14, marginTop: 6, lineHeight: 1.45 }}>{page.fact}</div>
-                  <button onClick={() => window.speech && window.speech.speak(page.fact, { rate: 0.92 })} style={{
+                  <div style={{ fontFamily: 'var(--font-hand)', fontSize: 20, color: 'var(--accent-3)', lineHeight: 1 }}>{c.tip.title}</div>
+                  <div style={{ fontSize: 14, marginTop: 6, lineHeight: 1.45 }}>{c.tip.text}</div>
+                  <button onClick={() => window.speech && window.speech.speak(c.tip.text, { rate: 0.92 })} style={{
                     marginTop: 10,
                     padding: '6px 12px',
                     background: 'var(--accent-3)', color: 'var(--ink)',

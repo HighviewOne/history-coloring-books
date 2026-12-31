@@ -27,10 +27,10 @@ function TajMahalSVG({ fills, onRegion, alive }) {
       {[100, 200, 400, 500].map((x, i) => (
         <g key={`min-${i}`}>
           <rect x={x-12} y="200" width="24" height="184" {...reg(fills, onRegion, `minaret-${i}`)} />
-          {/* mid-band rings */}
+          {/* mid-band rings (the lower ones of the inner minarets would be hidden behind the building) */}
           <rect x={x-14} y="240" width="28" height="6" {...reg(fills, onRegion, `min-band-${i}-a`)} />
-          <rect x={x-14} y="294" width="28" height="6" {...reg(fills, onRegion, `min-band-${i}-b`)} />
-          <rect x={x-14} y="348" width="28" height="6" {...reg(fills, onRegion, `min-band-${i}-c`)} />
+          {i !== 1 && i !== 2 && <rect x={x-14} y="294" width="28" height="6" {...reg(fills, onRegion, `min-band-${i}-b`)} />}
+          {i !== 1 && i !== 2 && <rect x={x-14} y="348" width="28" height="6" {...reg(fills, onRegion, `min-band-${i}-c`)} />}
           {/* small balcony cupolas */}
           <path d="M -14 0 Q -14 -12 0 -14 Q 14 -12 14 0 L 14 4 L -14 4 Z" transform={`translate(${x} 200)`} {...reg(fills, onRegion, `min-cap-${i}`)} />
           {/* finial */}
@@ -535,7 +535,7 @@ const INDIA_PAGES = [
     readingLevel: { lexile: 820, gradeBand: '4–5', guidedReading: 'P', wordCount: 30, complexity: 'Challenging' },
     keyVocab: ['emperor', 'mausoleum', 'marble', 'minaret', 'monument'],
     standards: ['RI.4.7', 'RI.4.4', 'RI.4.1', 'SL.4.2'],
-    regions: ['sky','sun','cloud-l','cloud-r','horizon','minaret-0','minaret-1','minaret-2','minaret-3','min-cap-0','min-cap-1','min-cap-2','min-cap-3','min-band-0-a','min-band-0-b','min-band-0-c','min-band-1-a','min-band-1-b','min-band-1-c','min-band-2-a','min-band-2-b','min-band-2-c','min-band-3-a','min-band-3-b','min-band-3-c','base','wing-l','wing-r','main-arch','side-arch-l','side-arch-r','side-arch-ll','side-arch-rr','dome-main','dome-neck','finial-orb','chhatri-l-base','chhatri-l-dome','chhatri-r-base','chhatri-r-dome','platform','pool','lawn-l','lawn-r','walkway','cypress-l','cypress-r','cypress-trunk-l','cypress-trunk-r','banner'],
+    regions: ['sky','sun','cloud-l','cloud-r','horizon','minaret-0','minaret-1','minaret-2','minaret-3','min-cap-0','min-cap-1','min-cap-2','min-cap-3','min-band-0-a','min-band-0-b','min-band-0-c','min-band-1-a','min-band-2-a','min-band-3-a','min-band-3-b','min-band-3-c','base','wing-l','wing-r','main-arch','side-arch-l','side-arch-r','side-arch-ll','side-arch-rr','dome-main','dome-neck','finial-orb','chhatri-l-base','chhatri-l-dome','chhatri-r-base','chhatri-r-dome','platform','pool','lawn-l','lawn-r','walkway','cypress-l','cypress-r','cypress-trunk-l','cypress-trunk-r','banner'],
     quest: {
       heading: 'A Monument of Love',
       author: 'Mughal Empire · 1653',

@@ -235,7 +235,7 @@ function MayanPyramidSVG({ fills, onRegion, alive }) {
       {/* jungle silhouette behind pyramid */}
       <path d="M 20 380 Q 60 320 100 360 Q 140 300 180 360 Q 220 320 260 360 Q 300 310 340 360 Q 380 320 420 360 Q 460 300 500 360 Q 540 320 580 380 L 580 460 L 20 460 Z" {...reg(fills, onRegion, 'jungle')} />
 
-      {/* ---- El Castillo pyramid — 9 stepped levels ---- */}
+      {/* ---- El Castillo pyramid — stepped levels (the temple hides the ninth) ---- */}
       {[
         { y: 446, w: 480 }, // bottom
         { y: 422, w: 432 },
@@ -245,7 +245,6 @@ function MayanPyramidSVG({ fills, onRegion, alive }) {
         { y: 326, w: 240 },
         { y: 302, w: 192 },
         { y: 278, w: 144 },
-        { y: 254, w: 96 },  // top
       ].map((s, i) => (
         <rect key={`p-${i}`} x={300 - s.w/2} y={s.y - 24} width={s.w} height="24" {...reg(fills, onRegion, `step-${i}`)} />
       ))}
@@ -524,7 +523,7 @@ const LATIN_AMERICAN_PAGES = [
     readingLevel: { lexile: 800, gradeBand: '4–5', guidedReading: 'O', wordCount: 30, complexity: 'Challenging' },
     keyVocab: ['Maya', 'pyramid', 'temple', 'serpent', 'astronomer'],
     standards: ['RI.4.7', 'RI.4.4', 'RI.4.1', 'SL.4.2'],
-    regions: ['sky','sun','cloud','jungle','step-0','step-1','step-2','step-3','step-4','step-5','step-6','step-7','step-8','stair','stair-rail-l','stair-rail-r','serpent-l','serpent-l-mouth','serpent-r','serpent-r-mouth','temple','temple-roof','roof-comb','temple-door','ground','palm-trunk','palm-leaf-l','palm-leaf-r','palm-leaf-u','palm-leaf-d','stone','iguana-body','iguana-head','banner'],
+    regions: ['sky','sun','cloud','jungle','step-0','step-1','step-2','step-3','step-4','step-5','step-6','step-7','stair','stair-rail-l','stair-rail-r','serpent-l','serpent-l-mouth','serpent-r','serpent-r-mouth','temple','temple-roof','roof-comb','temple-door','ground','palm-trunk','palm-leaf-l','palm-leaf-r','palm-leaf-u','palm-leaf-d','stone','iguana-body','iguana-head','banner'],
     quest: {
       heading: 'Temple of the Serpent',
       author: 'Maya · c. 1000 AD',

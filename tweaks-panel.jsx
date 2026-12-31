@@ -91,6 +91,7 @@ const __TWEAKS_STYLE = `
 
   .twk-slider{appearance:none;-webkit-appearance:none;width:100%;height:4px;margin:6px 0;
     border-radius:999px;background:rgba(0,0,0,.12);outline:none}
+  .twk-field:focus-visible,.twk-slider:focus-visible,.twk-num input:focus-visible{outline:2px solid #1B6EF3;outline-offset:2px}
   .twk-slider::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;
     width:14px;height:14px;border-radius:50%;background:#fff;
     border:.5px solid rgba(0,0,0,.12);box-shadow:0 1px 3px rgba(0,0,0,.2);cursor:default}

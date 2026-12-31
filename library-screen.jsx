@@ -78,7 +78,7 @@ function CollectionTabs({ value, onChange, counts }) {
 function PageThumb({ page, progress }) {
   const Comp = page.Component;
   const total = page.regions.length;
-  const colored = progress?.fills ? Object.keys(progress.fills).filter(k => page.regions.includes(k) && progress.fills[k] !== '#FFFFFF').length : 0;
+  const colored = countColored(page, progress);
   // Use real fills for completed/in-progress to show colorful preview; empty otherwise.
   const fills = progress?.fills || {};
   return (
@@ -111,9 +111,9 @@ function PageThumb({ page, progress }) {
 
 function PageCard({ page, progress, onOpen }) {
   const total = page.regions.length;
-  const colored = progress?.fills ? Object.keys(progress.fills).filter(k => page.regions.includes(k) && progress.fills[k] !== '#FFFFFF').length : 0;
+  const colored = countColored(page, progress);
   const pct = total ? Math.round((colored / total) * 100) : 0;
-  const started = colored > 0 || progress?.completed;
+  const started = hasStarted(progress);
   return (
     <button onClick={() => onOpen(page.id)} style={{
       textAlign: 'left',
@@ -138,7 +138,7 @@ function PageCard({ page, progress, onOpen }) {
             color: '#fff',
             borderRadius: 999,
             padding: '3px 11px',
-            fontSize: 10, fontWeight: 800, letterSpacing: '0.1em',
+            fontSize: 11, fontWeight: 800, letterSpacing: '0.1em',
             textTransform: 'uppercase',
             marginBottom: 6,
             border: '1.5px solid var(--ink)',
@@ -259,7 +259,7 @@ function LibraryScreen({ progressMap, onOpen, onGrownUps }) {
               <span style={{ color: 'var(--accent)' }}>Hear the story.</span>
             </h2>
             <p style={{ margin: '14px 0 20px', fontSize: 16, color: 'var(--ink-soft)', lineHeight: 1.5, maxWidth: 460 }}>
-              Tap any picture to color it in. When you finish, the page comes alive—and you can earn a sticker by guessing the missing words from a famous speech.
+              Tap any picture to color it in. When you finish, the page comes alive and you earn a sticker. Then try the Word Quest: can you guess the missing words?
             </p>
             <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
               <button onClick={() => onOpen('mlk')} style={{
@@ -289,7 +289,7 @@ function LibraryScreen({ progressMap, onOpen, onGrownUps }) {
           </div>
           <div style={{ position: 'relative', background: '#FFE9B8', borderLeft: '2.5px solid var(--ink)' }}>
             <div style={{ position: 'absolute', inset: 0, padding: 14 }}>
-              <MLKSVG fills={{ sun: '#FFC857', sky: '#CFEAF8', 'cloud-l': '#FFFFFF', 'cloud-r': '#FFFFFF', face: '#C9824C', hair: '#3A1F0F', suit: '#1B1B1B', tie: '#7A1A78', shirt: '#FFFDF5', podium: '#7B4B25', 'podium-seal': '#F4A6BC', 'mic-head': '#4A5568', 'lapel-l': '#0E0E10', 'lapel-r': '#0E0E10', crowd: '#3A0CA3', neck: '#C9824C' }} onRegion={null} alive={true} />
+              <MLKSVG fills={{ sun: '#FFC857', sky: '#CFEAF8', 'cloud-l': '#FFFFFF', 'cloud-r': '#FFFFFF', face: '#C9824C', hair: '#3A1F0F', suit: '#1B1B1B', tie: '#7A1A78', shirt: '#FFFDF5', podium: '#7B4B25', 'podium-seal': '#F4A6BC', 'lapel-l': '#0E0E10', 'lapel-r': '#0E0E10', crowd: '#3A0CA3', neck: '#C9824C' }} onRegion={null} alive={true} />
             </div>
           </div>
         </div>
