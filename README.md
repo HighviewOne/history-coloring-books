@@ -146,6 +146,7 @@ keyboard use, reduced motion, saving and two open tabs.
 ├── pages-data.jsx                    ← Master page registry (shared)
 ├── shared-hooks.jsx                  ← Progress, coloring + Word Quest logic (shared)
 ├── brush-layer.jsx                   ← Freehand drawing engine (shared)
+├── page-frame.jsx                    ← Clips every picture to the rounded frame (shared)
 ├── audio.jsx                         ← Speech + sound wrappers (shared)
 ├── tweaks-panel.jsx                  ← Settings panel (shared)
 │

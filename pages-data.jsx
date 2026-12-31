@@ -43,45 +43,47 @@ function StarShape({ cx, cy, size = 22, id, fills, onRegion, points = 5 }) {
 function LibertyBellSVG({ fills, onRegion, alive }) {
   return (
     <svg viewBox="0 0 600 600" width="100%" height="100%" stroke={STROKE} strokeWidth={STROKE_W} strokeLinejoin="round" strokeLinecap="round">
-      {/* sky background */}
       <rect x="20" y="20" width="560" height="560" rx="28" {...reg(fills, onRegion, 'sky')} />
-      {/* corner stars */}
       <g style={alive ? { animation: 'twinkle 1.6s ease-in-out infinite' } : null}>
-        <StarShape cx={90} cy={90} size={22} id="star-tl" fills={fills} onRegion={onRegion} />
+      <StarShape cx={90} cy={86} size={22} id="star-tl" fills={fills} onRegion={onRegion} />
       </g>
       <g style={alive ? { animation: 'twinkle 1.6s ease-in-out infinite', animationDelay: '0.4s' } : null}>
-        <StarShape cx={510} cy={90} size={22} id="star-tr" fills={fills} onRegion={onRegion} />
+      <StarShape cx={510} cy={86} size={22} id="star-tr" fills={fills} onRegion={onRegion} />
       </g>
-      {/* ground platform */}
-      <path d="M 60 510 Q 300 480 540 510 L 540 560 L 60 560 Z" {...reg(fills, onRegion, 'ground')} />
-      {/* yoke (wood beam) */}
-      <rect x="180" y="120" width="240" height="34" rx="6" {...reg(fills, onRegion, 'yoke')} />
-      <rect x="195" y="154" width="14" height="22" {...reg(fills, onRegion, 'post-l')} />
-      <rect x="391" y="154" width="14" height="22" {...reg(fills, onRegion, 'post-r')} />
-      {/* bell group — alive animation rocks it */}
-      <g style={alive ? { animation: 'wave-flag 1.8s ease-in-out infinite', transformOrigin: '300px 130px' } : null}>
-        {/* crown loop */}
-        <path d="M 280 120 Q 280 88 300 88 Q 320 88 320 120 Z" {...reg(fills, onRegion, 'crown')} />
-        {/* bell body */}
-        <path d="M 215 176 L 385 176 L 415 390 L 185 390 Z" {...reg(fills, onRegion, 'body')} />
-        {/* decoration band line */}
-        <line x1="220" y1="226" x2="380" y2="226" stroke={STROKE} strokeWidth="2.4" />
-        <line x1="218" y1="240" x2="382" y2="240" stroke={STROKE} strokeWidth="1.6" />
-        {/* rim (wider lip) */}
-        <path d="M 170 390 L 430 390 L 425 432 L 175 432 Z" {...reg(fills, onRegion, 'rim')} />
-        {/* foot */}
-        <rect x="195" y="432" width="210" height="18" rx="3" {...reg(fills, onRegion, 'foot')} />
-        {/* clapper */}
-        <ellipse cx="300" cy="380" rx="22" ry="28" {...reg(fills, onRegion, 'clapper')} />
-        {/* crack — outline only (non-colorable) */}
-        <path d="M 348 188 Q 340 230 358 270 Q 346 312 362 358" fill="none" stroke={STROKE} strokeWidth="3" />
+      <StarShape cx={58} cy={280} size={14} id="star-l" fills={fills} onRegion={onRegion} />
+      <StarShape cx={542} cy={280} size={14} id="star-r" fills={fills} onRegion={onRegion} />
+      {/* stand: a platform and two posts holding up the yoke */}
+      <path d="M 48 514 L 552 514 L 552 560 L 48 560 Z" {...reg(fills, onRegion, 'ground')} />
+      <path d="M 96 150 L 126 150 L 130 514 L 92 514 Z" {...reg(fills, onRegion, 'post-l')} />
+      <path d="M 474 150 L 504 150 L 508 514 L 470 514 Z" {...reg(fills, onRegion, 'post-r')} />
+      {/* the bell rocks on its yoke during the celebration */}
+      <g style={alive ? { animation: 'wave-flag 1.8s ease-in-out infinite', transformOrigin: '300px 150px' } : null}>
+      <path d="M 292 400 L 308 400 L 310 432 Q 324 440 322 456 Q 316 474 300 474 Q 284 474 278 456 Q 276 440 290 432 Z" {...reg(fills, onRegion, 'clapper')} />
+      <path d="M 258 206 Q 254 160 280 158 L 320 158 Q 346 160 342 206 Z" {...reg(fills, onRegion, 'crown')} />
+      <path d="M 276 204 Q 272 182 284 180 Q 292 182 290 204 M 310 204 Q 308 182 316 180 Q 328 182 324 204" fill="none" strokeWidth="2" style={{ pointerEvents: 'none' }} />
+      <path d="M 223 236 C 222 300 206 350 160 408 L 440 408 C 394 350 378 300 377 236 Z" {...reg(fills, onRegion, 'body')} />
+      <path d="M 252 200 L 348 200 Q 376 204 377 236 Q 300 248 223 236 Q 224 204 252 200 Z" {...reg(fills, onRegion, 'shoulder')} />
+      <path d="M 223 236 Q 300 248 377 236 Q 378 260 381 282 Q 300 296 219 282 Q 222 260 223 236 Z" {...reg(fills, onRegion, 'band')} />
+      <path d="M 184 374 Q 300 394 416 374 Q 426 392 440 408 Q 300 434 160 408 Q 174 392 184 374 Z" {...reg(fills, onRegion, 'rim')} />
+      <path d="M 160 408 Q 300 434 440 408 L 446 424 Q 300 452 154 424 Z" {...reg(fills, onRegion, 'foot')} />
+        {/* words that are cast on the real bell (it was made in 1753) */}
+      <text x="300" y="269" textAnchor="middle" fontFamily="Fraunces, serif" fontSize="15" fontWeight="800" textLength="138" lengthAdjust="spacingAndGlyphs" fill={STROKE} stroke="none" style={{ pointerEvents: 'none' }}>PROCLAIM LIBERTY</text>
+      <text x="268" y="318" textAnchor="middle" fontFamily="Fraunces, serif" fontSize="13" fontWeight="800" textLength="88" lengthAdjust="spacingAndGlyphs" fill={STROKE} stroke="none" style={{ pointerEvents: 'none' }}>PASS AND STOW</text>
+      <text x="268" y="336" textAnchor="middle" fontFamily="Fraunces, serif" fontSize="13" fontWeight="800" textLength="52" lengthAdjust="spacingAndGlyphs" fill={STROKE} stroke="none" style={{ pointerEvents: 'none' }}>PHILADA</text>
+      <text x="268" y="354" textAnchor="middle" fontFamily="Fraunces, serif" fontSize="13" fontWeight="800" textLength="56" lengthAdjust="spacingAndGlyphs" fill={STROKE} stroke="none" style={{ pointerEvents: 'none' }}>MDCCLIII</text>
+        {/* the crack: wide at the bottom, then a hairline up to the words */}
+      <path d="M 336 438 L 340 414 L 334 392 L 340 366 L 332 342 L 336 314 L 341 314 L 338 341 L 347 366 L 341 392 L 347 414 L 343 437 Z" fill={STROKE} strokeWidth="1.5" style={{ pointerEvents: 'none' }} />
+      <path d="M 338 314 L 346 298 L 341 286" fill="none" strokeWidth="2.4" style={{ pointerEvents: 'none' }} />
       </g>
-      {/* banner with date */}
-      <path d="M 90 470 L 510 470 L 490 514 L 110 514 Z" {...reg(fills, onRegion, 'banner')} />
-      <text x="300" y="503" textAnchor="middle" fontFamily="Fraunces, serif" fontSize="30" fontWeight="800" fill={STROKE} stroke="none" style={{ pointerEvents: 'none' }}>JULY 4 · 1776</text>
-      {/* corner small stars */}
-      <StarShape cx={70} cy={280} size={14} id="star-l" fills={fills} onRegion={onRegion} />
-      <StarShape cx={530} cy={280} size={14} id="star-r" fills={fills} onRegion={onRegion} />
+      {/* yoke: the heavy wooden beam, with iron straps */}
+      <path d="M 84 170 L 84 140 Q 160 136 206 108 Q 300 84 394 108 Q 440 136 516 140 L 516 170 Q 300 182 84 170 Z" {...reg(fills, onRegion, 'yoke')} />
+      <path d="M 104 154 Q 180 152 224 126 M 496 154 Q 420 152 376 126 M 268 118 Q 300 112 332 118 M 270 150 Q 300 146 330 150" fill="none" strokeWidth="1.6" style={{ pointerEvents: 'none' }} />
+      <path d="M 236 98 L 254 95 L 254 178 L 236 177 Z" {...reg(fills, onRegion, 'strap-l')} />
+      <path d="M 346 95 L 364 98 L 364 177 L 346 178 Z" {...reg(fills, onRegion, 'strap-r')} />
+      <path d="M 245 112 h 0.1 M 245 162 h 0.1 M 355 112 h 0.1 M 355 162 h 0.1" fill="none" strokeWidth="7" style={{ pointerEvents: 'none' }} />
+      {/* banner with the date */}
+      <path d="M 90 484 L 510 484 L 494 530 L 106 530 Z" {...reg(fills, onRegion, 'banner')} />
+      <text x="300" y="518" textAnchor="middle" fontFamily="Fraunces, serif" fontSize="30" fontWeight="800" fill={STROKE} stroke="none" style={{ pointerEvents: 'none' }}>JULY 4 · 1776</text>
     </svg>
   );
 }
@@ -147,52 +149,84 @@ function LincolnSVG({ fills, onRegion, alive }) {
 function MLKSVG({ fills, onRegion, alive }) {
   return (
     <svg viewBox="0 0 600 600" width="100%" height="100%" stroke={STROKE} strokeWidth={STROKE_W} strokeLinejoin="round" strokeLinecap="round">
-      {/* sky */}
       <rect x="20" y="20" width="560" height="560" rx="28" {...reg(fills, onRegion, 'sky')} />
-      {/* sun + rays */}
-      <g style={alive ? { animation: 'spin-slow 22s linear infinite', transformOrigin: '300px 130px' } : null}>
+      <g style={alive ? { animation: 'spin-slow 22s linear infinite', transformOrigin: '486px 66px' } : null}>
         {Array.from({ length: 12 }).map((_, i) => {
           const a = (i * Math.PI * 2) / 12;
-          const x1 = 300 + Math.cos(a) * 78, y1 = 130 + Math.sin(a) * 78;
-          const x2 = 300 + Math.cos(a) * 108, y2 = 130 + Math.sin(a) * 108;
-          return <line key={i} x1={x1} y1={y1} x2={x2} y2={y2} stroke={STROKE} strokeWidth="3" />;
+          return <line key={i} x1={486 + Math.cos(a) * 33} y1={66 + Math.sin(a) * 33} x2={486 + Math.cos(a) * 42} y2={66 + Math.sin(a) * 42} strokeWidth="3" />;
         })}
       </g>
-      <circle cx="300" cy="130" r="58" {...reg(fills, onRegion, 'sun')} />
-      {/* clouds */}
-      <path d="M 70 200 Q 70 174 96 174 Q 100 156 122 156 Q 144 156 148 174 Q 174 174 174 200 Z" {...reg(fills, onRegion, 'cloud-l')} />
-      <path d="M 426 220 Q 426 196 450 196 Q 454 180 474 180 Q 494 180 498 196 Q 522 196 522 220 Z" {...reg(fills, onRegion, 'cloud-r')} />
-      {/* crowd silhouette base */}
-      <path d="M 20 488 Q 80 466 140 488 Q 200 466 260 488 Q 320 466 380 488 Q 440 466 500 488 Q 560 470 580 488 L 580 580 L 20 580 Z" {...reg(fills, onRegion, 'crowd')} />
-      {/* podium */}
-      <path d="M 220 380 L 380 380 L 400 480 L 200 480 Z" {...reg(fills, onRegion, 'podium')} />
-      <rect x="240" y="402" width="120" height="42" rx="4" {...reg(fills, onRegion, 'podium-seal')} />
-      <text x="300" y="430" textAnchor="middle" fontFamily="Fraunces, serif" fontSize="20" fontWeight="800" fill={STROKE} stroke="none" style={{ pointerEvents: 'none' }}>1963</text>
-      {/* microphone */}
-      <line x1="300" y1="380" x2="300" y2="328" stroke={STROKE} strokeWidth="3" />
-      {/* suit */}
-      <path d="M 220 380 Q 220 320 300 308 Q 380 320 380 380 Z" {...reg(fills, onRegion, 'suit')} />
-      {/* lapels */}
-      <path d="M 256 320 L 300 360 L 300 380 L 240 380 Z" {...reg(fills, onRegion, 'lapel-l')} />
-      <path d="M 344 320 L 300 360 L 300 380 L 360 380 Z" {...reg(fills, onRegion, 'lapel-r')} />
-      {/* shirt collar */}
-      <path d="M 286 308 L 314 308 L 308 348 L 292 348 Z" {...reg(fills, onRegion, 'shirt')} />
-      {/* tie */}
-      <path d="M 296 348 L 304 348 L 312 380 L 288 380 Z" {...reg(fills, onRegion, 'tie')} />
-      {/* neck */}
-      <path d="M 285 280 L 315 280 L 314 308 L 286 308 Z" {...reg(fills, onRegion, 'neck')} />
-      {/* head */}
-      <ellipse cx="300" cy="248" rx="46" ry="52" {...reg(fills, onRegion, 'face')} />
-      {/* hair cap */}
-      <path d="M 254 240 Q 252 196 300 192 Q 348 196 346 240 Q 326 218 300 218 Q 274 218 254 240 Z" {...reg(fills, onRegion, 'hair')} />
-      {/* face features */}
-      <circle cx="284" cy="246" r="3" fill={STROKE} stroke="none" />
-      <circle cx="316" cy="246" r="3" fill={STROKE} stroke="none" />
-      <path d="M 296 260 L 298 274 L 304 274 L 302 260" fill="none" stroke={STROKE} strokeWidth="2" />
-      <path d="M 286 282 Q 300 290 314 282" fill="none" stroke={STROKE} strokeWidth="2.4" />
-      <path d="M 286 290 Q 300 296 314 290" fill="none" stroke={STROKE} strokeWidth="2" />
-      {/* small mustache */}
-      <path d="M 288 270 Q 300 274 312 270" fill="none" stroke={STROKE} strokeWidth="2.4" />
+      <circle cx="486" cy="66" r="26" {...reg(fills, onRegion, 'sun')} />
+      <path d="M 54 92 Q 54 70 76 70 Q 82 52 102 52 Q 122 52 126 70 Q 148 70 148 92 Z" {...reg(fills, onRegion, 'cloud-l')} />
+      <path d="M 366 76 Q 366 60 382 60 Q 387 46 401 46 Q 415 46 418 60 Q 434 60 434 76 Z" {...reg(fills, onRegion, 'cloud-r')} />
+      {/* the Lincoln Memorial behind him */}
+      <path d="M 74 112 L 526 112 L 526 146 L 74 146 Z" {...reg(fills, onRegion, 'memorial-top')} />
+      <path d="M 52 146 L 548 146 L 548 174 L 52 174 Z" {...reg(fills, onRegion, 'memorial-ledge')} />
+      <path d="M 64 174 L 536 174 L 536 410 L 64 410 Z" {...reg(fills, onRegion, 'memorial-wall')} />
+      <path d="M 73 186 L 103 186 L 106 410 L 70 410 Z M 68 174 L 108 174 L 108 186 L 68 186 Z" {...reg(fills, onRegion, 'column-1')} />
+      <path d="M 83 192 L 82 404 M 93 192 L 94 404" fill="none" strokeWidth="1.4" style={{ pointerEvents: 'none' }} />
+      <path d="M 145 186 L 175 186 L 178 410 L 142 410 Z M 140 174 L 180 174 L 180 186 L 140 186 Z" {...reg(fills, onRegion, 'column-2')} />
+      <path d="M 155 192 L 154 404 M 165 192 L 166 404" fill="none" strokeWidth="1.4" style={{ pointerEvents: 'none' }} />
+      <path d="M 217 186 L 247 186 L 250 410 L 214 410 Z M 212 174 L 252 174 L 252 186 L 212 186 Z" {...reg(fills, onRegion, 'column-3')} />
+      <path d="M 353 186 L 383 186 L 386 410 L 350 410 Z M 348 174 L 388 174 L 388 186 L 348 186 Z" {...reg(fills, onRegion, 'column-4')} />
+      <path d="M 425 186 L 455 186 L 458 410 L 422 410 Z M 420 174 L 460 174 L 460 186 L 420 186 Z" {...reg(fills, onRegion, 'column-5')} />
+      <path d="M 435 192 L 434 404 M 445 192 L 446 404" fill="none" strokeWidth="1.4" style={{ pointerEvents: 'none' }} />
+      <path d="M 497 186 L 527 186 L 530 410 L 494 410 Z M 492 174 L 532 174 L 532 186 L 492 186 Z" {...reg(fills, onRegion, 'column-6')} />
+      <path d="M 507 192 L 506 404 M 517 192 L 518 404" fill="none" strokeWidth="1.4" style={{ pointerEvents: 'none' }} />
+      <path d="M 20 410 L 580 410 L 580 540 L 20 540 Z" {...reg(fills, onRegion, 'steps')} />
+      <path d="M 20 430 L 580 430 M 20 450 L 580 450" fill="none" strokeWidth="1.6" style={{ pointerEvents: 'none' }} />
+      {/* Dr. King, one hand raised */}
+      <path d="M 278 270 L 322 270 L 326 312 L 274 312 Z" {...reg(fills, onRegion, 'neck')} />
+      <path d="M 194 404 Q 196 340 226 322 L 276 302 L 300 330 L 324 302 L 374 322 Q 408 336 412 404 Z" {...reg(fills, onRegion, 'suit')} />
+      <path d="M 276 302 L 300 332 L 324 302 L 334 330 L 306 404 L 294 404 L 266 330 Z" {...reg(fills, onRegion, 'shirt')} />
+      <path d="M 292 326 L 308 326 L 306 340 L 313 390 L 300 404 L 287 390 L 294 340 Z" {...reg(fills, onRegion, 'tie')} />
+      <path d="M 274 302 L 250 318 L 246 348 L 262 352 L 254 362 L 292 404 L 268 332 Z" {...reg(fills, onRegion, 'lapel-l')} />
+      <path d="M 326 302 L 350 318 L 354 348 L 338 352 L 346 362 L 308 404 L 332 332 Z" {...reg(fills, onRegion, 'lapel-r')} />
+      <path d="M 230 320 Q 196 334 168 326 L 160 262 L 114 264 Q 106 330 116 358 Q 128 384 160 386 L 208 384 Q 226 352 230 320 Z" {...reg(fills, onRegion, 'sleeve')} />
+      <path d="M 166 328 Q 158 336 148 338" fill="none" strokeWidth="2" style={{ pointerEvents: 'none' }} />
+      <path d="M 380 350 Q 388 372 386 392" fill="none" strokeWidth="2" style={{ pointerEvents: 'none' }} />
+      <path d="M 121 246 Q 114 224 115 196 Q 120 187 126 196 L 127 184 Q 132 175 138 184 L 139 183 Q 144 175 149 185 L 150 194 Q 155 187 159 195 L 160 216 L 170 205 Q 179 203 177 213 L 160 238 L 155 248 Z" {...reg(fills, onRegion, 'hand')} />
+      <path d="M 126 196 L 127 214 M 138 184 L 138 212 M 149.5 194 L 149 214" fill="none" strokeWidth="2" style={{ pointerEvents: 'none' }} />
+      <path d="M 116 246 L 159 245 L 161 262 L 113 264 Z" {...reg(fills, onRegion, 'cuff')} />
+      <path d="M 252 204 Q 238 196 239 214 Q 241 234 254 234 Z" {...reg(fills, onRegion, 'ear-l')} />
+      <path d="M 348 204 Q 362 196 361 214 Q 359 234 346 234 Z" {...reg(fills, onRegion, 'ear-r')} />
+      <path d="M 252 190 Q 249 240 262 262 Q 278 286 300 287 Q 322 286 338 262 Q 351 240 348 190 Q 344 158 300 156 Q 256 158 252 190 Z" {...reg(fills, onRegion, 'face')} />
+      <path d="M 250 208 Q 236 136 300 134 Q 364 136 350 208 Q 347 188 336 174 Q 300 164 264 174 Q 253 188 250 208 Z" {...reg(fills, onRegion, 'hair')} />
+      <circle cx="279" cy="211" r="4" fill={STROKE} stroke="none" />
+      <circle cx="321" cy="211" r="4" fill={STROKE} stroke="none" />
+      <path d="M 266 197 Q 278 189 290 197 M 310 197 Q 322 189 334 197" fill="none" strokeWidth="3.6" style={{ pointerEvents: 'none' }} />
+      <path d="M 270 207 Q 279 201 288 208 M 312 208 Q 321 201 330 207" fill="none" strokeWidth="2" style={{ pointerEvents: 'none' }} />
+      <path d="M 296 214 Q 294 228 289 234 Q 290 241 300 241 Q 310 241 311 234 Q 306 228 304 214" fill="none" strokeWidth="2.2" style={{ pointerEvents: 'none' }} />
+      <path d="M 278 252 Q 290 244 300 247 Q 310 244 322 252 Q 310 251 300 252 Q 290 251 278 252 Z" fill={STROKE} strokeWidth="1.5" style={{ pointerEvents: 'none' }} />
+      <path d="M 280 259 Q 300 256 320 259 Q 312 272 300 272 Q 288 272 280 259 Z" fill="none" strokeWidth="2.2" style={{ pointerEvents: 'none' }} />
+      {/* lectern and microphones */}
+      <path d="M 204 402 L 396 402 L 404 520 L 196 520 Z" {...reg(fills, onRegion, 'podium')} />
+      <path d="M 186 388 L 414 388 L 414 404 L 186 404 Z" {...reg(fills, onRegion, 'podium-top')} />
+      <path d="M 246 388 Q 244 372 252 364 M 354 388 Q 356 372 348 364" fill="none" strokeWidth="3" style={{ pointerEvents: 'none' }} />
+      <path d="M 244 364 Q 240 340 252 338 Q 264 340 261 364 Z M 339 364 Q 336 340 348 338 Q 360 340 356 364 Z" {...reg(fills, onRegion, 'microphones')} />
+      <rect x="240" y="418" width="120" height="42" rx="4" {...reg(fills, onRegion, 'podium-seal')} />
+      <text x="300" y="447" textAnchor="middle" fontFamily="Fraunces, serif" fontSize="22" fontWeight="800" fill={STROKE} stroke="none" style={{ pointerEvents: 'none' }}>1963</text>
+      {/* the crowd, seen from behind, with signs for the march’s two goals */}
+      <path d="M 88 470 L 88 540 M 500 470 L 500 540" fill="none" strokeWidth="6" style={{ pointerEvents: 'none' }} />
+      <path d="M 40 424 L 136 424 L 136 474 L 40 474 Z" {...reg(fills, onRegion, 'sign-jobs')} />
+      <text x="88" y="457" textAnchor="middle" fontFamily="Fraunces, serif" fontSize="25" fontWeight="800" fill={STROKE} stroke="none" style={{ pointerEvents: 'none' }}>JOBS</text>
+      <path d="M 434 424 L 566 424 L 566 474 L 434 474 Z" {...reg(fills, onRegion, 'sign-freedom')} />
+      <text x="500" y="457" textAnchor="middle" fontFamily="Fraunces, serif" fontSize="23" fontWeight="800" textLength="112" lengthAdjust="spacingAndGlyphs" fill={STROKE} stroke="none" style={{ pointerEvents: 'none' }}>FREEDOM</text>
+      <path d="M 20 510 Q 40 482 62 502 Q 88 478 112 502 Q 140 480 164 504 Q 190 484 214 504 Q 240 482 264 502 Q 290 482 314 502 Q 340 482 364 502 Q 390 484 414 504 Q 440 480 464 502 Q 490 480 516 502 Q 544 480 580 508 L 580 580 L 20 580 Z" {...reg(fills, onRegion, 'crowd')} />
+      <path d="M 22 580 Q 22 552 52 548 L 80 548 Q 110 552 110 580 Z" {...reg(fills, onRegion, 'coat-1')} />
+      <path d="M 66 506 Q 89 507 88 530 Q 84 554 66 554 Q 48 554 44 530 Q 43 507 66 506 Z" {...reg(fills, onRegion, 'head-1')} />
+      <path d="M 116 580 Q 116 552 146 548 L 174 548 Q 204 552 204 580 Z" {...reg(fills, onRegion, 'coat-2')} />
+      <path d="M 160 506 Q 183 507 182 530 Q 178 554 160 554 Q 142 554 138 530 Q 137 507 160 506 Z" {...reg(fills, onRegion, 'head-2')} />
+      <path d="M 124 528 Q 136 520 140 520 Q 142 496 160 496 Q 178 496 180 520 Q 184 520 196 528 Q 160 540 124 528 Z" {...reg(fills, onRegion, 'hat-2')} />
+      <path d="M 210 580 Q 210 552 240 548 L 268 548 Q 298 552 298 580 Z" {...reg(fills, onRegion, 'coat-3')} />
+      <path d="M 254 506 Q 277 507 276 530 Q 272 554 254 554 Q 236 554 232 530 Q 231 507 254 506 Z" {...reg(fills, onRegion, 'head-3')} />
+      <path d="M 304 580 Q 304 552 334 548 L 362 548 Q 392 552 392 580 Z" {...reg(fills, onRegion, 'coat-4')} />
+      <path d="M 348 506 Q 371 507 370 530 Q 366 554 348 554 Q 330 554 326 530 Q 325 507 348 506 Z" {...reg(fills, onRegion, 'head-4')} />
+      <path d="M 398 580 Q 398 552 428 548 L 456 548 Q 486 552 486 580 Z" {...reg(fills, onRegion, 'coat-5')} />
+      <path d="M 442 506 Q 465 507 464 530 Q 460 554 442 554 Q 424 554 420 530 Q 419 507 442 506 Z" {...reg(fills, onRegion, 'head-5')} />
+      <path d="M 406 528 Q 418 520 422 520 Q 424 496 442 496 Q 460 496 462 520 Q 466 520 478 528 Q 442 540 406 528 Z" {...reg(fills, onRegion, 'hat-5')} />
+      <path d="M 490 580 Q 490 552 520 548 L 548 548 Q 578 552 578 580 Z" {...reg(fills, onRegion, 'coat-6')} />
+      <path d="M 534 506 Q 557 507 556 530 Q 552 554 534 554 Q 516 554 512 530 Q 511 507 534 506 Z" {...reg(fills, onRegion, 'head-6')} />
     </svg>
   );
 }
@@ -378,6 +412,11 @@ function ParthenonSVG({ fills, onRegion, alive }) {
 // Helper to count colorable regions from a component by rendering once into a fake DOM.
 // Instead we manually count — cheaper at runtime.
 
+// Colors for the finished Dr. King picture on the home page (desktop and mobile).
+const MLK_HOME_FILLS = {
+  'sun': '#FFC857', 'sky': '#CFEAF8', 'face': '#8D5524', 'neck': '#8D5524', 'hand': '#8D5524', 'hair': '#241510', 'suit': '#2B2B33', 'sleeve': '#2B2B33', 'tie': '#1B1B1B', 'podium': '#7B4B25', 'steps': '#E4DCCB', 'crowd': '#3A0CA3', 'microphones': '#9AA5B1', 'cuff': '#FFFDF5', 'shirt': '#FFFDF5', 'ear-l': '#8D5524', 'ear-r': '#8D5524', 'lapel-l': '#3A3A46', 'lapel-r': '#3A3A46', 'podium-top': '#9C6636', 'podium-seal': '#F4A6BC', 'memorial-top': '#F3ECDD', 'memorial-ledge': '#E9DFCB', 'memorial-wall': '#CDBFA6', 'sign-jobs': '#FFF3C4', 'sign-freedom': '#FFF3C4', 'hat-2': '#F7E1A0', 'hat-5': '#F28482', 'column-1': '#FBF6EA', 'column-2': '#FBF6EA', 'column-3': '#FBF6EA', 'column-4': '#FBF6EA', 'column-5': '#FBF6EA', 'column-6': '#FBF6EA', 'head-1': '#3A1F0F', 'coat-1': '#E63946', 'head-2': '#1B1B1B', 'coat-2': '#48BFE3', 'head-3': '#241510', 'coat-3': '#FFC857', 'head-4': '#8B5E3C', 'coat-4': '#90BE6D', 'head-5': '#1B1B1B', 'coat-5': '#F4A6C0', 'head-6': '#3A1F0F', 'coat-6': '#F77F00',
+};
+
 const PAGES_DATA = [
   {
     id: 'liberty-bell',
@@ -392,7 +431,7 @@ const PAGES_DATA = [
     readingLevel: { lexile: 850, gradeBand: '4–5', guidedReading: 'P', wordCount: 32, complexity: 'Challenging' },
     keyVocab: ['liberty', 'equal', 'endowed', 'unalienable', 'self-evident'],
     standards: ['RI.4.4', 'RI.4.1', 'SL.4.2', 'L.4.4'],
-    regions: ['sky','star-tl','star-tr','star-l','star-r','ground','yoke','post-l','post-r','crown','body','rim','foot','clapper','banner'],
+    regions: ['sky','star-tl','star-tr','star-l','star-r','ground','post-l','post-r','clapper','crown','body','shoulder','band','rim','foot','yoke','strap-l','strap-r','banner'],
     quest: {
       heading: 'Declaration of Independence',
       author: 'Thomas Jefferson · 1776',
@@ -462,7 +501,7 @@ const PAGES_DATA = [
     readingLevel: { lexile: 700, gradeBand: '3–4', guidedReading: 'M', wordCount: 30, complexity: 'Moderate' },
     keyVocab: ['dream', 'creed', 'meaning', 'rise'],
     standards: ['RI.3.4', 'RI.3.1', 'SL.3.2'],
-    regions: ['sky','sun','cloud-l','cloud-r','crowd','podium','podium-seal','suit','lapel-l','lapel-r','shirt','tie','neck','face','hair'],
+    regions: ['sky','sun','cloud-l','cloud-r','memorial-top','memorial-ledge','memorial-wall','column-1','column-2','column-3','column-4','column-5','column-6','steps','neck','suit','shirt','tie','lapel-l','lapel-r','sleeve','hand','cuff','ear-l','ear-r','face','hair','podium','podium-top','microphones','podium-seal','sign-jobs','sign-freedom','crowd','coat-1','head-1','coat-2','head-2','hat-2','coat-3','head-3','coat-4','head-4','coat-5','head-5','hat-5','coat-6','head-6'],
     quest: {
       heading: '"I Have a Dream"',
       author: 'Dr. Martin Luther King Jr. · 1963',

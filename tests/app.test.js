@@ -136,7 +136,7 @@ test('every page: regions match the SVG and the Word Quest is solvable', async (
   await ctx.close();
 });
 
-test('every region can be tapped: none is hidden behind other shapes', async () => {
+test('every region can be tapped: none is hidden behind other shapes, and art stays in the frame', async () => {
   const { ctx, page, errors } = await openApp('History Coloring Books.html');
   const hidden = await page.evaluate(async () => {
     const out = [];
@@ -154,6 +154,11 @@ test('every region can be tapped: none is hidden behind other shapes', async () 
         return false;
       });
       pg.regions.filter(id => !tappable(id)).forEach(id => out.push(`${pg.id}: ${id}`));
+      // The rounded frame cuts off square corners (page-frame.jsx)
+      for (const [x, y] of [[23, 23], [577, 23], [23, 577], [577, 577]]) {
+        const top = document.elementFromPoint(x, y);
+        if (top && top.closest('[data-region]')) out.push(`${pg.id}: art sticks out past the frame corner at ${x},${y}`);
+      }
       rootEl.unmount();
     }
     return out;
