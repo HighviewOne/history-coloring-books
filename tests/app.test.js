@@ -203,15 +203,23 @@ for (const v of VARIANTS) {
       await page.mouse.move(box.x + x + 80, box.y + y + 40, { steps: 5 }); await page.mouse.up();
     };
     await draw(100, 100);
-    let strokes = (await progress(page, ID)).strokes;
-    assert.deepEqual(strokes.map(s => s.mode), ['erase'], 'white crayon + brush rubs out');
+    const strokes = async () => ((await progress(page, ID)).strokes || []);
+    const undoOff = () => page.evaluate(() => [...document.querySelectorAll('button')].find(b => /undo$/i.test(b.innerText.trim())).disabled);
+    assert.deepEqual(await strokes(), [], 'rubbing out where there is no paint saves nothing');
+    assert.ok(await undoOff(), 'and uses no Undo step');
     await clickText(page, /eras/i);
     await draw(300, 300);
-    strokes = (await progress(page, ID)).strokes;
-    assert.equal(strokes[1].mode, 'paint');
-    assert.equal(strokes[1].color, '#E63946', 'erase off paints Cherry');
+    assert.deepEqual((await strokes()).map(s => [s.mode, s.color]), [['paint', '#E63946']], 'erase off paints Cherry');
+    await page.click('button[title="Cloud"]');
+    await draw(100, 100);
+    assert.equal((await strokes()).length, 1, 'rubbing out beside the paint saves nothing');
+    await draw(300, 300);
+    assert.deepEqual((await strokes()).map(s => s.mode), ['paint', 'erase'], 'white crayon + brush rubs out');
+    await draw(300, 300);
+    assert.equal((await strokes()).length, 2, 'rubbing out twice in the same place saves nothing more');
     await clickText(page, /undo$/i);
-    assert.equal((await progress(page, ID)).strokes.length, 1, 'undo removes the stroke');
+    await clickText(page, /eras/i);
+    assert.equal((await strokes()).length, 1, 'undo removes the stroke');
 
     // Random is one undo step and doesn't finish the page; coloring over it does
     await clickText(page, /random$/i);
@@ -387,6 +395,55 @@ test('brush strokes count: scribbling over a region colors it, erasing takes it 
   assert.ok(!(await progress(page, 'liberty-bell')).brushed.includes('body'), 'erasing takes it back');
   await clickText(page, /undo$/i);
   assert.ok((await progress(page, 'liberty-bell')).brushed.includes('body'), 'undo brings it back');
+  assert.deepEqual(errors, []);
+  await ctx.close();
+});
+
+test('read-aloud stops when muted, and when leaving the page', async () => {
+  const { ctx, page, errors } = await openApp('History Coloring Books Mobile.html');
+  // A stand-in voice that reads each line until told to, and reports a cut-off
+  // line as an error a moment later, as Chrome does.
+  await page.evaluate(() => {
+    const fake = window.fakeVoice = { now: null, said: [] };
+    const synth = Object.assign(new EventTarget(), {
+      getVoices: () => [],
+      speak(u) { fake.now = u; fake.said.push(u.text); setTimeout(() => u.onstart && u.onstart(), 0); },
+      cancel() { const u = fake.now; fake.now = null; if (u) setTimeout(() => u.onerror && u.onerror({ error: 'interrupted' }), 0); },
+    });
+    fake.next = () => { const u = fake.now; fake.now = null; u.onend(); };
+    Object.defineProperty(window, 'speechSynthesis', { value: synth, configurable: true });
+  });
+  const talking = () => page.evaluate(() => !!window.fakeVoice.now);
+  const sound = () => page.evaluate(() => [...document.querySelectorAll('.twk-row')].find(r => /sound/i.test(r.innerText)).querySelector('[role="switch"]').click());
+  await page.evaluate(() => window.postMessage({ type: '__activate_edit_mode' }, '*')); // the settings panel stays open
+  await page.waitForFunction(() => /Auto-narrate/.test(document.body.innerText));
+  await openLibertyBell(page);
+
+  await page.evaluate(() => [...document.querySelectorAll('button')].find(b => b.title === 'Word Quest').click());
+  await page.waitForTimeout(100);
+  const readButton = () => page.evaluate(() => [...document.querySelectorAll('[role="dialog"] button')].map(b => b.innerText.trim()).join('|'));
+  const idle = await readButton();
+  await page.evaluate(() => [...document.querySelectorAll('[role="dialog"] button')].find(b => /Play/.test(b.innerText)).click());
+  await page.waitForTimeout(50);
+  await page.evaluate(() => window.fakeVoice.next()); // heading done, now on the first line
+  await page.waitForTimeout(50);
+  assert.ok(await talking(), 'reading the first line');
+  assert.notEqual(await readButton(), idle, 'the button offers to stop');
+  const said = await page.evaluate(() => window.fakeVoice.said.length);
+  await sound();
+  await page.waitForTimeout(100);
+  assert.ok(!await talking(), 'muting stops the reading');
+  assert.equal(await page.evaluate(() => window.fakeVoice.said.length), said, 'and no further line starts');
+  assert.equal(await readButton(), idle, 'the button is back to normal');
+  await sound();
+  await page.keyboard.press('Escape');
+
+  await page.evaluate(() => window.speech.speakLines(['one', 'two']));
+  await page.waitForTimeout(30);
+  assert.ok(await talking());
+  await page.evaluate(() => document.querySelector('button[aria-label="Back to library"]').click());
+  await page.waitForTimeout(100);
+  assert.ok(!await talking(), 'leaving the page stops the reading');
   assert.deepEqual(errors, []);
   await ctx.close();
 });
