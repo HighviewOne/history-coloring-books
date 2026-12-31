@@ -1,5 +1,5 @@
 // Visual check: `npm run shots` (after `npm run build`) captures the main screens into
-// shots/<desktop|tablet|phone|phone-desktop-page>/. Nothing here asserts on looks — the pictures are for a
+// shots/<desktop|tablet|phone|phone-sideways|phone-desktop-page>/. Nothing here asserts on looks — the pictures are for a
 // person (or Claude) to look over for what the tests can't see: clipped text, overlapping
 // controls, a cramped phone layout. shots/ is git-ignored; `npm test` skips this file.
 // Same offline setup as app.test.js: every outside request blocked.
@@ -18,6 +18,7 @@ const SIZES = [
   { name: 'desktop', html: DESKTOP, viewport: { width: 1280, height: 900 } },
   { name: 'tablet', html: DESKTOP, viewport: { width: 820, height: 1180 } },
   { name: 'phone', html: MOBILE, viewport: { width: 390, height: 844 }, mobile: true },
+  { name: 'phone-sideways', html: MOBILE, viewport: { width: 844, height: 390 }, mobile: true, emulatePhone: true },
   // The start page offers both versions, so a phone visitor can open the desktop one too
   { name: 'phone-desktop-page', html: DESKTOP, viewport: { width: 390, height: 844 }, touch: true },
 ];
@@ -90,7 +91,7 @@ const SCENES = {
     for (const size of SIZES) {
       fs.mkdirSync(path.join(out, size.name), { recursive: true });
       for (const [name, setUp] of Object.entries(SCENES)) {
-        const ctx = await browser.newContext({ viewport: size.viewport, reducedMotion: 'reduce', hasTouch: !!(size.mobile || size.touch) });
+        const ctx = await browser.newContext({ viewport: size.viewport, reducedMotion: 'reduce', hasTouch: !!(size.mobile || size.touch), isMobile: !!size.emulatePhone });
         await ctx.route('**/*', r => {
           const url = r.request().url();
           return url.startsWith(base) ? r.continue() : r.abort();

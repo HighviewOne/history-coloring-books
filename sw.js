@@ -1,5 +1,6 @@
 // Offline support. Network first, so kids always get the latest pages when
-// online; the cached copy is the fallback when there's no connection.
+// online; the cached copy is the fallback when there's no connection, or when
+// the connection stalls (connected to Wi-Fi, but nothing comes back).
 const CACHE = 'history-coloring-books';
 const PAGES = ['index.html', 'History Coloring Books.html', 'History Coloring Books Mobile.html'];
 const APP_FILES = [
@@ -43,14 +44,32 @@ self.addEventListener('activate', (event) => {
   event.waitUntil(self.clients.claim());
 });
 
-async function networkFirst(request) {
+// How long to wait for the network when there's a cached copy to show instead.
+// After one timeout, the page's other files skip the wait for a while, so a
+// stalled page load costs one wait rather than one per step. The late response,
+// if it comes, still refreshes the cache for next time.
+const STALL_MS = 3000;
+const STALL_MEMORY_MS = 15000;
+let stalledUntil = 0;
+
+async function networkFirst(event) {
+  const { request } = event;
   const cache = await caches.open(CACHE);
-  try {
-    const response = await fetch(request);
-    if (response.ok) cache.put(request, response.clone());
+  const network = fetch(request).then((response) => {
+    stalledUntil = 0;
+    if (response.ok) event.waitUntil(cache.put(request, response.clone()).catch(() => {}));
     return response;
+  });
+  event.waitUntil(network.catch(() => {}));
+  const cached = await cache.match(request, { ignoreSearch: true });
+  try {
+    if (!cached) return await network;
+    const wait = Date.now() < stalledUntil ? 0 : STALL_MS;
+    const first = await Promise.race([network, new Promise(r => setTimeout(r, wait))]);
+    if (first) return first;
+    stalledUntil = Date.now() + STALL_MEMORY_MS;
+    return cached;
   } catch (err) {
-    const cached = await cache.match(request, { ignoreSearch: true });
     if (cached) return cached;
     // Any other page in the app falls back to the start page
     if (request.mode === 'navigate') return cache.match('index.html');
@@ -72,6 +91,6 @@ self.addEventListener('fetch', (event) => {
   const { request } = event;
   if (request.method !== 'GET') return;
   const url = new URL(request.url);
-  if (url.origin === self.location.origin) event.respondWith(networkFirst(request));
+  if (url.origin === self.location.origin) event.respondWith(networkFirst(event));
   else if (FONT_HOSTS.includes(url.hostname)) event.respondWith(cacheFirst(request));
 });

@@ -3,6 +3,23 @@
 // =================================================================
 const { useState: useStateMCol, useEffect: useEffectMCol, useMemo: useMemoMCol, useRef: useRefMCol } = React;
 
+// A phone turned sideways: too short to stack the picture above the crayons,
+// so screens put them side by side. Keep in sync with the full-screen query in
+// "History Coloring Books Mobile.html".
+const SIDEWAYS_PHONE = '(max-height: 500px) and (orientation: landscape) and (pointer: coarse)';
+function useSidewaysPhone() {
+  const [sideways, setSideways] = useStateMCol(() => window.matchMedia(SIDEWAYS_PHONE).matches);
+  useEffectMCol(() => {
+    const mq = window.matchMedia(SIDEWAYS_PHONE);
+    const update = () => setSideways(mq.matches);
+    update();
+    // Safari before 14 only has addListener
+    if (mq.addEventListener) mq.addEventListener('change', update); else mq.addListener(update);
+    return () => { if (mq.removeEventListener) mq.removeEventListener('change', update); else mq.removeListener(update); };
+  }, []);
+  return sideways;
+}
+
 function MCrayonSwatch({ crayon, active, onClick }) {
   const isEraser = crayon.hex === '#FFFFFF';
   return (
@@ -60,6 +77,7 @@ function MToolButton({ icon, label, onClick, disabled, active }) {
 function MobileColoringScreen({ page, progress, onProgress, onBack, onComplete, onShowQuest, tweaks }) {
   const c = useColoring({ page, progress, onProgress, onComplete, defaultBrushWidth: 10, clearPrompt: 'Erase all colors?' });
   const { color, mode, brushMode, brushWidth, fills, strokes, pct } = c;
+  const sideways = useSidewaysPhone();
 
   const Comp = page.Component;
 
@@ -130,9 +148,11 @@ function MobileColoringScreen({ page, progress, onProgress, onBack, onComplete, 
         }}>📜</button>
       </div>
 
+      {/* Picture and crayons: stacked, or side by side on a sideways phone */}
+      <div style={{ flex: 1, minHeight: 0, display: 'flex', flexDirection: sideways ? 'row' : 'column' }}>
       {/* Canvas area */}
       <div style={{
-        flex: 1, position: 'relative',
+        flex: 1, minWidth: 0, position: 'relative',
         display: 'flex', alignItems: 'center', justifyContent: 'center',
         padding: 10, overflow: 'hidden',
       }}>
@@ -142,8 +162,9 @@ function MobileColoringScreen({ page, progress, onProgress, onBack, onComplete, 
 
         <div style={{
           position: 'relative',
-          width: '100%',
-          maxWidth: 'min(100%, calc(100vh - 320px))',
+          ...(sideways
+            ? { height: '100%', maxWidth: '100%' }
+            : { width: '100%', maxWidth: 'min(100%, calc(100vh - 320px))' }),
           aspectRatio: '1 / 1',
           background: '#FFFDF5',
           border: '2.5px solid var(--ink)',
@@ -195,7 +216,9 @@ function MobileColoringScreen({ page, progress, onProgress, onBack, onComplete, 
       <div style={{
         flexShrink: 0,
         background: 'var(--paper-2)',
-        borderTop: '2px solid var(--ink)',
+        ...(sideways
+          ? { width: '48%', overflowY: 'auto', borderLeft: '2px solid var(--ink)' }
+          : { borderTop: '2px solid var(--ink)' }),
       }}>
         {/* Crayon strip */}
         <div style={{
@@ -218,7 +241,9 @@ function MobileColoringScreen({ page, progress, onProgress, onBack, onComplete, 
             }}>{c.crayonName}</div>
           </div>
           <div style={{
-            display: 'flex', gap: 4, overflowX: 'auto', padding: '4px 10px 6px',
+            ...(sideways
+              ? { display: 'grid', gridTemplateColumns: 'repeat(8, minmax(0, 1fr))', justifyItems: 'center', rowGap: 4, padding: '10px 10px 6px' }
+              : { display: 'flex', gap: 4, overflowX: 'auto', padding: '4px 10px 6px' }),
             scrollbarWidth: 'none', WebkitOverflowScrolling: 'touch',
           }}>
             {CRAYONS.map(cr => (
@@ -232,7 +257,7 @@ function MobileColoringScreen({ page, progress, onProgress, onBack, onComplete, 
         {/* Tool strip */}
         <div style={{
           display: 'flex', gap: 6, padding: '8px 10px 10px',
-          overflowX: 'auto', alignItems: 'center',
+          overflowX: 'auto', flexWrap: sideways ? 'wrap' : 'nowrap', alignItems: 'center',
           scrollbarWidth: 'none', WebkitOverflowScrolling: 'touch',
         }}>
           <MToolButton icon="🪣" label="Fill" active={mode === 'fill'} onClick={() => c.selectMode('fill')} />
@@ -261,6 +286,7 @@ function MobileColoringScreen({ page, progress, onProgress, onBack, onComplete, 
           <MToolButton icon="🎲" label="Random" onClick={c.handleRandom} />
           <MToolButton icon="🗑" label="Clear" onClick={c.handleClear} disabled={!c.canClear} />
         </div>
+      </div>
       </div>
     </div>
   );

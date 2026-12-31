@@ -133,11 +133,12 @@ function ReadingLevelMap({ pages, progressMap }) {
   // Axis span
   const MIN = 400, MAX = 1100;
   const pct = (l) => Math.max(0, Math.min(1, (l - MIN) / (MAX - MIN))) * 100;
+  // Cut-offs match the gradeBand in each page's readingLevel, which the rest of the dashboard shows
   const bands = [
     { from: 400, to: 550, label: 'K–1',   tint: 'rgba(144, 190, 109, 0.30)' },
-    { from: 550, to: 700, label: '2–3',   tint: 'rgba(72, 191, 227, 0.28)' },
-    { from: 700, to: 850, label: '3–4',   tint: 'rgba(255, 200, 87, 0.32)' },
-    { from: 850, to: 1000, label: '4–5',  tint: 'rgba(247, 127, 0, 0.28)' },
+    { from: 550, to: 680, label: '2–3',   tint: 'rgba(72, 191, 227, 0.28)' },
+    { from: 680, to: 800, label: '3–4',   tint: 'rgba(255, 200, 87, 0.32)' },
+    { from: 800, to: 1000, label: '4–5',  tint: 'rgba(247, 127, 0, 0.28)' },
     { from: 1000, to: 1100, label: '6+',  tint: 'rgba(200, 16, 46, 0.26)' },
   ];
   const lex = (p) => p.readingLevel?.lexile || 600;
@@ -168,7 +169,7 @@ function ReadingLevelMap({ pages, progressMap }) {
 
       {/* Axis numbers at their real positions, then one dot per reading level, then the grade bands */}
       <div style={{ position: 'relative', height: 132, marginTop: 8 }}>
-        {[400, 550, 700, 850, 1000].map((l, i) => (
+        {[400, 550, 680, 800, 1000].map((l, i) => (
           <span key={l} style={{
             position: 'absolute', top: 0, left: pct(l) + '%',
             transform: i === 0 ? 'none' : 'translateX(-50%)',

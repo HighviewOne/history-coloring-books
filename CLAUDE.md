@@ -18,7 +18,7 @@ CI must be green.
   -density 192 icons/icon.svg -resize 512x512 icons/icon-512.png`; also 192 and 180 → apple-touch-icon).
 - `npm run shots` (after `npm run build`) — `tests/shots.js` saves 9 screens (library, coloring,
   celebration, Word Quest, a world page, Grown-Ups gate, dashboard, reading map) for the desktop page at desktop
-  1280 and tablet 820, the mobile page at phone 390, and the desktop page at phone 390 (the start page
+  1280 and tablet 820, the mobile page at phone 390 and sideways (844×390), and the desktop page at phone 390 (the start page
   offers both). Into `shots/` (git-ignored), offline like the tests, not in CI. Run after any UI change
   and look the pictures over — they catch what assertions can't (clipping, overlap, tiny canvases).
 
@@ -37,6 +37,9 @@ CI must be green.
   is hidden. Tests read saved progress via a helper that dispatches `pagehide` first.
 - The Tweaks panel only opens on a `__activate_edit_mode` postMessage (built for a design-tool host);
   the mobile ⚙️ button posts it to its own window. Desktop settings live in the Grown-ups dashboard.
+- A phone turned sideways (`useSidewaysPhone` in `mobile-coloring.jsx`) gets the full screen and
+  side-by-side layouts. Its media query is repeated in the mobile HTML (CSS and script): change all three.
+- `sw.js` waits 3 s for the network, then shows the cached copy; the late response updates the cache.
 
 ## Testing in a browser by hand
 

@@ -73,8 +73,10 @@ function StrokesLayer({ strokes }) {
 // when `active` is true so region fills don't fire during brush drawing.
 function BrushCanvas({ active, color, width, mode, paperColor, onCommit }) {
   const svgRef = useRefBR(null);
-  const drawingRef = useRefBR(null);
-  const [liveD, setLiveD] = useStateBR(null);
+  // One entry per finger (pointerId -> points), so a second finger or a resting
+  // palm draws its own line instead of joining the first one into a zigzag.
+  const drawingRef = useRefBR(new Map());
+  const [live, setLive] = useStateBR({}); // pointerId -> path being drawn
 
   // Erase strokes are masks (see StrokesLayer); while drawing, show a faint
   // trail so the child can see where they're erasing.
@@ -94,35 +96,36 @@ function BrushCanvas({ active, color, width, mode, paperColor, onCommit }) {
     if (!active) return;
     try { e.currentTarget.setPointerCapture(e.pointerId); } catch (_) {}
     const p = toSvg(e.clientX, e.clientY); if (!p) return;
-    drawingRef.current = { points: [p] };
-    setLiveD(`M ${p.x} ${p.y} l 0.1 0`);
+    const id = e.pointerId;
+    drawingRef.current.set(id, [p]);
+    setLive(l => ({ ...l, [id]: pointsToPath([p]) }));
     if (window.sfx) window.sfx.scribble();
   };
   const move = (e) => {
-    if (!active || !drawingRef.current) return;
+    const id = e.pointerId;
+    const pts = drawingRef.current.get(id);
+    if (!active || !pts) return;
     const p = toSvg(e.clientX, e.clientY); if (!p) return;
-    const pts = drawingRef.current.points;
     const last = pts[pts.length - 1];
     const dx = p.x - last.x, dy = p.y - last.y;
     if (dx * dx + dy * dy < 4) return; // skip noisy micro-movements (< 2 viewBox units)
     pts.push(p);
-    setLiveD(pointsToPath(pts));
+    const d = pointsToPath(pts);
+    setLive(l => ({ ...l, [id]: d }));
   };
-  const stop = () => {
-    if (!drawingRef.current) return;
-    const pts = drawingRef.current.points;
-    if (pts.length > 0) {
-      const stroke = {
-        id: 'stk-' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
-        color: strokeColor,
-        width,
-        d: pointsToPath(pts),
-        mode: mode === 'erase' ? 'erase' : 'paint',
-      };
-      onCommit(stroke);
-    }
-    drawingRef.current = null;
-    setLiveD(null);
+  const stop = (e) => {
+    const id = e.pointerId;
+    const pts = drawingRef.current.get(id);
+    if (!pts) return;
+    drawingRef.current.delete(id);
+    setLive(l => { const rest = { ...l }; delete rest[id]; return rest; });
+    onCommit({
+      id: 'stk-' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
+      color: strokeColor,
+      width,
+      d: pointsToPath(pts),
+      mode: mode === 'erase' ? 'erase' : 'paint',
+    });
   };
 
   return (
@@ -146,14 +149,14 @@ function BrushCanvas({ active, color, width, mode, paperColor, onCommit }) {
       {active && (
         <rect x="0" y="0" width="600" height="600" fill="white" opacity="0" pointerEvents="all" />
       )}
-      {liveD && (
-        <path d={liveD}
+      {Object.entries(live).map(([id, d]) => (
+        <path key={id} d={d}
           stroke={strokeColor} strokeWidth={width}
           fill="none" strokeLinecap="round" strokeLinejoin="round"
           opacity={mode === 'erase' ? 1 : 0.88}
           style={{ mixBlendMode: 'multiply' }}
         />
-      )}
+      ))}
     </svg>
   );
 }

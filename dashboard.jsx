@@ -401,13 +401,6 @@ function DashboardScreen({ progressMap, pages, tweaks, setTweak, voiceList, onBa
             <div style={{ fontFamily: 'var(--font-display)', fontWeight: 800, fontSize: 18, lineHeight: 1.1 }}>Explorer · this device</div>
             <div style={{ fontSize: 12, color: 'var(--ink-soft)' }}>Single learner profile · all data stays on this device.</div>
           </div>
-          <button className="no-print" onClick={() => alert('Multi-learner profiles are coming soon!')} style={{
-            padding: '8px 14px',
-            background: 'var(--paper)',
-            border: '2px dashed var(--rule)', borderRadius: 10,
-            fontFamily: 'var(--font-display)', fontWeight: 700, fontSize: 13,
-            color: 'var(--ink-soft)',
-          }}>+ Add a learner</button>
         </div>
 
         {/* KPIs */}

@@ -13,9 +13,11 @@ const root = path.join(__dirname, '..');
 const TYPES = { '.html': 'text/html', '.js': 'application/javascript', '.css': 'text/css', '.png': 'image/png', '.svg': 'image/svg+xml', '.webmanifest': 'application/manifest+json' };
 
 let server, base, browser;
+let stalled = false; // true: accept requests but never answer, like Wi-Fi with no internet behind it
 
 test.before(async () => {
   server = http.createServer((req, res) => {
+    if (stalled) return;
     let file = path.join(root, decodeURIComponent(new URL(req.url, 'http://x').pathname));
     if (fs.existsSync(file) && fs.statSync(file).isDirectory()) file = path.join(file, 'index.html'); // like GitHub Pages
     if (!file.startsWith(root) || !fs.existsSync(file) || fs.statSync(file).isDirectory()) { res.writeHead(404); return res.end(); }
@@ -32,8 +34,8 @@ test.after(async () => {
   if (server) server.close();
 });
 
-async function openApp(htmlFile, tweaks = {}) {
-  const ctx = await browser.newContext({ viewport: { width: 1280, height: 900 } });
+async function openApp(htmlFile, tweaks = {}, contextOptions = {}) {
+  const ctx = await browser.newContext({ viewport: { width: 1280, height: 900 }, ...contextOptions });
   const page = await ctx.newPage();
   const errors = [];
   page.on('pageerror', e => errors.push(e.message));
@@ -346,6 +348,83 @@ test('mobile page: framed preview on a wide screen, full screen on a phone', asy
   await ctx.close();
 });
 
+test('phone turned sideways: fills the screen, with a usable picture and every tool in view', async () => {
+  const { ctx, page, errors } = await openApp('History Coloring Books Mobile.html', {}, { viewport: { width: 844, height: 390 }, isMobile: true, hasTouch: true });
+  await openLibertyBell(page);
+  for (const size of [{ width: 844, height: 390 }, { width: 667, height: 331 }]) {
+    await page.setViewportSize(size);
+    await page.waitForTimeout(200);
+    const r = await page.evaluate(() => {
+      const art = document.querySelector('[data-region="body"]').closest('svg').getBoundingClientRect();
+      const cutOff = [...document.querySelectorAll('button')].filter(b => {
+        const q = b.getBoundingClientRect();
+        return q.left < -2 || q.right > innerWidth + 2 || q.bottom > innerHeight + 2;
+      }).map(b => b.title || b.innerText);
+      return { root: document.getElementById('root').getBoundingClientRect().width, art: Math.min(art.width, art.height), artBottom: art.bottom, cutOff };
+    });
+    assert.equal(r.root, size.width, 'the app fills the width');
+    assert.ok(r.art > size.height * 0.6, `picture is ${r.art}px on a ${size.height}px-high screen`);
+    assert.ok(r.artBottom <= size.height, 'the whole picture shows');
+    assert.deepEqual(r.cutOff, [], 'every crayon and tool is on screen');
+  }
+  assert.deepEqual(errors, []);
+  await ctx.close();
+});
+
+test('brush: two fingers draw two separate lines', async () => {
+  const { ctx, page, errors } = await openApp('History Coloring Books.html', {}, { hasTouch: true });
+  await openLibertyBell(page);
+  await clickText(page, /brush$/i);
+  const box = await page.evaluate(() => { const r = document.querySelector('[data-region="body"]').closest('svg').getBoundingClientRect(); return { x: r.x, y: r.y, w: r.width }; });
+  const cdp = await ctx.newCDPSession(page);
+  const touch = (type, ...pts) => cdp.send('Input.dispatchTouchEvent', { type, touchPoints: pts.map(([id, x, y]) => ({ id, x: box.x + x * box.w, y: box.y + y * box.w })) });
+  await touch('touchStart', [1, 0.2, 0.2]);
+  await touch('touchMove', [1, 0.2, 0.3]);
+  await touch('touchStart', [1, 0.2, 0.3], [2, 0.8, 0.2]);
+  for (const y of [0.4, 0.5, 0.6]) await touch('touchMove', [1, 0.2, y], [2, 0.8, y]);
+  await touch('touchEnd');
+  await page.waitForTimeout(200);
+  const { strokes } = await progress(page, 'liberty-bell');
+  assert.equal(strokes.length, 2, 'one line per finger');
+  for (const s of strokes) {
+    const xs = [...s.d.matchAll(/(-?[\d.]+) -?[\d.]+/g)].map(m => +m[1]);
+    assert.ok(Math.max(...xs) - Math.min(...xs) < 60, 'the line stays under its own finger: ' + s.d);
+  }
+  assert.deepEqual(errors, []);
+  await ctx.close();
+});
+
+test('damaged saved progress: the app still opens and keeps the good pages', async () => {
+  const good = '{"lincoln":{"completed":true},"liberty-bell":null,"mlk":7}';
+  for (const [raw, stickers] of [['null', 0], ['[]', 0], ['{bad', 0], [good, 1]]) {
+    const { ctx, page, errors } = await openApp('index.html');
+    await page.evaluate(v => localStorage.setItem('hcb-progress-v1', v), raw);
+    await page.goto(base + encodeURI('History Coloring Books.html'));
+    await page.waitForFunction(() => document.querySelectorAll('svg').length > 20, null, { timeout: 5000 });
+    assert.match(await bodyText(page), new RegExp(`\\b${stickers}\\s*/\\s*62\\b`), 'stickers after ' + raw);
+    assert.deepEqual(errors, []);
+    await ctx.close();
+  }
+});
+
+test('page count and grade levels agree everywhere', async () => {
+  const { ctx, page, errors } = await openApp('History Coloring Books.html');
+  const pages = await page.evaluate(() => PAGES_DATA.map(p => p.readingLevel.gradeBand));
+  assert.match(fs.readFileSync(path.join(root, 'index.html'), 'utf8'), new RegExp(`> ${pages.length} coloring pages<`), 'start page count');
+  await clickText(page, /Grown-Ups/);
+  await page.waitForTimeout(200);
+  const [a, b] = (await bodyText(page)).match(/(\d+) × (\d+)/).slice(1).map(Number);
+  await clickText(page, new RegExp(`^${a * b}$`));
+  await page.waitForTimeout(200);
+  const txt = await bodyText(page);
+  for (const band of new Set(pages)) {
+    const n = pages.filter(p => p === band).length;
+    assert.ok(txt.includes(`Grade ${band} · ${n} page`), `Reading Level Map lists ${n} pages for grade ${band}`);
+  }
+  assert.deepEqual(errors, []);
+  await ctx.close();
+});
+
 test('installable: manifest and icons load, and React comes from this site', async () => {
   const { ctx, page, errors } = await openApp('index.html');
   const res = await page.evaluate(async () => {
@@ -388,4 +467,24 @@ test('offline: after one visit, the start page and both versions work with no co
   await ctx.setOffline(false);
   assert.deepEqual(errors, []);
   await ctx.close();
+});
+
+test('stalled connection: the cached app opens after a short wait, not a blank page', async () => {
+  const { ctx, page, errors } = await openApp('index.html');
+  try {
+    await page.evaluate(() => navigator.serviceWorker.ready.then(() => true));
+    await page.reload();
+    await page.waitForFunction(() => !!navigator.serviceWorker.controller, null, { timeout: 15000 });
+    stalled = true;
+    const t = Date.now();
+    await page.goto(base + encodeURI('History Coloring Books.html'), { waitUntil: 'commit', timeout: 10000 });
+    await page.waitForFunction(() => document.querySelectorAll('svg').length > 20, null, { timeout: 10000 });
+    const ms = Date.now() - t;
+    assert.ok(ms < 8000, `opened in ${ms} ms`);
+    assert.deepEqual(errors, []);
+  } finally {
+    stalled = false;
+    server.closeAllConnections();
+    await ctx.close();
+  }
 });

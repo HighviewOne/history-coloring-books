@@ -20,12 +20,20 @@ function shuffle(arr) {
 // ── Progress store ───────────────────────────────────────────
 // progressMap: id -> { fills, strokes, completed, celebrated, midShown,
 //                      questSolved, quest, opens, lastOpenedAt, timeMs }
+
+// Saved progress -> map. Damaged data (not a map, or a page that isn't an
+// object) is dropped instead of crashing every screen that reads it.
+function parseProgress(raw) {
+  let data;
+  try { data = JSON.parse(raw); } catch (e) { return {}; }
+  if (!data || typeof data !== 'object' || Array.isArray(data)) return {};
+  return Object.fromEntries(Object.entries(data).filter(([, p]) => p && typeof p === 'object'));
+}
+
 function useProgressStore() {
   const [progressMap, setProgressMap] = React.useState(() => {
-    try {
-      const raw = localStorage.getItem(PROGRESS_KEY);
-      return raw ? JSON.parse(raw) : {};
-    } catch (e) { return {}; }
+    try { return parseProgress(localStorage.getItem(PROGRESS_KEY)); }
+    catch (e) { return {}; } // storage turned off
   });
   const [saveFailed, setSaveFailed] = React.useState(false);
 
@@ -64,8 +72,7 @@ function useProgressStore() {
     // that haven't been saved yet.
     const onStorage = (e) => {
       if (e.key !== PROGRESS_KEY && e.key !== null) return; // null = storage cleared
-      let theirs;
-      try { theirs = e.newValue ? JSON.parse(e.newValue) : {}; } catch (err) { return; }
+      const theirs = parseProgress(e.newValue);
       setProgressMap(ours => {
         if (dirty.current.has('*')) return ours;
         const next = { ...theirs };
