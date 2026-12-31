@@ -162,7 +162,6 @@ function LeonardoSVG({ fills, onRegion, alive }) {
         <circle cx="8" cy="42" r="2" fill={STROKE} stroke="none" />
         <path d="M -8 60 Q 0 64 8 60" fill="none" stroke={STROKE} strokeWidth="1.6" />
         <line x1="-88" y1="170" x2="-120" y2="200" stroke={STROKE} strokeWidth="3" />
-        <ellipse cx="-124" cy="204" rx="6" ry="3" transform="rotate(-30 -124 204)" {...reg(fills, onRegion, 'leo-brush')} />
       </g>
       {/* desk */}
       <rect x="60" y="500" width="500" height="22" {...reg(fills, onRegion, 'desk')} />
@@ -334,7 +333,7 @@ const NEW_PAGES = [
     bgPreview: '#E8DCC2',
     fact: "Leonardo filled thousands of notebook pages with sketches — even flying machines and tanks, about 400 years before anyone built ones that worked.",
     Component: LeonardoSVG,
-    regions: ['wall','window-frame','window-sky','window-hill','easel-tray','canvas','portrait-bg','portrait-dress','portrait-face','portrait-hair','leo-robe','leo-sleeve','leo-face','leo-cap','leo-cap-feather','leo-beard','leo-brush','desk','notebook','quill','ink-pot','ink-pot-rim','candle-stick','candle-flame','banner'],
+    regions: ['wall','window-frame','window-sky','window-hill','easel-tray','canvas','portrait-bg','portrait-dress','portrait-face','portrait-hair','leo-robe','leo-sleeve','leo-face','leo-cap','leo-cap-feather','leo-beard','desk','notebook','quill','ink-pot','ink-pot-rim','candle-stick','candle-flame','banner'],
     readingLevel: { lexile: 850, gradeBand: '4–5', guidedReading: 'P', wordCount: 21, complexity: 'Challenging' },
     keyVocab: ['curious', 'shadow', 'sketch', 'invention'],
     standards: ['RL.4.4', 'RI.4.1', 'L.4.4', 'SL.4.2'],

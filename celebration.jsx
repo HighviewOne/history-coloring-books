@@ -1,5 +1,5 @@
 // =================================================================
-// Celebration — overlay shown when a page is fully colored.
+// Celebration — overlay shown when a page is finished.
 // Three animation styles (Tweak): 'alive' / 'confetti' / 'mini-scene'
 // =================================================================
 const { useEffect: useEffectCel, useMemo: useMemoCel, useState: useStateCel } = React;
@@ -98,7 +98,7 @@ function Celebration({ page, fills, strokes, tweaks, onClose, onLibrary, onSpeec
         boxShadow: '8px 8px 0 var(--accent), 0 24px 60px rgba(0,0,0,0.35)',
         padding: 24,
         display: 'flex', flexDirection: 'column', gap: 16,
-        overflow: 'hidden',
+        overflowX: 'hidden', overflowY: 'auto',
       }} className="paper-grain">
         {/* close */}
         <button onClick={onClose} aria-label="Close" style={{
@@ -117,10 +117,11 @@ function Celebration({ page, fills, strokes, tweaks, onClose, onLibrary, onSpeec
           <div style={{ fontSize: 16, color: 'var(--ink-soft)', marginTop: 4 }}>Watch what happens next ✨</div>
         </div>
 
-        <div style={{ display: 'grid', gridTemplateColumns: '1.2fr 1fr', gap: 22, alignItems: 'center' }}>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 300px), 1fr))', gap: 22, alignItems: 'center' }}>
           {/* Animated coloring */}
           <div style={{
             position: 'relative',
+            width: '100%', maxWidth: '62vh', justifySelf: 'center',
             aspectRatio: '1 / 1',
             background: page.bgPreview,
             border: '2.5px solid var(--ink)',

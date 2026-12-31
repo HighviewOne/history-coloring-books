@@ -230,9 +230,9 @@ function ReadingLevelMap({ pages, progressMap }) {
 function PageRow({ page, progress, onOpen, onReset }) {
   const total = page.regions.length;
   const fills = progress?.fills || {};
-  const colored = page.regions.filter(r => fills[r] && fills[r] !== '#FFFFFF').length;
+  const colored = countColored(page, progress);
   const pct = total ? Math.round((colored / total) * 100) : 0;
-  const status = progress?.completed ? 'Complete' : (colored > 0 ? 'In progress' : 'Not started');
+  const status = progress?.completed ? 'Complete' : (hasStarted(progress) ? 'In progress' : 'Not started');
   const statusColor = status === 'Complete' ? '#2D6A4F' : (status === 'In progress' ? '#C8102E' : '#7A8593');
   const quest = progress?.quest || { correct: 0, wrong: 0, solved: false };
   const accuracy = (quest.correct + quest.wrong) > 0
@@ -266,7 +266,7 @@ function PageRow({ page, progress, onOpen, onReset }) {
         <div style={{
           display: 'inline-block', background: page.eraColor, color: '#fff',
           borderRadius: 999, padding: '1px 8px',
-          fontSize: 10, fontWeight: 800, letterSpacing: '0.08em',
+          fontSize: 11, fontWeight: 800, letterSpacing: '0.08em',
           textTransform: 'uppercase', marginBottom: 4,
         }}>{page.eraLabel}</div>
         <div style={{ fontFamily: 'var(--font-display)', fontWeight: 800, fontSize: 16, lineHeight: 1.1 }}>{page.title}</div>
@@ -292,7 +292,7 @@ function PageRow({ page, progress, onOpen, onReset }) {
               {accuracy}% <span style={{ fontSize: 11, color: 'var(--ink-soft)' }}>({quest.correct}/{quest.correct + quest.wrong})</span>
             </div>
             <div style={{ fontSize: 11, color: quest.solved ? '#2D6A4F' : 'var(--ink-soft)', fontWeight: 700 }}>
-              {quest.solved ? '★ Sticker earned' : 'Attempted'}
+              {quest.solved ? '★ Solved' : 'Attempted'}
             </div>
           </>
         ) : (

@@ -342,6 +342,7 @@ function MobileSpeechGame({ page, tweaks, onClose, onSolved, onQuestEvent }) {
         transform: sheetIn ? 'translateY(0)' : 'translateY(100%)',
         transition: 'transform 360ms cubic-bezier(.2,.9,.3,1)',
       }} className="paper-grain">
+        <ScreenReaderStatus>{w.status}</ScreenReaderStatus>
 
         {/* drag handle */}
         <div style={{
@@ -358,7 +359,7 @@ function MobileSpeechGame({ page, tweaks, onClose, onSolved, onQuestEvent }) {
               display: 'inline-block',
               background: 'var(--accent-2)', color: '#fff',
               padding: '2px 9px', borderRadius: 999,
-              fontSize: 9, fontWeight: 800, letterSpacing: '0.12em', textTransform: 'uppercase',
+              fontSize: 11, fontWeight: 800, letterSpacing: '0.12em', textTransform: 'uppercase',
               border: '1.5px solid var(--ink)', marginBottom: 4,
             }}>📜 Word Quest</div>
             <h2 style={{
@@ -423,8 +424,8 @@ function MobileSpeechGame({ page, tweaks, onClose, onSolved, onQuestEvent }) {
                 width: 18, height: 18, borderRadius: 999,
                 border: '2px solid var(--ink)',
                 background: picks[i] ? '#2D6A4F' : 'var(--paper-2)',
-                color: '#fff', display: 'flex', alignItems: 'center', justifyContent: 'center',
-                fontSize: 10, fontWeight: 900,
+                color: picks[i] ? '#fff' : 'var(--ink)', display: 'flex', alignItems: 'center', justifyContent: 'center',
+                fontSize: 11, fontWeight: 900,
               }}>{picks[i] ? '✓' : i + 1}</span>
             ))}
           </span>

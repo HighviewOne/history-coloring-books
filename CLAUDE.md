@@ -33,6 +33,10 @@ CI must be green.
 - `reg(fills, onRegion, id)` in `pages-data.jsx` builds every region's props, including keyboard
   focus and the aria-label (from the id). Display-only renders (thumbnails, celebration,
   dashboard) must pass `onRegion={null}` so they stay out of the Tab order.
+- White (`WHITE_HEX`, the Cloud crayon) counts as colored; `ERASER_HEX` means "not colored". Count colored regions only
+  with `countColored` (hand fills + `brushed`; Random's fills sit in `dice` until colored over). From 50% the child can
+  press "I'm done".
+- A region fully hidden behind later shapes can't be tapped, so its page never reaches 100% (a test checks this).
 - Progress saves wait for a 600 ms pause in edits and save right away on `pagehide` or when the tab
   is hidden. Tests read saved progress via a helper that dispatches `pagehide` first.
 - The Tweaks panel only opens on a `__activate_edit_mode` postMessage (built for a design-tool host);

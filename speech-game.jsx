@@ -150,6 +150,7 @@ function SpeechGame({ page, tweaks, onClose, onSolved, onQuestEvent }) {
         display: 'flex', flexDirection: 'column', gap: 18,
         overflow: 'auto',
       }} className="paper-grain">
+        <ScreenReaderStatus>{w.status}</ScreenReaderStatus>
         {/* close */}
         <button onClick={() => { w.stopSpeech(); onClose(); }} aria-label="Close Word Quest" style={{
           position: 'absolute', top: 14, right: 14, zIndex: 4,
@@ -162,7 +163,7 @@ function SpeechGame({ page, tweaks, onClose, onSolved, onQuestEvent }) {
         {/* Header */}
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 16 }}>
           <div style={{ minWidth: 0 }}>
-            <div style={{ display: 'inline-block', background: 'var(--accent-2)', color: '#fff', padding: '3px 11px', borderRadius: 999, fontSize: 10, fontWeight: 800, letterSpacing: '0.12em', textTransform: 'uppercase', border: '1.5px solid var(--ink)' }}>📜 Word Quest</div>
+            <div style={{ display: 'inline-block', background: 'var(--accent-2)', color: '#fff', padding: '3px 11px', borderRadius: 999, fontSize: 11, fontWeight: 800, letterSpacing: '0.12em', textTransform: 'uppercase', border: '1.5px solid var(--ink)' }}>📜 Word Quest</div>
             <h2 style={{ margin: '8px 0 2px', fontFamily: 'var(--font-display)', fontSize: 30, fontWeight: 900, lineHeight: 1.05, letterSpacing: '-0.015em' }}>{quest.heading}</h2>
             <div style={{ color: 'var(--ink-soft)', fontSize: 14, fontStyle: 'italic' }}>{quest.author}</div>
           </div>
@@ -255,7 +256,7 @@ function SpeechGame({ page, tweaks, onClose, onSolved, onQuestEvent }) {
                   width: 22, height: 22, borderRadius: 999,
                   border: '2px solid var(--ink)',
                   background: picks[i] ? '#2D6A4F' : 'var(--paper-2)',
-                  color: '#fff', display: 'flex', alignItems: 'center', justifyContent: 'center',
+                  color: picks[i] ? '#fff' : 'var(--ink)', display: 'flex', alignItems: 'center', justifyContent: 'center',
                   fontSize: 12, fontWeight: 900,
                 }}>{picks[i] ? '✓' : i + 1}</span>
               ))}

@@ -47,9 +47,30 @@ const SCENES = {
   '01-library': async () => {},
   '02-coloring-blank': async (page) => { await openPage(page, 'Liberty Bell'); },
   '03-coloring-started': async (page) => { await openPage(page, 'Liberty Bell'); await fillSome(page); },
+  '03b-almost-done': async (page) => {
+    await openPage(page, 'Liberty Bell');
+    await clickButton(page, 'brush$');
+    await clickButton(page, 'fill$');
+    await page.evaluate(async () => {
+      const ids = [...new Set([...document.querySelectorAll('[data-region][tabindex]')].map(e => e.getAttribute('data-region')))];
+      for (const id of ids.slice(3)) {
+        document.querySelector(`[data-region="${id}"][tabindex]`).dispatchEvent(new MouseEvent('click', { bubbles: true }));
+        await new Promise(r => setTimeout(r, 0));
+      }
+    });
+  },
   '04-celebration': async (page) => {
     await openPage(page, 'Liberty Bell');
-    await clickButton(page, 'random$');
+    await page.evaluate(async () => {
+      const crayons = [...document.querySelectorAll('button[title]')].filter(b => CRAYONS.some(c => c.name === b.title));
+      const ids = [...new Set([...document.querySelectorAll('[data-region][tabindex]')].map(e => e.getAttribute('data-region')))];
+      for (const [i, id] of ids.entries()) {
+        crayons[(i * 5) % 15].click();
+        await new Promise(r => setTimeout(r, 0));
+        document.querySelector(`[data-region="${id}"][tabindex]`).dispatchEvent(new MouseEvent('click', { bubbles: true }));
+        await new Promise(r => setTimeout(r, 0));
+      }
+    });
     await page.waitForFunction(() => /woohoo/i.test(document.body.innerText), null, { timeout: 5000 });
   },
   '05-word-quest': async (page) => {

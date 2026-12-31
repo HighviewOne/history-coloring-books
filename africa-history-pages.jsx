@@ -222,7 +222,6 @@ function MaasaiSVG({ fills, onRegion, alive }) {
       {/* spear — vertical, held in left hand */}
       <line x1="208" y1="60" x2="208" y2="540" stroke={STROKE} strokeWidth="3" />
       <path d="M 200 60 L 208 30 L 216 60 Z" {...reg(fills, onRegion, 'spear-tip')} />
-      <rect x="204" y="540" width="8" height="20" {...reg(fills, onRegion, 'spear-butt')} />
 
       {/* oval shield — large traditional Maasai shield, held in right arm */}
       <g style={alive ? { animation: 'gentle-bob 3.4s ease-in-out infinite' } : null}>
@@ -556,7 +555,7 @@ const AFRICA_PAGES = [
     readingLevel: { lexile: 780, gradeBand: '3–4', guidedReading: 'O', wordCount: 30, complexity: 'Moderate' },
     keyVocab: ['warrior', 'shuka', 'plains', 'cattle', 'acacia'],
     standards: ['RI.3.7', 'RI.4.4', 'L.4.4', 'SL.3.2'],
-    regions: ['sky','sun','kilimanjaro','snow-cap','savanna','acacia-trunk','acacia-canopy','acacia-trunk-far','acacia-canopy-far','leg-l','leg-r','sandal-l','sandal-r','anklet-l','anklet-r','shuka','shuka-shoulder','arm-r','hand-r','arm-l','hand-l','spear-tip','spear-butt','shield','shield-stripe','collar','neck','head','hair','earring-l','earring-r','banner'],
+    regions: ['sky','sun','kilimanjaro','snow-cap','savanna','acacia-trunk','acacia-canopy','acacia-trunk-far','acacia-canopy-far','leg-l','leg-r','sandal-l','sandal-r','anklet-l','anklet-r','shuka','shuka-shoulder','arm-r','hand-r','arm-l','hand-l','spear-tip','shield','shield-stripe','collar','neck','head','hair','earring-l','earring-r','banner'],
     quest: {
       heading: 'Warrior of the Plains',
       author: 'Maasai Tradition',

@@ -240,7 +240,6 @@ function GenghisKhanSVG({ fills, onRegion, alive }) {
       <path d="M 20 320 Q 100 240 200 300 Q 300 250 400 310 Q 480 260 580 320 L 580 360 L 20 360 Z" {...reg(fills, onRegion, 'mountains')} />
       {/* snow caps */}
       <path d="M 188 268 L 212 268 L 218 282 L 184 282 Z" {...reg(fills, onRegion, 'snow-cap-l')} />
-      <path d="M 380 282 L 400 282 L 406 296 L 374 296 Z" {...reg(fills, onRegion, 'snow-cap-r')} />
 
       {/* steppe (grassland) */}
       <path d="M 20 360 Q 200 350 400 360 Q 500 354 580 360 L 580 480 L 20 480 Z" {...reg(fills, onRegion, 'steppe')} />
@@ -315,8 +314,6 @@ function GenghisKhanSVG({ fills, onRegion, alive }) {
       ))}
 
       {/* saddle */}
-      <path d="M 300 264 L 360 264 L 364 290 L 296 290 Z" {...reg(fills, onRegion, 'saddle')} />
-      <rect x="298" y="262" width="64" height="6" {...reg(fills, onRegion, 'saddle-rim')} />
 
       {/* ---- GENGHIS KHAN ---- */}
       {/* legs / pants in saddle */}
@@ -637,7 +634,7 @@ const FOUNDATIONAL_PAGES = [
     readingLevel: { lexile: 860, gradeBand: '4–5', guidedReading: 'P', wordCount: 34, complexity: 'Challenging' },
     keyVocab: ['khan', 'empire', 'steppe', 'archer', 'nomad'],
     standards: ['RI.4.4', 'RI.4.7', 'RI.4.1', 'SL.4.2'],
-    regions: ['sky','sun','cloud','mountains','snow-cap-l','snow-cap-r','steppe','yurt-roof','yurt-wall','yurt-pipe','yurt-door','ground','horse-leg-fl','horse-leg-fr','horse-leg-bl','horse-leg-br','hoof-fl','hoof-fr','hoof-bl','hoof-br','horse-body','horse-head','horse-mane-1','horse-mane-2','horse-ear','horse-tail','saddle-blanket','saddle','saddle-rim','pants','boot','deel','deel-fold','belt','buckle','arm-r','sword-hilt','sword-pommel','arm-l','hand-l','quiver','neck','face','mustache-l','mustache-r','hat-body','hat-peak','hat-fur','banner'],
+    regions: ['sky','sun','cloud','mountains','snow-cap-l','steppe','yurt-roof','yurt-wall','yurt-pipe','yurt-door','ground','horse-leg-fl','horse-leg-fr','horse-leg-bl','horse-leg-br','hoof-fl','hoof-fr','hoof-bl','hoof-br','horse-body','horse-head','horse-mane-1','horse-mane-2','horse-ear','horse-tail','saddle-blanket','pants','boot','deel','deel-fold','belt','buckle','arm-r','sword-hilt','sword-pommel','arm-l','hand-l','quiver','neck','face','mustache-l','mustache-r','hat-body','hat-peak','hat-fur','banner'],
     quest: {
       heading: 'Lord of the Steppe',
       author: 'Mongol Empire · c. 1200',

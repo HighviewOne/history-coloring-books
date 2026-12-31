@@ -69,6 +69,17 @@ const clickText = (page, re) => page.evaluate(([src, flags]) => {
   el.click();
 }, [re.source, re.flags]);
 
+// Color regions with the current crayon, one click at a time like a child would.
+const colorRegions = (page, { skip = 0 } = {}) => page.evaluate(async (skip) => {
+  const ids = [...new Set([...document.querySelectorAll('[data-region][tabindex]')].map(e => e.getAttribute('data-region')))];
+  for (const id of ids.slice(0, ids.length - skip)) {
+    document.querySelector(`[data-region="${id}"][tabindex]`).dispatchEvent(new MouseEvent('click', { bubbles: true }));
+    await new Promise(r => setTimeout(r, 0));
+  }
+  return ids;
+}, skip);
+const celebrated = (page) => page.waitForFunction(() => /woohoo/i.test(document.body.innerText), null, { timeout: 5000 });
+
 test('every page: regions match the SVG and the Word Quest is solvable', async () => {
   const { ctx, page, errors } = await openApp('History Coloring Books.html');
   const issues = await page.evaluate(async () => {
@@ -111,6 +122,33 @@ test('every page: regions match the SVG and the Word Quest is solvable', async (
   await ctx.close();
 });
 
+test('every region can be tapped: none is hidden behind other shapes', async () => {
+  const { ctx, page, errors } = await openApp('History Coloring Books.html');
+  const hidden = await page.evaluate(async () => {
+    const out = [];
+    const host = document.body.appendChild(document.createElement('div'));
+    host.style.cssText = 'position:fixed;top:0;left:0;width:600px;height:600px;z-index:9999';
+    for (const pg of PAGES_DATA) {
+      const rootEl = ReactDOM.createRoot(host);
+      await new Promise(r => { rootEl.render(React.createElement(pg.Component, { fills: {}, onRegion: () => {}, alive: false })); setTimeout(r, 20); });
+      const tappable = (id) => [...host.querySelectorAll(`[data-region="${id}"]`)].some(el => {
+        const q = el.getBoundingClientRect(), n = 24;
+        for (let i = 0; i <= n; i++) for (let j = 0; j <= n; j++) {
+          const top = document.elementFromPoint(q.x + q.width * i / n, q.y + q.height * j / n);
+          if (top && top.getAttribute('data-region') === id) return true;
+        }
+        return false;
+      });
+      pg.regions.filter(id => !tappable(id)).forEach(id => out.push(`${pg.id}: ${id}`));
+      rootEl.unmount();
+    }
+    return out;
+  });
+  assert.deepEqual(hidden, []);
+  assert.deepEqual(errors, []);
+  await ctx.close();
+});
+
 const VARIANTS = [
   { html: 'History Coloring Books.html', mobile: false, style: 'tap-choice' },
   { html: 'History Coloring Books.html', mobile: false, style: 'drag-drop' },
@@ -142,7 +180,7 @@ for (const v of VARIANTS) {
     await clickText(page, /undo$/i);
     assert.equal((await progress(page, ID)).fills.body, undefined, 'undo removes the fill');
 
-    // Brush with the eraser crayon erases; turning Erase off paints with Cherry
+    // Brush with the white crayon rubs out; turning Erase off paints with Cherry
     await page.click('button[title="Cloud"]');
     await clickText(page, /brush$/i);
     const box = await page.locator('svg[viewBox="0 0 600 600"][style*="touch-action"]').boundingBox();
@@ -152,7 +190,7 @@ for (const v of VARIANTS) {
     };
     await draw(100, 100);
     let strokes = (await progress(page, ID)).strokes;
-    assert.deepEqual(strokes.map(s => s.mode), ['erase'], 'eraser crayon + brush erases');
+    assert.deepEqual(strokes.map(s => s.mode), ['erase'], 'white crayon + brush rubs out');
     await clickText(page, /eras/i);
     await draw(300, 300);
     strokes = (await progress(page, ID)).strokes;
@@ -161,9 +199,18 @@ for (const v of VARIANTS) {
     await clickText(page, /undo$/i);
     assert.equal((await progress(page, ID)).strokes.length, 1, 'undo removes the stroke');
 
-    // Random fills everything -> celebration; Random is one undo step
+    // Random is one undo step and doesn't finish the page; coloring over it does
     await clickText(page, /random$/i);
-    await page.waitForFunction(() => /woohoo/i.test(document.body.innerText), null, { timeout: 5000 });
+    await page.waitForTimeout(800);
+    assert.ok(!/woohoo/i.test(await bodyText(page)), 'Random alone does not finish the page');
+    assert.ok(!(await progress(page, ID)).completed);
+    assert.match(await bodyText(page), /color over them/i, 'a tip says what to do next');
+    await clickText(page, /undo$/i);
+    assert.deepEqual((await progress(page, ID)).fills, {}, 'undo reverts Random');
+    await clickText(page, /random$/i);
+    await clickText(page, /fill$/i);
+    await colorRegions(page);
+    await celebrated(page);
     const done = await progress(page, ID);
     assert.ok(done.completed && done.celebrated, 'page marked complete');
     assert.ok(await page.evaluate(() => !!document.activeElement.closest('[role="dialog"]')), 'focus moves into the celebration');
@@ -171,8 +218,7 @@ for (const v of VARIANTS) {
     await page.waitForTimeout(200);
     assert.ok(!/woohoo/i.test(await bodyText(page)), 'Escape closes the celebration');
     await clickText(page, /undo$/i);
-    assert.deepEqual((await progress(page, ID)).fills, {}, 'undo reverts Random');
-    await clickText(page, /random$/i);
+    await colorRegions(page);
     await page.waitForTimeout(700);
     assert.ok(!/woohoo/i.test(await bodyText(page)), 'no second celebration');
 
@@ -254,8 +300,8 @@ test('reduced motion: celebration confetti finishes instantly', async () => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.evaluate(() => [...document.querySelectorAll('button')].find(b => /Liberty Bell/.test(b.innerText) && b.querySelector('svg')).click());
   await page.waitForSelector('[data-region="body"]');
-  await clickText(page, /random$/i);
-  await page.waitForFunction(() => /woohoo/i.test(document.body.innerText), null, { timeout: 5000 });
+  await colorRegions(page);
+  await celebrated(page);
   const durations = await page.evaluate(() => [...document.querySelectorAll('[role="dialog"] ~ *, [role="dialog"] *, div')]
     .map(el => getComputedStyle(el)).filter(cs => cs.animationName !== 'none').map(cs => parseFloat(cs.animationDuration)));
   assert.ok(durations.length > 0, 'found animated elements');
@@ -272,6 +318,123 @@ const fillRegion = async (page, crayonTitle, region) => {
   await page.click(`button[title="${crayonTitle}"]`);
   await page.locator(`[data-region="${region}"]`).first().dispatchEvent('click');
 };
+
+for (const html of ['History Coloring Books.html', 'History Coloring Books Mobile.html']) {
+  const kind = /Mobile/.test(html) ? 'mobile' : 'desktop';
+  test(`${kind} finishing: white counts, erasing doesn't, and "I'm done" ends a page from halfway`, async () => {
+    const { ctx, page, errors } = await openApp(html);
+    await openLibertyBell(page);
+    const pct = async () => +(await bodyText(page)).match(/(\d+)%/)[1];
+    const hasDone = async () => /I'm done/.test(await bodyText(page));
+    await fillRegion(page, 'Cloud', 'body');
+    const white = await pct();
+    assert.ok(white > 0, 'white counts as a color');
+    await clickText(page, /eras/i);
+    await page.locator('[data-region="body"]').first().dispatchEvent('click');
+    assert.equal(await pct(), 0, 'erased regions do not count');
+    assert.ok(!await hasDone(), 'no "I\'m done" on an empty page');
+    await page.click('button[title="Cloud"]');
+    await colorRegions(page, { skip: 1 });
+    await page.waitForTimeout(700);
+    assert.ok(!/woohoo/i.test(await bodyText(page)), 'one region left: not finished on its own');
+    assert.ok(await hasDone());
+    await clickText(page, /I'm done/);
+    await celebrated(page);
+    assert.ok((await progress(page, 'liberty-bell')).completed);
+    await page.keyboard.press('Escape');
+    await page.waitForTimeout(200);
+    assert.ok(!await hasDone(), '"I\'m done" goes away once the page is finished');
+    assert.deepEqual(errors, []);
+    await ctx.close();
+  });
+}
+
+test('brush strokes count: scribbling over a region colors it, erasing takes it back', async () => {
+  const { ctx, page, errors } = await openApp('History Coloring Books.html');
+  await openLibertyBell(page);
+  await clickText(page, /brush$/i);
+  await page.click('button[aria-label="Large brush"]');
+  const box = await page.evaluate(() => {
+    const el = document.querySelector('[data-region="body"]').getBoundingClientRect();
+    return { x: el.x, y: el.y, w: el.width, h: el.height };
+  });
+  const scribble = async () => {
+    await page.mouse.move(box.x, box.y); await page.mouse.down();
+    for (let y = 0, side = 1; y <= box.h; y += 14, side = 1 - side) {
+      await page.mouse.move(box.x + side * box.w, box.y + y, { steps: 4 });
+      await page.mouse.move(box.x + side * box.w, box.y + y + 14);
+    }
+    await page.mouse.up();
+  };
+  await page.mouse.move(box.x + 5, box.y + 5); await page.mouse.down();
+  await page.mouse.move(box.x + 40, box.y + 20, { steps: 3 }); await page.mouse.up();
+  assert.deepEqual((await progress(page, 'liberty-bell')).brushed, [], 'one small line does not color a region');
+  await scribble();
+  assert.ok((await progress(page, 'liberty-bell')).brushed.includes('body'), 'a scribbled-over region counts');
+  await clickText(page, /eras/i);
+  await scribble();
+  assert.ok(!(await progress(page, 'liberty-bell')).brushed.includes('body'), 'erasing takes it back');
+  await clickText(page, /undo$/i);
+  assert.ok((await progress(page, 'liberty-bell')).brushed.includes('body'), 'undo brings it back');
+  assert.deepEqual(errors, []);
+  await ctx.close();
+});
+
+test('accessible names, states, announcements and readable contrast', async () => {
+  for (const html of ['History Coloring Books.html', 'History Coloring Books Mobile.html']) {
+    const { ctx, page, errors } = await openApp(html);
+    await openLibertyBell(page);
+    const status = () => page.evaluate(() => [...document.querySelectorAll('[role="status"]')].pop().textContent);
+    const pressed = (label) => page.getAttribute(`button[aria-label="${label}"]`, 'aria-pressed');
+    await page.click('button[title="Sky"]');
+    assert.equal(await pressed('Sky crayon'), 'true');
+    assert.equal(await pressed('Cherry crayon'), 'false');
+    await clickText(page, /brush$/i);
+    for (const size of ['Small', 'Medium', 'Large']) assert.ok(await pressed(`${size} brush`), size + ' brush is named');
+    await clickText(page, /random$/i);
+    assert.match(await status(), /color over them/i, 'tips are announced');
+    await page.evaluate(() => [...document.querySelectorAll('button')].find(b => b.innerText.includes('📜')).click());
+    await clickText(page, /hint/i);
+    assert.match(await status(), /starts with/i, 'hints are announced');
+    const wrong = await page.evaluate(() => { const b = PAGES_DATA.find(p => p.id === 'liberty-bell').quest.blanks[0]; return b.choices.find(c => c !== b.answer); });
+    await page.evaluate((w) => [...document.querySelectorAll('[role="dialog"] *')].filter(e => e.children.length === 0 && e.innerText === w).pop().click(), wrong);
+    assert.match(await status(), /try again/i, 'a wrong answer is announced');
+    // The unsolved score numbers and white-on-accent buttons, in every theme
+    const low = await page.evaluate(() => {
+      const probe = document.body.appendChild(document.createElement('i'));
+      const rgb = (c) => { probe.style.color = c; return getComputedStyle(probe).color.match(/[\d.]+/g).slice(0, 3).map(Number); };
+      const lum = (c) => rgb(c).map(v => v / 255).map(v => v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4).reduce((a, v, i) => a + v * [0.2126, 0.7152, 0.0722][i], 0);
+      const ratio = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((p, q) => q - p); return (x + 0.05) / (y + 0.05); };
+      const out = [];
+      const dot = [...document.querySelectorAll('[role="dialog"] span')].find(e => e.children.length === 0 && e.textContent === '1');
+      const cs = getComputedStyle(dot);
+      if (ratio(cs.color, cs.backgroundColor) < 4.5) out.push('score number');
+      for (const [k, { vars }] of Object.entries(THEMES)) if (ratio('#fff', vars['--accent']) < 4.5) out.push(k + ' accent');
+      return out;
+    });
+    assert.deepEqual(low, []);
+    assert.deepEqual(errors, []);
+    await ctx.close();
+  }
+});
+
+test('zoomed in: every celebration button can be reached', async () => {
+  const { ctx, page, errors } = await openApp('History Coloring Books.html', {}, { viewport: { width: 640, height: 450 }, reducedMotion: 'reduce' });
+  await openLibertyBell(page);
+  await colorRegions(page);
+  await celebrated(page);
+  const hidden = await page.evaluate(() => {
+    const d = document.querySelector('[role="dialog"]'), box = d.getBoundingClientRect();
+    return [...d.querySelectorAll('button')].filter(b => {
+      b.scrollIntoView({ block: 'nearest' });
+      const q = b.getBoundingClientRect();
+      return getComputedStyle(d).overflowY !== 'auto' || q.bottom > box.bottom + 1 || q.top < box.top - 1 || q.right > box.right + 1 || q.left < box.left - 1;
+    }).map(b => b.innerText);
+  });
+  assert.deepEqual(hidden, []);
+  assert.deepEqual(errors, []);
+  await ctx.close();
+});
 
 test('saves wait for a pause in edits, then land', async () => {
   const { ctx, page, errors } = await openApp('History Coloring Books.html');
@@ -316,8 +479,8 @@ test('two open tabs merge their progress instead of overwriting it', async () =>
 test('a cleared finished page keeps its sticker but is not shown as complete', async () => {
   const { ctx, page, errors } = await openApp('History Coloring Books.html');
   await openLibertyBell(page);
-  await clickText(page, /random$/i);
-  await page.waitForFunction(() => /woohoo/i.test(document.body.innerText), null, { timeout: 5000 });
+  await colorRegions(page);
+  await celebrated(page);
   await page.keyboard.press('Escape');
   await clickText(page, /clear$/i);
   await clickText(page, /Library$/);
@@ -344,6 +507,8 @@ test('mobile page: framed preview on a wide screen, full screen on a phone', asy
   assert.equal(phone.statusBar, 'none', 'no drawn status bar on a phone');
   assert.equal(phone.rootWidth, 390, 'the app fills the phone width');
   assert.equal(phone.rootTop, 0, 'the app starts at the top of the screen');
+  const cardsRight = await page.evaluate(() => Math.max(...[...document.querySelectorAll('button')].filter(b => b.querySelector('[data-region]')).map(b => b.getBoundingClientRect().right)));
+  assert.ok(cardsRight <= 390, `picture cards end at ${cardsRight}px on a 390px screen`);
   assert.deepEqual(errors, []);
   await ctx.close();
 });
@@ -367,6 +532,14 @@ test('phone turned sideways: fills the screen, with a usable picture and every t
     assert.ok(r.artBottom <= size.height, 'the whole picture shows');
     assert.deepEqual(r.cutOff, [], 'every crayon and tool is on screen');
   }
+  // Halfway: "I'm done" joins the top bar without pushing anything off screen
+  await colorRegions(page, { skip: 2 });
+  const off = await page.evaluate(() => [...document.querySelectorAll('button')].filter(b => {
+    const q = b.getBoundingClientRect();
+    return q.right > innerWidth + 2 || q.bottom > innerHeight + 2;
+  }).map(b => b.title || b.innerText));
+  assert.match(await bodyText(page), /I'm done/);
+  assert.deepEqual(off, []);
   assert.deepEqual(errors, []);
   await ctx.close();
 });

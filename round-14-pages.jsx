@@ -34,7 +34,6 @@ function BuddhaSVG({ fills, onRegion, alive }) {
 
       {/* ---- BODHI TREE — wide, with heart-shaped leaves ---- */}
       {/* trunk */}
-      <path d="M 290 460 Q 286 360 274 280 Q 300 360 306 460 Z" {...reg(fills, onRegion, 'bodhi-trunk')} />
       {/* branches — non-colorable */}
       <g fill="none" stroke={STROKE} strokeWidth="2.4">
         <path d="M 280 280 Q 240 240 200 220" />
@@ -65,7 +64,6 @@ function BuddhaSVG({ fills, onRegion, alive }) {
       {/* lotus petals (back, sticking up) */}
       <path d="M 200 462 Q 210 432 232 432 Q 246 442 240 470 Z" {...reg(fills, onRegion, 'lotus-petal-l1')} />
       <path d="M 244 460 Q 252 426 280 426 Q 296 436 290 466 Z" {...reg(fills, onRegion, 'lotus-petal-l2')} />
-      <path d="M 290 460 Q 296 424 326 424 Q 350 426 350 460 Z" {...reg(fills, onRegion, 'lotus-petal-c')} />
       <path d="M 348 460 Q 356 426 384 426 Q 400 436 392 470 Z" {...reg(fills, onRegion, 'lotus-petal-r2')} />
       <path d="M 392 462 Q 400 432 422 432 Q 436 442 432 470 Z" {...reg(fills, onRegion, 'lotus-petal-r1')} />
 
@@ -308,7 +306,6 @@ function SteamLocomotiveSVG({ fills, onRegion, alive }) {
       <path d="M 20 380 Q 100 340 200 370 Q 300 340 400 370 Q 500 340 580 380 L 580 420 L 20 420 Z" {...reg(fills, onRegion, 'hills')} />
       {/* small factory chimneys on hills */}
       <rect x="120" y="350" width="8" height="30" {...reg(fills, onRegion, 'chimney-1')} />
-      <rect x="380" y="354" width="8" height="26" {...reg(fills, onRegion, 'chimney-2')} />
       <path d="M 124 350 Q 130 340 122 332" fill="none" stroke={STROKE} strokeWidth="1.4" />
       <path d="M 384 354 Q 390 344 382 336" fill="none" stroke={STROKE} strokeWidth="1.4" />
 
@@ -560,7 +557,7 @@ const ROUND_14_PAGES = [
     readingLevel: { lexile: 820, gradeBand: '4–5', guidedReading: 'P', wordCount: 36, complexity: 'Challenging' },
     keyVocab: ['Buddha', 'meditation', 'enlightenment', 'mudra', 'dharma'],
     standards: ['RI.4.4', 'RI.4.1', 'L.4.4', 'SL.4.2'],
-    regions: ['sky','halo','stupa-dome','stupa-base','ground','bodhi-trunk','leaf-cluster-l','leaf-cluster-c','leaf-cluster-r','leaf-cluster-ll','leaf-cluster-rr','lotus-base','lotus-petal-l1','lotus-petal-l2','lotus-petal-c','lotus-petal-r2','lotus-petal-r1','legs','foot-l','foot-r','lap-robe','robe','robe-drape','arm-l','arm-r','hands','neck','head','ushnisha','flame-jewel','ear-l','ear-r','urna','floating-lotus-l','floating-lotus-l2','floating-lotus-r','floating-lotus-r2','banner'],
+    regions: ['sky','halo','stupa-dome','stupa-base','ground','leaf-cluster-l','leaf-cluster-c','leaf-cluster-r','leaf-cluster-ll','leaf-cluster-rr','lotus-base','lotus-petal-l1','lotus-petal-l2','lotus-petal-r2','lotus-petal-r1','legs','foot-l','foot-r','lap-robe','robe','robe-drape','arm-l','arm-r','hands','neck','head','ushnisha','flame-jewel','ear-l','ear-r','urna','floating-lotus-l','floating-lotus-l2','floating-lotus-r','floating-lotus-r2','banner'],
     quest: {
       heading: 'The Awakened One',
       author: 'Ancient India · c. 500 BC',
@@ -628,7 +625,7 @@ const ROUND_14_PAGES = [
     readingLevel: { lexile: 820, gradeBand: '4–5', guidedReading: 'P', wordCount: 34, complexity: 'Challenging' },
     keyVocab: ['locomotive', 'piston', 'boiler', 'industrial', 'engineer'],
     standards: ['RI.4.7', 'RI.4.4', 'RI.4.1', 'SL.4.2'],
-    regions: ['sky','sun','cloud','hills','chimney-1','chimney-2','ground','rail-1','rail-2','tie-0','tie-1','tie-2','tie-3','tie-4','tie-5','tie-6','tie-7','tie-8','tie-9','tie-10','steam-1','steam-2','steam-3','steam-4','cab','cab-roof','cab-window','boiler','boiler-front','headlight','number-plate','smokestack','smokestack-rim','steam-dome','bell','cow-catcher','wheel-big-l','wheel-big-r','piston-rod','wheel-small-r','wheel-small-l','banner'],
+    regions: ['sky','sun','cloud','hills','chimney-1','ground','rail-1','rail-2','tie-0','tie-1','tie-2','tie-3','tie-4','tie-5','tie-6','tie-7','tie-8','tie-9','tie-10','steam-1','steam-2','steam-3','steam-4','cab','cab-roof','cab-window','boiler','boiler-front','headlight','number-plate','smokestack','smokestack-rim','steam-dome','bell','cow-catcher','wheel-big-l','wheel-big-r','piston-rod','wheel-small-r','wheel-small-l','banner'],
     quest: {
       heading: 'The Iron Horse',
       author: 'Industrial Revolution · 1830',
