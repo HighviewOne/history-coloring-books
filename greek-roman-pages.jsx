@@ -10,125 +10,78 @@
 function TrojanHorseSVG({ fills, onRegion, alive }) {
   return (
     <svg viewBox="0 0 600 600" width="100%" height="100%" stroke={STROKE} strokeWidth={STROKE_W} strokeLinejoin="round" strokeLinecap="round">
-      {/* sky */}
       <rect x="20" y="20" width="560" height="560" rx="28" {...reg(fills, onRegion, 'sky')} />
-      {/* sun */}
-      <g style={alive ? { animation: 'sun-pulse 2.4s ease-in-out infinite', transformOrigin: '110px 110px' } : null}>
-        <circle cx="110" cy="110" r="36" {...reg(fills, onRegion, 'sun')} />
+      <g style={alive ? { animation: 'sun-pulse 2.4s ease-in-out infinite', transformOrigin: '100px 100px' } : null}>
+      <ellipse cx="100" cy="100" rx="36" ry="36" {...reg(fills, onRegion, 'sun')} />
       </g>
-      {/* cloud */}
-      <path d="M 380 80 Q 380 60 402 60 Q 408 46 428 46 Q 448 46 452 60 Q 472 60 472 80 Z" {...reg(fills, onRegion, 'cloud')} />
-      {/* distant hills */}
-      <path d="M 20 380 Q 180 340 360 376 Q 480 350 580 386 L 580 420 L 20 420 Z" {...reg(fills, onRegion, 'hill')} />
-
-      {/* ---- Walls of Troy (background, right side) ---- */}
-      <rect x="380" y="280" width="180" height="180" {...reg(fills, onRegion, 'wall')} />
-      {/* left tower */}
-      <rect x="368" y="240" width="44" height="220" {...reg(fills, onRegion, 'tower-l')} />
-      {/* right tower */}
-      <rect x="520" y="240" width="44" height="220" {...reg(fills, onRegion, 'tower-r')} />
-      {/* crenellations along wall */}
-      {[416,438,460,482,504].map((x,i) => (
-        <rect key={`cw-${i}`} x={x} y={262} width="12" height="18" fill={STROKE} stroke="none" />
-      ))}
-      {/* crenellations on towers */}
-      {[372,386,400].map((x,i) => (
-        <rect key={`tl-${i}`} x={x} y={224} width="9" height="16" fill={STROKE} stroke="none" />
-      ))}
-      {[524,538,552].map((x,i) => (
-        <rect key={`tr-${i}`} x={x} y={224} width="9" height="16" fill={STROKE} stroke="none" />
-      ))}
-      {/* stone block lines on wall — non-colorable */}
-      {[300,320,340,360,380,400,420,440].map((y,i) => (
-        <line key={`ws-${i}`} x1="380" y1={y} x2="560" y2={y} stroke={STROKE} strokeWidth="1" />
-      ))}
-      {/* gate */}
-      <path d="M 446 460 L 506 460 L 506 396 Q 476 376 446 396 Z" {...reg(fills, onRegion, 'gate')} />
-      <line x1="476" y1="380" x2="476" y2="458" stroke={STROKE} strokeWidth="1.4" />
-
-      {/* ground */}
+      <path d="M 236 88 Q 236 68 258 68 Q 264 54 284 54 Q 304 54 308 68 Q 328 68 328 88 Z" {...reg(fills, onRegion, 'cloud')} />
+      <path d="M 20 400 Q 180 350 360 392 Q 480 366 580 400 L 580 470 L 20 470 Z" {...reg(fills, onRegion, 'hill')} />
+      {/* the walls of Troy */}
+      <path d="M 440 464 L 440 262 L 440.0 262 L 453.3 262 L 453.3 276 L 466.7 276 L 466.7 262 L 480.0 262 L 480.0 276 L 493.3 276 L 493.3 262 L 506.7 262 L 506.7 276 L 520.0 276 L 520.0 262 L 533.3 262 L 533.3 276 L 546.7 276 L 546.7 262 L 560.0 262 L 560 464 Z" {...reg(fills, onRegion, 'wall')} />
+      <path d="M 458 300 L 536 300 M 458 324 L 536 324 M 458 348 L 536 348 M 476 300 L 476 324 M 506 300 L 506 324 M 490 324 L 490 348 M 520 324 L 520 348 M 476 276 L 476 300 M 512 276 L 512 300" fill="none" strokeWidth="1.4" style={{ pointerEvents: 'none' }} />
+      <path d="M 416 464 L 416 206 L 416.0 206 L 424.8 206 L 424.8 220 L 433.6 220 L 433.6 206 L 442.4 206 L 442.4 220 L 451.2 220 L 451.2 206 L 460.0 206 L 460 464 Z" {...reg(fills, onRegion, 'tower-l')} />
+      <path d="M 534 464 L 534 206 L 534.0 206 L 542.4 206 L 542.4 220 L 550.8 220 L 550.8 206 L 559.2 206 L 559.2 220 L 567.6 220 L 567.6 206 L 576.0 206 L 576 464 Z" {...reg(fills, onRegion, 'tower-r')} />
+      <path d="M 416 240 L 460 240 M 534 240 L 576 240 M 416 330 L 460 330 M 534 330 L 576 330 M 416 390 L 460 390 M 534 390 L 576 390" fill="none" strokeWidth="1.4" style={{ pointerEvents: 'none' }} />
+      <path d="M 434 262 L 442 262 L 442 286 L 434 286 Z M 551 262 L 559 262 L 559 286 L 551 286 Z" fill={STROKE} stroke="none" style={{ pointerEvents: 'none' }} />
+      <path d="M 468 464 L 468 404 Q 497 366 526 404 L 526 464 Z" {...reg(fills, onRegion, 'gate')} />
+      <path d="M 497 386 L 497 464 M 468 420 L 526 420 M 468 444 L 526 444" fill="none" strokeWidth="1.6" style={{ pointerEvents: 'none' }} />
       <path d="M 20 460 Q 200 452 380 460 Q 480 454 580 460 L 580 580 L 20 580 Z" {...reg(fills, onRegion, 'ground')} />
-
-      {/* ---- The Wooden Horse ---- */}
-      {/* cart platform */}
-      <rect x="60" y="430" width="320" height="16" rx="2" {...reg(fills, onRegion, 'cart')} />
-      {/* plank lines on cart */}
-      <line x1="60" y1="438" x2="380" y2="438" stroke={STROKE} strokeWidth="1.2" />
-
-      {/* wheels */}
-      {[100, 220, 340].map((cx, i) => (
-        <g key={`wh-${i}`}>
-          <circle cx={cx} cy="460" r="22" {...reg(fills, onRegion, `wheel-${i}`)} />
-          <circle cx={cx} cy="460" r="6" fill={STROKE} stroke="none" />
-          {[0,1,2,3].map(k => {
-            const a = (k * Math.PI) / 4 + 0.2;
-            return <line key={k} x1={cx + Math.cos(a)*6} y1={460 + Math.sin(a)*6} x2={cx + Math.cos(a)*20} y2={460 + Math.sin(a)*20} stroke={STROKE} strokeWidth="1.8" />;
-          })}
-        </g>
-      ))}
-
-      {/* legs */}
-      <rect x="110" y="370" width="22" height="62" {...reg(fills, onRegion, 'leg-fl')} />
-      <rect x="146" y="370" width="22" height="62" {...reg(fills, onRegion, 'leg-fr')} />
-      <rect x="290" y="370" width="22" height="62" {...reg(fills, onRegion, 'leg-bl')} />
-      <rect x="326" y="370" width="22" height="62" {...reg(fills, onRegion, 'leg-br')} />
-      {/* hooves */}
-      <rect x="106" y="424" width="30" height="8" {...reg(fills, onRegion, 'hoof-l')} />
-      <rect x="286" y="424" width="30" height="8" {...reg(fills, onRegion, 'hoof-r')} />
-
-      {/* body — boxy wooden barrel, left-facing */}
-      <path d="M 90 268 L 340 268 Q 380 268 380 296 L 380 360 Q 380 378 360 378 L 110 378 Q 70 378 70 350 L 70 290 Q 70 268 90 268 Z" {...reg(fills, onRegion, 'body')} />
-      {/* plank lines */}
-      <line x1="70" y1="296" x2="380" y2="296" stroke={STROKE} strokeWidth="1.4" />
-      <line x1="70" y1="324" x2="380" y2="324" stroke={STROKE} strokeWidth="1.4" />
-      <line x1="70" y1="352" x2="380" y2="352" stroke={STROKE} strokeWidth="1.4" />
-      {/* nail dots */}
-      {[110,160,210,260,310,350].map((x,i) => <circle key={`n-${i}`} cx={x} cy="278" r="2" fill={STROKE} stroke="none" />)}
-      {[110,160,210,260,310,350].map((x,i) => <circle key={`nb-${i}`} cx={x} cy="370" r="2" fill={STROKE} stroke="none" />)}
-
-      {/* trapdoor with soldier peeking */}
-      <rect x="186" y="306" width="68" height="56" {...reg(fills, onRegion, 'trapdoor')} />
-      {/* trapdoor hinge marks */}
-      <circle cx="194" cy="312" r="2" fill={STROKE} stroke="none" />
-      <circle cx="246" cy="312" r="2" fill={STROKE} stroke="none" />
+      {/* the wooden horse, rolling toward the gate */}
+      <path d="M 100 284 Q 60 276 54 326 Q 50 372 66 404 Q 86 380 86 346 Q 86 318 102 312 Z" {...reg(fills, onRegion, 'tail')} />
+      <path d="M 66 392 Q 66 340 84 300 M 76 384 Q 74 346 90 306" fill="none" strokeWidth="1.4" style={{ pointerEvents: 'none' }} />
+      <path d="M 108 346 L 144 352 L 136 418 L 110 418 Z" {...reg(fills, onRegion, 'leg-bl')} />
+      <path d="M 154 352 L 186 354 L 178 418 L 154 418 Z" {...reg(fills, onRegion, 'leg-br')} />
+      <path d="M 250 354 L 282 352 L 280 418 L 256 418 Z" {...reg(fills, onRegion, 'leg-fl')} />
+      <path d="M 290 350 L 324 338 L 322 418 L 298 418 Z" {...reg(fills, onRegion, 'leg-fr')} />
+      <path d="M 108 416 L 138 416 L 142 432 L 104 432 Z M 152 416 L 180 416 L 184 432 L 148 432 Z" {...reg(fills, onRegion, 'hoof-l')} />
+      <path d="M 254 416 L 282 416 L 286 432 L 250 432 Z M 296 416 L 324 416 L 328 432 L 292 432 Z" {...reg(fills, onRegion, 'hoof-r')} />
+      <path d="M 96 306 Q 92 266 134 264 Q 200 278 256 260 Q 326 258 330 304 Q 332 350 298 364 Q 210 380 126 364 Q 94 350 96 306 Z" {...reg(fills, onRegion, 'body')} />
+      <path d="M 100 290 Q 200 300 328 288 M 96 316 Q 200 326 330 314 M 104 344 Q 200 354 322 342" fill="none" strokeWidth="1.6" style={{ pointerEvents: 'none' }} />
+      <circle cx="116" cy="278" r="2.5" fill={STROKE} stroke="none" style={{ pointerEvents: 'none' }} />
+      <circle cx="150" cy="281" r="2.5" fill={STROKE} stroke="none" style={{ pointerEvents: 'none' }} />
+      <circle cx="262" cy="276" r="2.5" fill={STROKE} stroke="none" style={{ pointerEvents: 'none' }} />
+      <circle cx="300" cy="272" r="2.5" fill={STROKE} stroke="none" style={{ pointerEvents: 'none' }} />
+      <circle cx="118" cy="356" r="2.5" fill={STROKE} stroke="none" style={{ pointerEvents: 'none' }} />
+      <circle cx="150" cy="362" r="2.5" fill={STROKE} stroke="none" style={{ pointerEvents: 'none' }} />
+      <circle cx="270" cy="362" r="2.5" fill={STROKE} stroke="none" style={{ pointerEvents: 'none' }} />
+      <circle cx="300" cy="354" r="2.5" fill={STROKE} stroke="none" style={{ pointerEvents: 'none' }} />
+      <path d="M 246 266 Q 276 222 292 176 Q 304 154 332 156 L 356 196 Q 336 212 334 244 Q 334 282 326 306 Q 290 296 246 266 Z" {...reg(fills, onRegion, 'neck')} />
+      <path d="M 264 262 Q 296 270 332 262 M 284 224 Q 306 236 336 232" fill="none" strokeWidth="1.6" style={{ pointerEvents: 'none' }} />
+      <path d="M 314 134 Q 284 146 266 188 Q 252 228 228 262 L 248 270 Q 278 226 294 182 Q 302 160 318 152 Z" {...reg(fills, onRegion, 'mane')} />
+      <path d="M 296 148 L 306 160 M 280 166 L 296 176 M 268 188 L 288 196 M 258 212 L 278 220 M 246 236 L 264 246" fill="none" strokeWidth="1.6" style={{ pointerEvents: 'none' }} />
+      <path d="M 316 142 L 316 106 Q 332 114 338 138 Z" {...reg(fills, onRegion, 'ear')} />
+      <path d="M 304 162 Q 308 132 338 134 Q 356 138 370 158 L 400 194 Q 410 210 398 222 Q 386 232 370 222 L 346 206 Q 320 204 308 186 Q 302 174 304 162 Z" {...reg(fills, onRegion, 'head')} />
+      <path d="M 398 214 Q 384 212 376 204 M 342 206 Q 352 186 346 168 M 356 148 Q 344 170 372 214" fill="none" strokeWidth="1.8" style={{ pointerEvents: 'none' }} />
+      <circle cx="334" cy="162" r="5" fill={STROKE} stroke="none" style={{ pointerEvents: 'none' }} />
+      <circle cx="392" cy="200" r="3" fill={STROKE} stroke="none" style={{ pointerEvents: 'none' }} />
+      {/* a soldier peeks out of the hatch */}
+      <rect x="172" y="292" width="74" height="60" rx="3" {...reg(fills, onRegion, 'trapdoor')} />
+      <circle cx="180" cy="300" r="2.5" fill={STROKE} stroke="none" style={{ pointerEvents: 'none' }} />
+      <circle cx="238" cy="300" r="2.5" fill={STROKE} stroke="none" style={{ pointerEvents: 'none' }} />
       <g style={alive ? { animation: 'gentle-bob 1.8s ease-in-out infinite' } : null}>
-        {/* soldier face */}
-        <ellipse cx="220" cy="338" rx="14" ry="11" {...reg(fills, onRegion, 'soldier-face')} />
-        {/* corinthian-style helmet over head */}
-        <path d="M 204 336 Q 204 316 220 316 Q 236 316 236 336 L 236 344 L 204 344 Z" {...reg(fills, onRegion, 'soldier-helmet')} />
-        {/* helmet plume crest */}
-        <path d="M 220 316 Q 220 300 234 296 Q 232 308 228 318 Z" {...reg(fills, onRegion, 'soldier-plume')} />
-        {/* eyeholes (T-slot) */}
-        <rect x="212" y="330" width="6" height="3" fill={STROKE} stroke="none" />
-        <rect x="222" y="330" width="6" height="3" fill={STROKE} stroke="none" />
-        <rect x="218" y="333" width="4" height="6" fill={STROKE} stroke="none" />
+      <ellipse cx="209" cy="334" rx="16" ry="15" {...reg(fills, onRegion, 'soldier-face')} />
+      <path d="M 190 340 Q 186 306 209 304 Q 232 306 228 340 L 218 342 L 218 328 L 200 328 L 200 342 Z" {...reg(fills, onRegion, 'soldier-helmet')} />
+      <path d="M 186 316 Q 190 284 216 288 Q 236 292 236 314 Q 226 300 209 302 Q 194 302 186 316 Z" {...reg(fills, onRegion, 'soldier-plume')} />
+      <circle cx="204" cy="334" r="2.2" fill={STROKE} stroke="none" style={{ pointerEvents: 'none' }} />
+      <circle cx="214" cy="334" r="2.2" fill={STROKE} stroke="none" style={{ pointerEvents: 'none' }} />
+      <path d="M 204 342 Q 209 345 214 342" fill="none" strokeWidth="1.6" style={{ pointerEvents: 'none' }} />
       </g>
-
-      {/* neck */}
-      <path d="M 70 280 Q 40 232 56 184 Q 70 168 96 178 Q 102 218 102 264 Q 92 280 80 282 Z" {...reg(fills, onRegion, 'neck')} />
-
-      {/* head */}
-      <path d="M 18 134 Q 8 106 36 96 Q 80 84 110 106 Q 124 134 108 164 Q 84 178 56 178 Q 30 168 18 134 Z" {...reg(fills, onRegion, 'head')} />
-      {/* muzzle line */}
-      <path d="M 26 142 Q 38 154 56 154" fill="none" stroke={STROKE} strokeWidth="1.6" />
-      {/* nostril */}
-      <circle cx="32" cy="138" r="2.5" fill={STROKE} stroke="none" />
-      {/* eye — carved knot */}
-      <circle cx="76" cy="126" r="4" fill={STROKE} stroke="none" />
-      {/* ear */}
-      <path d="M 86 92 L 96 70 L 108 96 Z" {...reg(fills, onRegion, 'ear')} />
-      {/* mane plank */}
-      <path d="M 92 110 Q 84 130 92 168 Q 78 158 76 138 Q 80 118 92 110 Z" {...reg(fills, onRegion, 'mane')} />
-
-      {/* tail — wooden brush at back */}
-      <path d="M 380 312 Q 410 304 422 332 Q 416 360 396 360 L 380 348 Z" {...reg(fills, onRegion, 'tail')} />
-
-      {/* discarded Greek shield in foreground (left) */}
-      <ellipse cx="42" cy="496" rx="32" ry="14" {...reg(fills, onRegion, 'shield-ground')} />
-      <ellipse cx="42" cy="496" rx="22" ry="9" fill="none" stroke={STROKE} strokeWidth="1.6" />
-      <circle cx="42" cy="496" r="5" fill={STROKE} stroke="none" />
-
-      {/* banner */}
+      <rect x="56" y="430" width="320" height="18" rx="2" {...reg(fills, onRegion, 'cart')} />
+      <path d="M 56 439 L 376 439" fill="none" strokeWidth="1.4" style={{ pointerEvents: 'none' }} />
+      <ellipse cx="100" cy="464" rx="25" ry="25" {...reg(fills, onRegion, 'wheel-0')} />
+      <circle cx="100" cy="464" r="6" fill={STROKE} stroke="none" style={{ pointerEvents: 'none' }} />
+      <path d="M 105.9 465.2 L 122.5 468.6 M 103.3 469.0 L 112.7 483.2 M 98.8 469.9 L 95.4 486.5 M 95.0 467.3 L 80.8 476.7 M 94.1 462.8 L 77.5 459.4 M 96.7 459.0 L 87.3 444.8 M 101.2 458.1 L 104.6 441.5 M 105.0 460.7 L 119.2 451.3" fill="none" strokeWidth="1.8" style={{ pointerEvents: 'none' }} />
+      <ellipse cx="216" cy="464" rx="25" ry="25" {...reg(fills, onRegion, 'wheel-1')} />
+      <circle cx="216" cy="464" r="6" fill={STROKE} stroke="none" style={{ pointerEvents: 'none' }} />
+      <path d="M 221.9 465.2 L 238.5 468.6 M 219.3 469.0 L 228.7 483.2 M 214.8 469.9 L 211.4 486.5 M 211.0 467.3 L 196.8 476.7 M 210.1 462.8 L 193.5 459.4 M 212.7 459.0 L 203.3 444.8 M 217.2 458.1 L 220.6 441.5 M 221.0 460.7 L 235.2 451.3" fill="none" strokeWidth="1.8" style={{ pointerEvents: 'none' }} />
+      <ellipse cx="332" cy="464" rx="25" ry="25" {...reg(fills, onRegion, 'wheel-2')} />
+      <circle cx="332" cy="464" r="6" fill={STROKE} stroke="none" style={{ pointerEvents: 'none' }} />
+      <path d="M 337.9 465.2 L 354.5 468.6 M 335.3 469.0 L 344.7 483.2 M 330.8 469.9 L 327.4 486.5 M 327.0 467.3 L 312.8 476.7 M 326.1 462.8 L 309.5 459.4 M 328.7 459.0 L 319.3 444.8 M 333.2 458.1 L 336.6 441.5 M 337.0 460.7 L 351.2 451.3" fill="none" strokeWidth="1.8" style={{ pointerEvents: 'none' }} />
+      <ellipse cx="98" cy="532" rx="40" ry="20" {...reg(fills, onRegion, 'shield-ground')} />
+      <ellipse cx="98" cy="532" rx="28" ry="13" fill="none" strokeWidth="1.8" style={{ pointerEvents: 'none' }} />
+      <circle cx="98" cy="532" r="5" fill={STROKE} stroke="none" style={{ pointerEvents: 'none' }} />
+      <path d="M 476 554 Q 466 510 506 508 Q 544 512 536 554 L 522 556 L 520 532 L 496 532 L 494 556 Z" {...reg(fills, onRegion, 'helmet-ground')} />
+      <path d="M 470 520 Q 478 488 512 492 Q 542 498 546 524 Q 528 504 506 506 Q 484 506 470 520 Z" {...reg(fills, onRegion, 'helmet-plume')} />
       <rect x="170" y="528" width="260" height="38" rx="6" {...reg(fills, onRegion, 'banner')} />
       <text x="300" y="554" textAnchor="middle" fontFamily="Fraunces, serif" fontSize="20" fontWeight="800" fill={STROKE} stroke="none" style={{ pointerEvents: 'none' }}>TROY · c. 1200 BC</text>
     </svg>
@@ -535,7 +488,7 @@ const GREEK_ROMAN_PAGES = [
     readingLevel: { lexile: 720, gradeBand: '3–4', guidedReading: 'N', wordCount: 22, complexity: 'Moderate' },
     keyVocab: ['Trojan', 'wooden', 'trick', 'soldiers', 'siege'],
     standards: ['RL.3.2', 'RL.4.1', 'SL.3.2', 'L.4.4'],
-    regions: ['sky','sun','cloud','hill','wall','tower-l','tower-r','gate','ground','cart','wheel-0','wheel-1','wheel-2','leg-fl','leg-fr','leg-bl','leg-br','hoof-l','hoof-r','body','trapdoor','soldier-face','soldier-helmet','soldier-plume','neck','head','ear','mane','tail','shield-ground','banner'],
+    regions: ['sky','sun','cloud','hill','wall','tower-l','tower-r','gate','ground','tail','leg-bl','leg-br','leg-fl','leg-fr','hoof-l','hoof-r','body','neck','mane','ear','head','trapdoor','soldier-face','soldier-helmet','soldier-plume','cart','wheel-0','wheel-1','wheel-2','shield-ground','helmet-ground','helmet-plume','banner'],
     quest: {
       heading: 'The Tale of Troy',
       author: "Greek Legend · told by Homer and Virgil",
