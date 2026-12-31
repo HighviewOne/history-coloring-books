@@ -34,7 +34,7 @@ History Coloring Books turns famous moments in history into interactive coloring
 | 📜 **Word Quests** | Fill-in-the-blank on famous speeches; tap-choice or drag-and-drop; line-by-line read-aloud |
 | 🏅 **Sticker Rewards** | Animated sticker reveals (waving flags, spinning suns, confetti) after completing each page |
 | 📊 **Teacher Dashboard** | Pages finished, first-try Word Quest answers, coloring time, rough reading-level map, era coverage, per-page table and a one-page printed report — behind a times-table question or an optional PIN |
-| 🔗 **Assign One Page** | "Copy link" beside each page in the dashboard gives a link such as `…/history-coloring-books/?page=liberty-bell` that opens straight to that picture, in the phone or the full version to suit the screen |
+| 🔗 **Assign One Page** | "Copy link" beside each page in the dashboard gives a link such as `…/history-coloring-books/?page=liberty-bell` that opens straight to that picture, in the phone or the full version to suit the screen. "QR code" prints the same link: a full page with the picture, or eight cards to cut out |
 | 📱 **Mobile Version** | iPhone-frame preview with bottom dock, slide-up sheets, and touch-first controls |
 | ⌨️ **Accessibility** | Color with the keyboard (Tab to a region, Enter or Space to fill); screen-reader names for regions and buttons; pop-ups take focus and close with Escape; animations finish instantly with the system "reduce motion" setting |
 | 🎛️ **Settings** | Theme, animation style, sound, auto-narrate, voice speed/pitch, age density (K–2 / Grade 3–5). Desktop: in the Grown-ups dashboard. Mobile: the ⚙️ button on the library screen |
@@ -147,6 +147,7 @@ keyboard use, reduced motion, saving and two open tabs.
 ├── pages-data.jsx                    ← Master page registry (shared)
 ├── shared-hooks.jsx                  ← Progress, coloring + Word Quest logic (shared)
 ├── brush-layer.jsx                   ← Freehand drawing engine (shared)
+├── qr-handout.jsx                    ← Printable QR codes for assigned pages (desktop dashboard)
 ├── page-frame.jsx                    ← Clips every picture to the rounded frame (shared)
 ├── audio.jsx                         ← Speech + sound wrappers (shared)
 ├── tweaks-panel.jsx                  ← Settings panel (shared)

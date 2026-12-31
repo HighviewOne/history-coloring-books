@@ -842,6 +842,48 @@ test('assigned link: copied from the dashboard, opens that picture on each kind 
   }
 });
 
+test('QR codes: print on one page, scan to the right link, and leave the report alone', async () => {
+  const { ctx, page, errors } = await openApp('History Coloring Books.html');
+  await openDashboard(page);
+  await page.addScriptTag({ path: path.join(root, 'node_modules/jsqr/dist/jsQR.js') });
+  // Takes a picture of each visible code, white border included, and reads it like a camera would
+  const scan = async (where) => {
+    const found = [];
+    for (const code of await page.locator(`${where} svg[role="img"]`).all()) {
+      found.push(await page.evaluate(async (b64) => {
+        const img = new Image(); img.src = 'data:image/png;base64,' + b64; await img.decode();
+        const g = Object.assign(document.createElement('canvas'), { width: img.width, height: img.height }).getContext('2d');
+        g.drawImage(img, 0, 0);
+        const read = jsQR(g.getImageData(0, 0, img.width, img.height).data, img.width, img.height);
+        return read && read.data;
+      }, (await code.screenshot()).toString('base64')));
+    }
+    return found;
+  };
+  const pdfPages = async (format) => ((await page.pdf({ format })).toString('latin1').match(/\/Type\s*\/Page\b(?!s)/g) || []).length;
+  const longest = await page.evaluate(() => [...PAGES_DATA].sort((a, b) => b.id.length - a.id.length)[0].id);
+  for (const id of ['liberty-bell', longest]) {
+    const title = await page.evaluate((id) => PAGES_DATA.find(p => p.id === id).title, id);
+    await page.evaluate((t) => document.querySelector(`button[aria-label="QR code for ${t}"]`).click(), title);
+    await page.waitForSelector('[role="dialog"] svg[role="img"]');
+    assert.deepEqual(await scan('[role="dialog"]'), [base + '?page=' + id], 'the code on screen');
+    for (const [button, codes] of [[/^One full page/, 1], [/^8 small cards/, 8]]) {
+      await clickText(page, button);
+      for (const format of ['Letter', 'A4']) assert.equal(await pdfPages(format), 1, `${button} fits one ${format} page`);
+      await page.emulateMedia({ media: 'print' });
+      assert.deepEqual(await scan('.print-qr'), Array(codes).fill(base + '?page=' + id), `${button}: every printed code scans`);
+      assert.doesNotMatch(await bodyText(page), /progress report|Page-by-page/, 'only the handout prints');
+      await page.emulateMedia({ media: 'screen' });
+    }
+    await page.keyboard.press('Escape');
+    await page.waitForSelector('[role="dialog"]', { state: 'detached' });
+  }
+  await page.emulateMedia({ media: 'print' });
+  assert.match(await bodyText(page), /progress report/, 'the report prints again once the code is closed');
+  assert.deepEqual(errors, []);
+  await ctx.close();
+});
+
 test('assigned link: a wrong page name opens the library with a friendly note', async () => {
   for (const html of ['History Coloring Books.html', 'History Coloring Books Mobile.html']) {
     const { ctx, page, errors } = await openApp(html + '?page=no-such-page');
