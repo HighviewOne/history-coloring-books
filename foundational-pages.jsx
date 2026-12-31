@@ -564,7 +564,7 @@ const FOUNDATIONAL_PAGES = [
     eraLabel: 'Prehistoric Britain',
     eraColor: '#8B7355',
     bgPreview: '#E1D6BE',
-    fact: "Stonehenge was built about 5,000 years ago — long before iron tools, wheels, or writing reached Britain. The biggest stones weigh 25 tons and were dragged from quarries 150 miles away.",
+    fact: "Stonehenge was built about 5,000 years ago — long before iron tools or writing reached Britain. The biggest stones weigh about 25 tons and were dragged 15 miles. Smaller ones came all the way from Wales!",
     Component: StonehengeSVG,
     readingLevel: { lexile: 800, gradeBand: '4–5', guidedReading: 'O', wordCount: 32, complexity: 'Challenging' },
     keyVocab: ['megalith', 'trilithon', 'sarsen', 'prehistoric'],
@@ -575,7 +575,7 @@ const FOUNDATIONAL_PAGES = [
       author: 'Prehistoric Britain · c. 2500 BC',
       lines: [
         'I am a circle of giant {0}.',
-        'I was built thousands of years before {1}.',
+        'I was built long before Britain had any {1}.',
         'On midsummer the sun rises right between my two tallest {2}.',
       ],
       blanks: [
@@ -598,7 +598,7 @@ const FOUNDATIONAL_PAGES = [
     eraLabel: 'Ancient Sumer',
     eraColor: '#B07A38',
     bgPreview: '#F0DCA8',
-    fact: "Mesopotamia means \u201Cthe land between the rivers.\u201D The Sumerians invented the wheel, the plow, and the very first writing — pressing wedge-shaped marks into wet clay tablets called cuneiform.",
+    fact: "Mesopotamia means “the land between the rivers.” The Sumerians made one of the first kinds of writing, called cuneiform — wedge-shaped marks pressed into wet clay tablets. They also used early wheels and plows.",
     Component: ZigguratSVG,
     readingLevel: { lexile: 880, gradeBand: '4–5', guidedReading: 'P', wordCount: 36, complexity: 'Challenging' },
     keyVocab: ['Sumer', 'ziggurat', 'cuneiform', 'tablet', 'civilization'],
@@ -610,7 +610,7 @@ const FOUNDATIONAL_PAGES = [
       lines: [
         'I am a stepped temple of {0} bricks.',
         'I stand by the river in ancient {1}.',
-        'My people invented the very first kind of {2}.',
+        'My people invented one of the first kinds of {2}.',
       ],
       blanks: [
         { answer: 'mud',       choices: ['mud',       'milk',     'metal',     'macaroni']   },
@@ -632,7 +632,7 @@ const FOUNDATIONAL_PAGES = [
     eraLabel: 'Mongol Empire',
     eraColor: '#4A2E1C',
     bgPreview: '#D6CFB2',
-    fact: "Genghis Khan united the Mongol tribes and built the largest connected empire in history — stretching from Korea all the way to Hungary. His armies could ride 60 miles a day on horseback.",
+    fact: "Genghis Khan united the Mongol tribes and built a huge empire across Asia. His family made it the largest connected empire in history. His riders were fast and skilled, but their wars destroyed many cities and killed huge numbers of people.",
     Component: GenghisKhanSVG,
     readingLevel: { lexile: 860, gradeBand: '4–5', guidedReading: 'P', wordCount: 34, complexity: 'Challenging' },
     keyVocab: ['khan', 'empire', 'steppe', 'archer', 'nomad'],
@@ -666,7 +666,7 @@ const FOUNDATIONAL_PAGES = [
     eraLabel: 'Age of Exploration',
     eraColor: '#2C5F8B',
     bgPreview: '#D6E0EA',
-    fact: "On October 12, 1492, after 33 days at sea, Christopher Columbus and the crew of the Santa María sighted an island in the Bahamas. He thought he had reached the East Indies and called the people he met \u201CIndians.\u201D",
+    fact: "On October 12, 1492, after 33 days at sea, Columbus's crew reached an island in the Bahamas, home of the Lucayan people. He thought he was in Asia and wrongly called them “Indians.” The colonies that followed brought great harm to Native peoples.",
     Component: SantaMariaSVG,
     readingLevel: { lexile: 840, gradeBand: '4–5', guidedReading: 'P', wordCount: 36, complexity: 'Challenging' },
     keyVocab: ['voyage', 'crew', 'caravel', 'navigation', 'horizon'],

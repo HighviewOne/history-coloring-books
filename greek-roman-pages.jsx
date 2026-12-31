@@ -530,7 +530,7 @@ const GREEK_ROMAN_PAGES = [
     eraLabel: 'Ancient Greece',
     eraColor: '#3D5A80',
     bgPreview: '#E8DEC4',
-    fact: "After ten long years of war, the Greeks built a giant wooden horse, hid soldiers inside, and tricked the city of Troy into rolling it through the gates.",
+    fact: "Legend says that after ten long years of war, the Greeks built a giant wooden horse, hid soldiers inside, and tricked the city of Troy into rolling it through the gates.",
     Component: TrojanHorseSVG,
     readingLevel: { lexile: 720, gradeBand: '3–4', guidedReading: 'N', wordCount: 22, complexity: 'Moderate' },
     keyVocab: ['Trojan', 'wooden', 'trick', 'soldiers', 'siege'],
@@ -538,7 +538,7 @@ const GREEK_ROMAN_PAGES = [
     regions: ['sky','sun','cloud','hill','wall','tower-l','tower-r','gate','ground','cart','wheel-0','wheel-1','wheel-2','leg-fl','leg-fr','leg-bl','leg-br','hoof-l','hoof-r','body','trapdoor','soldier-face','soldier-helmet','soldier-plume','neck','head','ear','mane','tail','shield-ground','banner'],
     quest: {
       heading: 'The Tale of Troy',
-      author: 'Homer · The Iliad',
+      author: "Greek Legend · told by Homer and Virgil",
       lines: [
         'For ten long years the Greeks could not break the walls of {0}.',
         'So they built a hollow {1} of wood.',
@@ -627,12 +627,12 @@ const GREEK_ROMAN_PAGES = [
   {
     id: 'she-wolf',
     title: 'The She-Wolf of Rome',
-    subtitle: 'By the River Tiber, 753 BC',
+    subtitle: "A Legend of 753 BC",
     collection: 'world',
     eraLabel: 'Founding of Rome',
     eraColor: '#8B3A3A',
     bgPreview: '#E7CFB3',
-    fact: "Roman legend says twin baby boys, Romulus and Remus, were found in a basket on the river Tiber and raised by a kind she-wolf. Romulus grew up to found the city of Rome.",
+    fact: "Roman legend says twin baby boys, Romulus and Remus, were found by the river Tiber and fed by a kind she-wolf, until a shepherd took them in. Romulus grew up to found the city of Rome.",
     Component: SheWolfSVG,
     readingLevel: { lexile: 680, gradeBand: '3–4', guidedReading: 'M', wordCount: 28, complexity: 'Moderate' },
     keyVocab: ['legend', 'twins', 'Tiber', 'founded'],
@@ -643,7 +643,7 @@ const GREEK_ROMAN_PAGES = [
       author: 'Roman Myth · c. 753 BC',
       lines: [
         'A kind she-wolf found two baby {0}.',
-        'She raised them by the river {1}.',
+        'She fed them by the river {1}.',
         'One brother, Romulus, grew up to found the city of {2}.',
       ],
       blanks: [

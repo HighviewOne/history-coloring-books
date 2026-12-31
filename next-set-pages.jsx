@@ -501,7 +501,7 @@ const NEXT_SET_PAGES = [
       blanks: [
         { answer: 'cave',    choices: ['cave',    'cake',    'cabin',    'castle']    },
         { answer: 'animals', choices: ['animals', 'aprons',  'anchors',  'acorns']    },
-        { answer: 'torch',   choices: ['torch',   'toaster', 'turnip',   'tractor']   },
+        { answer: 'lamp',    choices: ['lamp',    'lemon',   'ladder',   'lizard']    },
       ],
       voice: {
         // Hushed, mysterious narrator
@@ -518,7 +518,7 @@ const NEXT_SET_PAGES = [
     eraLabel: 'Persian Empire',
     eraColor: '#A6815F',
     bgPreview: '#EDD7AC',
-    fact: "Persepolis was the dazzling capital of the Persian Empire, the largest the world had ever seen. Each spring, ambassadors from 28 nations climbed its grand staircase bringing tribute to the King of Kings.",
+    fact: "Persepolis was a dazzling capital of the Persian Empire, the largest the world had ever seen. Carvings on its grand staircase show people from 23 nations bringing gifts to the King of Kings.",
     Component: PersepolisSVG,
     readingLevel: { lexile: 880, gradeBand: '4–5', guidedReading: 'P', wordCount: 32, complexity: 'Challenging' },
     keyVocab: ['empire', 'tribute', 'Apadana', 'lamassu', 'satrap'],
@@ -552,7 +552,7 @@ const NEXT_SET_PAGES = [
     eraLabel: 'Khmer Empire',
     eraColor: '#3C6B4A',
     bgPreview: '#D8E2C9',
-    fact: "Angkor Wat is the largest religious building on Earth. Its five lotus-bud towers rise from inside a moat as wide as four football fields, and its walls hold more than a mile of carved stone stories.",
+    fact: "Angkor Wat is the largest religious building on Earth. Its five lotus-bud towers rise from inside a huge moat, and its walls hold about half a mile of carved stone stories.",
     Component: AngkorWatSVG,
     readingLevel: { lexile: 860, gradeBand: '4–5', guidedReading: 'P', wordCount: 34, complexity: 'Challenging' },
     keyVocab: ['Khmer', 'temple', 'moat', 'naga', 'causeway'],
@@ -586,7 +586,7 @@ const NEXT_SET_PAGES = [
     eraLabel: 'Polynesian Pacific',
     eraColor: '#5C5C5C',
     bgPreview: '#E5E5DC',
-    fact: "Polynesian sailors settled the tiny island of Rapa Nui — Easter Island — over 1,000 years ago. They carved nearly 900 giant stone heads called moai, some weighing 80 tons, and somehow moved them miles across the island.",
+    fact: "Polynesian sailors settled the tiny island of Rapa Nui — Easter Island — hundreds of years ago. They carved nearly 900 giant stone statues called moai, some with bodies buried deep in the ground. The biggest one they moved weighs about 80 tons.",
     Component: MoaiSVG,
     readingLevel: { lexile: 820, gradeBand: '4–5', guidedReading: 'O', wordCount: 36, complexity: 'Challenging' },
     keyVocab: ['moai', 'Polynesia', 'pukao', 'volcanic', 'ahu'],
@@ -601,7 +601,7 @@ const NEXT_SET_PAGES = [
         'My people sailed across the sea in long {2}.',
       ],
       blanks: [
-        { answer: 'head',    choices: ['head',    'hat',     'hammer',   'hippo']  },
+        { answer: 'statue',  choices: ['statue',  'sticker', 'sneaker',  'sponge'] },
         { answer: 'Pacific', choices: ['Pacific', 'Pickle',  'Popcorn',  'Pretzel'] },
         { answer: 'canoes',  choices: ['canoes',  'candles', 'cookies',  'cushions'] },
       ],
