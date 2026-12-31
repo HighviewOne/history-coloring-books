@@ -18,7 +18,12 @@
 
   function setMuted(b) {
     muted = !!b;
-    if (b && window.speechSynthesis) window.speechSynthesis.cancel();
+    if (!muted) return;
+    // Bump gen first: some browsers report the cut-off line as an error, which
+    // would otherwise move on to the next line and keep talking.
+    const done = whenDone;
+    speech.stop();
+    if (done) done(); // so the caller's "reading" state resets
   }
 
   function isMuted() { return muted; }
@@ -169,6 +174,8 @@
   // interrupted utterance, so callbacks from a superseded run must bail out
   // instead of chaining into the next line or the caller's onEnd.
   let gen = 0;
+  let whenDone = null; // the current reading's onEnd, for setMuted
+  const finished = (onEnd) => { speech.speaking = false; whenDone = null; if (onEnd) onEnd(); };
 
   const speech = {
     speaking: false,
@@ -177,6 +184,7 @@
       if (muted || !window.speechSynthesis) { opts.onEnd && opts.onEnd(); return; }
       window.speechSynthesis.cancel();
       const myGen = ++gen;
+      whenDone = opts.onEnd;
       const ov = window.__voiceOverrides || { rateMul: 1, pitchMul: 1 };
       const u = new SpeechSynthesisUtterance(softenText(text));
       const baseRate  = opts.rate   != null ? opts.rate   : 0.88;
@@ -187,8 +195,8 @@
       const v = pickVoice(opts.voiceHints);
       if (v) u.voice = v;
       u.onstart = () => { speech.speaking = true; opts.onStart && opts.onStart(); };
-      u.onend   = () => { if (myGen !== gen) return; speech.speaking = false; opts.onEnd && opts.onEnd(); };
-      u.onerror = () => { if (myGen !== gen) return; speech.speaking = false; opts.onEnd && opts.onEnd(); };
+      u.onend   = () => { if (myGen === gen) finished(opts.onEnd); };
+      u.onerror = u.onend;
       u.onboundary = opts.onBoundary;
       window.speechSynthesis.speak(u);
     },
@@ -197,12 +205,13 @@
       if (muted || !window.speechSynthesis) { opts.onEnd && opts.onEnd(); return; }
       window.speechSynthesis.cancel();
       const myGen = ++gen;
+      whenDone = opts.onEnd;
       const v = pickVoice(opts.voiceHints);
       const ov = window.__voiceOverrides || { rateMul: 1, pitchMul: 1 };
       let i = 0;
       const speakNext = () => {
         if (myGen !== gen) return;
-        if (i >= lines.length) { speech.speaking = false; opts.onEnd && opts.onEnd(); return; }
+        if (i >= lines.length) { finished(opts.onEnd); return; }
         const u = new SpeechSynthesisUtterance(softenText(lines[i]));
         const baseRate  = opts.rate  != null ? opts.rate  : 0.86;
         const basePitch = opts.pitch != null ? opts.pitch : 1.0;
@@ -210,14 +219,15 @@
         u.pitch = Math.max(0.5, Math.min(1.6, basePitch * (ov.pitchMul || 1)));
         if (v) u.voice = v;
         u.onstart = () => { if (myGen !== gen) return; speech.speaking = true; opts.onLine && opts.onLine(i); };
-        u.onend   = () => { if (myGen !== gen) return; i++; if (!muted) speakNext(); else { speech.speaking = false; opts.onEnd && opts.onEnd(); } };
-        u.onerror = () => { if (myGen !== gen) return; i++; speakNext(); };
+        u.onend   = () => { if (myGen !== gen) return; i++; speakNext(); };
+        u.onerror = u.onend;
         window.speechSynthesis.speak(u);
       };
       speakNext();
     },
     stop() {
       gen++;
+      whenDone = null;
       if (window.speechSynthesis) window.speechSynthesis.cancel();
       speech.speaking = false;
     },

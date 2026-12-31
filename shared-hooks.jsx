@@ -258,22 +258,38 @@ function sampleRegions(svg) {
   return samples;
 }
 
-// Regions at least half covered by brush paint. Strokes are drawn in order on
-// an off-screen canvas, so erasing takes coverage away again.
-function brushedRegions(samples, strokes) {
-  if (!samples.length || !strokes.some(s => s.mode !== 'erase')) return [];
-  const N = 300; // half the picture's units: plenty for "mostly covered"
+// Draws the strokes in order on an off-screen canvas, so erasing takes paint
+// away again. Returns its RGBA pixels. With `under`, keeps only the paint that
+// lies under that stroke.
+const COVER_N = 300; // half the picture's units: plenty for "mostly covered"
+function strokePixels(strokes, under) {
   const canvas = document.createElement('canvas');
-  canvas.width = canvas.height = N;
+  canvas.width = canvas.height = COVER_N;
   const ctx = canvas.getContext('2d', { willReadFrequently: true });
-  ctx.scale(N / 600, N / 600);
+  ctx.scale(COVER_N / 600, COVER_N / 600);
   ctx.lineCap = ctx.lineJoin = 'round';
-  strokes.forEach(s => {
-    ctx.globalCompositeOperation = s.mode === 'erase' ? 'destination-out' : 'source-over';
+  const draw = (s, how) => {
+    ctx.globalCompositeOperation = how;
     ctx.lineWidth = s.width;
     ctx.stroke(new Path2D(s.d));
-  });
-  const px = ctx.getImageData(0, 0, N, N).data;
+  };
+  strokes.forEach(s => draw(s, s.mode === 'erase' ? 'destination-out' : 'source-over'));
+  if (under) draw(under, 'destination-in');
+  return ctx.getImageData(0, 0, COVER_N, COVER_N).data;
+}
+
+function touchesPaint(strokes, eraseStroke) {
+  if (!strokes.some(s => s.mode !== 'erase')) return false;
+  const px = strokePixels(strokes, eraseStroke);
+  for (let i = 3; i < px.length; i += 4) if (px[i] > 127) return true;
+  return false;
+}
+
+// Regions at least half covered by brush paint.
+function brushedRegions(samples, strokes) {
+  if (!samples.length || !strokes.some(s => s.mode !== 'erase')) return [];
+  const N = COVER_N;
+  const px = strokePixels(strokes);
   const tally = {};
   samples.forEach(({ id, x, y }) => {
     const t = tally[id] || (tally[id] = { all: 0, hit: 0 });
@@ -367,6 +383,9 @@ function useColoring({ page, progress, onProgress, onComplete, defaultBrushWidth
     setHistory(h => [...h.slice(-59), before]);
   };
 
+  // Leaving the page stops anything being read aloud from it.
+  React.useEffect(() => () => { if (window.speech) window.speech.stop(); }, [page.id]);
+
   // Put on the element holding the picture; brush coverage is measured from it.
   const artRef = React.useRef(null);
   const samplesRef = React.useRef(null); // the picture's shapes don't move, so sample them once
@@ -395,6 +414,8 @@ function useColoring({ page, progress, onProgress, onComplete, defaultBrushWidth
   };
 
   const handleStroke = (stroke) => {
+    // Rubbing where there is no brush paint changes nothing: no saved stroke, no Undo step
+    if (stroke.mode === 'erase' && !touchesPaint(strokes, stroke)) return;
     remember();
     const next = [...strokes, stroke];
     onProgress(page.id, { ...progress, fills, strokes: next, brushed: measureBrushed(next) });
