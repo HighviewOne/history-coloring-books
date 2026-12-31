@@ -290,137 +290,139 @@ function TerracottaWarriorSVG({ fills, onRegion, alive }) {
 function ChineseDragonSVG({ fills, onRegion, alive }) {
   return (
     <svg viewBox="0 0 600 600" width="100%" height="100%" stroke={STROKE} strokeWidth={STROKE_W} strokeLinejoin="round" strokeLinecap="round">
-      {/* night sky */}
       <rect x="20" y="20" width="560" height="560" rx="28" {...reg(fills, onRegion, 'sky')} />
-
-      {/* firework bursts — non-colorable */}
-      <g style={alive ? { animation: 'twinkle 1.8s ease-in-out infinite' } : null}>
-        {Array.from({length:10}).map((_,i)=>{
-          const a = i * Math.PI * 2 / 10;
-          return <line key={`f1-${i}`} x1={100} y1={100} x2={100+Math.cos(a)*20} y2={100+Math.sin(a)*20} stroke={STROKE} strokeWidth="1.6" />;
-        })}
-        <circle cx="100" cy="100" r="3" fill={STROKE} stroke="none" />
+      <g style={alive ? { animation: 'twinkle 2s ease-in-out infinite', animationDelay: '0s' } : null}>
+      <path d="M 159.1 84.0 L 176.0 84.0 M 157.9 88.5 L 172.5 97.0 M 154.6 91.9 L 163.0 106.5 M 150.0 93.1 L 150.0 110.0 M 145.4 91.9 L 137.0 106.5 M 142.1 88.5 L 127.5 97.0 M 140.9 84.0 L 124.0 84.0 M 142.1 79.5 L 127.5 71.0 M 145.4 76.1 L 137.0 61.5 M 150.0 74.9 L 150.0 58.0 M 154.6 76.1 L 163.0 61.5 M 157.9 79.4 L 172.5 71.0" fill="none" strokeWidth="2" style={{ pointerEvents: 'none' }} />
+      <circle cx="150" cy="84" r="3" fill={STROKE} stroke="none" style={{ pointerEvents: 'none' }} />
       </g>
-      <g style={alive ? { animation: 'twinkle 2.2s ease-in-out infinite', animationDelay:'0.4s' } : null}>
-        {Array.from({length:8}).map((_,i)=>{
-          const a = i * Math.PI * 2 / 8;
-          return <line key={`f2-${i}`} x1={520} y1={120} x2={520+Math.cos(a)*16} y2={120+Math.sin(a)*16} stroke={STROKE} strokeWidth="1.6" />;
-        })}
-        <circle cx="520" cy="120" r="3" fill={STROKE} stroke="none" />
+      <g style={alive ? { animation: 'twinkle 2s ease-in-out infinite', animationDelay: '0.4s' } : null}>
+      <path d="M 328.4 104.0 L 344.0 104.0 M 326.8 108.9 L 339.4 118.1 M 322.6 112.0 L 327.4 126.8 M 317.4 112.0 L 312.6 126.8 M 313.2 108.9 L 300.6 118.1 M 311.6 104.0 L 296.0 104.0 M 313.2 99.1 L 300.6 89.9 M 317.4 96.0 L 312.6 81.2 M 322.6 96.0 L 327.4 81.2 M 326.8 99.1 L 339.4 89.9" fill="none" strokeWidth="2" style={{ pointerEvents: 'none' }} />
+      <circle cx="320" cy="104" r="3" fill={STROKE} stroke="none" style={{ pointerEvents: 'none' }} />
       </g>
-
-      {/* full moon */}
-      <g style={alive ? { animation: 'glow-pulse 3s ease-in-out infinite', transformOrigin: '300px 90px' } : null}>
-        <circle cx="300" cy="90" r="34" {...reg(fills, onRegion, 'moon')} />
+      <g style={alive ? { animation: 'twinkle 2s ease-in-out infinite', animationDelay: '0.8s' } : null}>
+      <path d="M 471.1 84.0 L 488.0 84.0 M 469.9 88.5 L 484.5 97.0 M 466.6 91.9 L 475.0 106.5 M 462.0 93.1 L 462.0 110.0 M 457.4 91.9 L 449.0 106.5 M 454.1 88.5 L 439.5 97.0 M 452.9 84.0 L 436.0 84.0 M 454.1 79.5 L 439.5 71.0 M 457.4 76.1 L 449.0 61.5 M 462.0 74.9 L 462.0 58.0 M 466.6 76.1 L 475.0 61.5 M 469.9 79.4 L 484.5 71.0" fill="none" strokeWidth="2" style={{ pointerEvents: 'none' }} />
+      <circle cx="462" cy="84" r="3" fill={STROKE} stroke="none" style={{ pointerEvents: 'none' }} />
       </g>
-
-      {/* hanging red lanterns */}
-      {/* lantern strings — non-colorable */}
-      <line x1="60" y1="20" x2="60" y2="120" stroke={STROKE} strokeWidth="1.4" />
-      <line x1="160" y1="20" x2="160" y2="80" stroke={STROKE} strokeWidth="1.4" />
-      <line x1="440" y1="20" x2="440" y2="80" stroke={STROKE} strokeWidth="1.4" />
-      <line x1="540" y1="20" x2="540" y2="120" stroke={STROKE} strokeWidth="1.4" />
-      <g style={alive ? { animation: 'gentle-bob 2.8s ease-in-out infinite' } : null}>
-        <ellipse cx="60" cy="140" rx="22" ry="26" {...reg(fills, onRegion, 'lantern-1')} />
-        <rect x="50" y="116" width="20" height="6" {...reg(fills, onRegion, 'lantern-1-top')} />
-        <rect x="50" y="166" width="20" height="6" {...reg(fills, onRegion, 'lantern-1-bot')} />
-        <line x1="60" y1="172" x2="56" y2="190" stroke={STROKE} strokeWidth="1.4" />
-        <line x1="60" y1="172" x2="60" y2="194" stroke={STROKE} strokeWidth="1.4" />
-        <line x1="60" y1="172" x2="64" y2="190" stroke={STROKE} strokeWidth="1.4" />
-        <text x="60" y="146" textAnchor="middle" fontFamily="Fraunces, serif" fontSize="18" fontWeight="900" fill={STROKE} stroke="none" style={{ pointerEvents: 'none' }}>福</text>
+      <g style={alive ? { animation: 'gentle-bob 3.0s ease-in-out infinite' } : null}>
+      <path d="M 66 20 L 66 66 M 61 126 L 60 142 M 66 126 L 66 146 M 71 126 L 72 142" fill="none" strokeWidth="1.8" style={{ pointerEvents: 'none' }} />
+      <ellipse cx="66" cy="94" rx="24" ry="28" {...reg(fills, onRegion, 'lantern-1')} />
+      <rect x="55" y="63" width="22" height="7" rx="1" {...reg(fills, onRegion, 'lantern-1-top')} />
+      <rect x="55" y="119" width="22" height="7" rx="1" {...reg(fills, onRegion, 'lantern-1-bot')} />
+      <text x="66" y="101" textAnchor="middle" fontFamily="Fraunces, serif" fontSize="20" fontWeight="800" fill={STROKE} stroke="none" style={{ pointerEvents: 'none' }}>福</text>
       </g>
-      <g style={alive ? { animation: 'gentle-bob 3s ease-in-out infinite', animationDelay:'0.3s' } : null}>
-        <ellipse cx="160" cy="100" rx="18" ry="22" {...reg(fills, onRegion, 'lantern-2')} />
-        <rect x="152" y="80" width="16" height="5" {...reg(fills, onRegion, 'lantern-2-top')} />
-        <rect x="152" y="120" width="16" height="5" {...reg(fills, onRegion, 'lantern-2-bot')} />
-        <line x1="160" y1="125" x2="156" y2="140" stroke={STROKE} strokeWidth="1.2" />
-        <line x1="160" y1="125" x2="164" y2="140" stroke={STROKE} strokeWidth="1.2" />
+      <g style={alive ? { animation: 'gentle-bob 3.2s ease-in-out infinite' } : null}>
+      <path d="M 242 20 L 242 50 M 237 98 L 236 114 M 242 98 L 242 118 M 247 98 L 248 114" fill="none" strokeWidth="1.8" style={{ pointerEvents: 'none' }} />
+      <ellipse cx="242" cy="72" rx="18" ry="22" {...reg(fills, onRegion, 'lantern-2')} />
+      <path d="M 235 53 Q 229 72 235 91 M 249 53 Q 255 72 249 91" fill="none" strokeWidth="1.4" style={{ pointerEvents: 'none' }} />
+      <rect x="231" y="47" width="22" height="7" rx="1" {...reg(fills, onRegion, 'lantern-2-top')} />
+      <rect x="231" y="91" width="22" height="7" rx="1" {...reg(fills, onRegion, 'lantern-2-bot')} />
       </g>
-      <g style={alive ? { animation: 'gentle-bob 2.8s ease-in-out infinite', animationDelay:'0.6s' } : null}>
-        <ellipse cx="440" cy="100" rx="18" ry="22" {...reg(fills, onRegion, 'lantern-3')} />
-        <rect x="432" y="80" width="16" height="5" {...reg(fills, onRegion, 'lantern-3-top')} />
-        <rect x="432" y="120" width="16" height="5" {...reg(fills, onRegion, 'lantern-3-bot')} />
-        <line x1="440" y1="125" x2="436" y2="140" stroke={STROKE} strokeWidth="1.2" />
-        <line x1="440" y1="125" x2="444" y2="140" stroke={STROKE} strokeWidth="1.2" />
+      <g style={alive ? { animation: 'gentle-bob 3.4s ease-in-out infinite' } : null}>
+      <path d="M 392 20 L 392 50 M 387 98 L 386 114 M 392 98 L 392 118 M 397 98 L 398 114" fill="none" strokeWidth="1.8" style={{ pointerEvents: 'none' }} />
+      <ellipse cx="392" cy="72" rx="18" ry="22" {...reg(fills, onRegion, 'lantern-3')} />
+      <path d="M 385 53 Q 379 72 385 91 M 399 53 Q 405 72 399 91" fill="none" strokeWidth="1.4" style={{ pointerEvents: 'none' }} />
+      <rect x="381" y="47" width="22" height="7" rx="1" {...reg(fills, onRegion, 'lantern-3-top')} />
+      <rect x="381" y="91" width="22" height="7" rx="1" {...reg(fills, onRegion, 'lantern-3-bot')} />
       </g>
-      <g style={alive ? { animation: 'gentle-bob 3.2s ease-in-out infinite', animationDelay:'0.9s' } : null}>
-        <ellipse cx="540" cy="140" rx="22" ry="26" {...reg(fills, onRegion, 'lantern-4')} />
-        <rect x="530" y="116" width="20" height="6" {...reg(fills, onRegion, 'lantern-4-top')} />
-        <rect x="530" y="166" width="20" height="6" {...reg(fills, onRegion, 'lantern-4-bot')} />
-        <line x1="540" y1="172" x2="536" y2="190" stroke={STROKE} strokeWidth="1.4" />
-        <line x1="540" y1="172" x2="540" y2="194" stroke={STROKE} strokeWidth="1.4" />
-        <line x1="540" y1="172" x2="544" y2="190" stroke={STROKE} strokeWidth="1.4" />
-        <text x="540" y="146" textAnchor="middle" fontFamily="Fraunces, serif" fontSize="18" fontWeight="900" fill={STROKE} stroke="none" style={{ pointerEvents: 'none' }}>春</text>
+      <g style={alive ? { animation: 'gentle-bob 3.6s ease-in-out infinite' } : null}>
+      <path d="M 538 20 L 538 66 M 533 126 L 532 142 M 538 126 L 538 146 M 543 126 L 544 142" fill="none" strokeWidth="1.8" style={{ pointerEvents: 'none' }} />
+      <ellipse cx="538" cy="94" rx="24" ry="28" {...reg(fills, onRegion, 'lantern-4')} />
+      <rect x="527" y="63" width="22" height="7" rx="1" {...reg(fills, onRegion, 'lantern-4-top')} />
+      <rect x="527" y="119" width="22" height="7" rx="1" {...reg(fills, onRegion, 'lantern-4-bot')} />
+      <text x="538" y="101" textAnchor="middle" fontFamily="Fraunces, serif" fontSize="20" fontWeight="800" fill={STROKE} stroke="none" style={{ pointerEvents: 'none' }}>春</text>
       </g>
-
-      {/* ---- DRAGON — long S-curve body ---- */}
-      {/* tail (right side, low) */}
-      <path d="M 520 460 Q 540 440 558 460 Q 540 470 520 466 Z" {...reg(fills, onRegion, 'tail-fin')} />
-      {/* body segments — 5 sausage-like coils along S-curve */}
-      <path d="M 460 460 Q 460 432 510 432 Q 540 444 520 466 Q 480 478 460 460 Z" {...reg(fills, onRegion, 'body-5')} />
-      <path d="M 380 410 Q 360 380 410 372 Q 460 380 470 420 Q 470 442 420 446 Q 380 444 380 410 Z" {...reg(fills, onRegion, 'body-4')} />
-      <path d="M 290 380 Q 290 348 340 348 Q 390 348 400 388 Q 400 414 360 420 Q 310 418 290 380 Z" {...reg(fills, onRegion, 'body-3')} />
-      <path d="M 200 348 Q 200 316 250 316 Q 300 316 310 356 Q 310 386 270 388 Q 220 386 200 348 Z" {...reg(fills, onRegion, 'body-2')} />
-      <path d="M 130 312 Q 130 280 180 280 Q 230 280 240 320 Q 240 350 200 352 Q 150 350 130 312 Z" {...reg(fills, onRegion, 'body-1')} />
-
-      {/* belly scales — non-colorable arcs along each segment */}
-      <path d="M 150 332 Q 180 348 220 340" fill="none" stroke={STROKE} strokeWidth="1.2" />
-      <path d="M 220 368 Q 250 384 290 376" fill="none" stroke={STROKE} strokeWidth="1.2" />
-      <path d="M 310 400 Q 340 416 380 408" fill="none" stroke={STROKE} strokeWidth="1.2" />
-      <path d="M 400 430 Q 430 444 460 440" fill="none" stroke={STROKE} strokeWidth="1.2" />
-
-      {/* spine spikes — small triangles along the top of each body segment */}
-      <g fill={STROKE} stroke="none">
-        {/* body-1 (top-left coil) */}
-        <path d="M 160 286 L 168 274 L 176 286 Z" />
-        <path d="M 184 282 L 192 270 L 200 282 Z" />
-        {/* body-2 */}
-        <path d="M 224 322 L 232 310 L 240 322 Z" />
-        <path d="M 252 320 L 260 308 L 268 320 Z" />
-        {/* body-3 */}
-        <path d="M 308 354 L 316 342 L 324 354 Z" />
-        <path d="M 340 354 L 348 342 L 356 354 Z" />
-        {/* body-4 */}
-        <path d="M 396 380 L 402 368 L 410 380 Z" />
-        <path d="M 426 380 L 432 368 L 440 380 Z" />
-        {/* body-5 */}
-        <path d="M 476 438 L 482 426 L 490 438 Z" />
+      <path d="M 20 500 Q 300 490 580 500 L 580 580 L 20 580 Z" {...reg(fills, onRegion, 'street')} />
+      <path d="M 56 232 L 76 470" fill="none" strokeWidth="5" style={{ pointerEvents: 'none' }} />
+      <path d="M 200 300 L 218 470" fill="none" strokeWidth="5" style={{ pointerEvents: 'none' }} />
+      <path d="M 284 323 L 304 470" fill="none" strokeWidth="5" style={{ pointerEvents: 'none' }} />
+      <path d="M 377 250 L 388 470" fill="none" strokeWidth="5" style={{ pointerEvents: 'none' }} />
+      <path d="M 438 273 L 470 470" fill="none" strokeWidth="5" style={{ pointerEvents: 'none' }} />
+      <path d="M 526 288 L 546 470" fill="none" strokeWidth="5" style={{ pointerEvents: 'none' }} />
+      <g style={alive ? { animation: 'gentle-bob 2.6s ease-in-out infinite' } : null}>
+      <path d="M 246.4 250.2 L 266.4 246.4 L 258.7 262.3 L 275.7 255.2 L 268.9 270.9 L 280.4 259.0 L 276.0 275.0 L 279.4 259.9 L 280.2 276.2 L 278.3 260.9 L 286.0 275.1 L 283.1 259.1 L 295.5 269.7 L 293.1 251.7 L 307.7 259.4 L 306.1 239.8 L 321.4 246.0 L 321.0 225.4 L 336.3 231.8 L 338.2 210.9 L 352.6 218.8 L 358.9 198.6 L 371.2 209.4 L 384.2 192.2 L 392.0 206.4 L 410.2 195.5 L 412.0 211.3 L 431.5 206.3 L 429.0 221.5 L 448.3 219.9 L 443.7 234.3 L 462.3 233.8 L 457.1 247.5 L 474.4 246.0 L 469.5 259.2 L 484.3 254.6 L 480.5 267.6 L 490.8 258.8 L 489.7 271.8 L 494.3 260.1 L 498.0 272.4 L 499.5 259.4 L 508.0 269.1 L 508.8 254.4 L 520.1 260.9 L 528.0 270.0 L 520.5 276.0 L 513.0 280.8 L 505.5 284.1 L 498.0 285.9 L 490.5 286.1 L 483.0 284.6 L 475.5 281.6 L 468.0 277.3 L 460.5 271.8 L 453.0 265.5 L 445.5 258.7 L 438.0 251.7 L 430.5 245.0 L 423.0 238.8 L 415.5 233.5 L 408.0 229.3 L 400.5 226.5 L 393.0 225.3 L 385.5 225.7 L 378.0 227.7 L 370.5 231.2 L 363.0 236.2 L 355.5 242.4 L 348.0 249.5 L 340.5 257.2 L 333.0 265.1 L 325.5 273.0 L 318.0 280.4 L 310.5 287.0 L 303.0 292.5 L 295.5 296.7 L 288.0 299.4 L 280.5 300.5 L 273.0 299.9 L 265.5 297.8 L 258.0 294.2 L 250.5 289.3 L 243.0 283.5 L 235.5 276.9 L 228.0 270.0 Z" {...reg(fills, onRegion, 'fins')} />
+      <path d="M 517 258 Q 548 230 572 234 Q 556 250 558 262 Q 570 262 575 274 Q 558 274 554 286 Q 562 290 560 302 Q 540 292 539 282 Z" {...reg(fills, onRegion, 'tail-fin')} />
+      <path d="M 478.5 261.4 L 482.7 264.3 L 486.5 266.4 L 489.8 267.7 L 492.8 268.4 L 495.8 268.6 L 499.0 268.2 L 502.8 267.0 L 507.2 264.9 L 512.2 261.9 L 517.5 257.9 L 538.5 282.0 L 531.8 287.9 L 524.8 293.1 L 517.2 297.6 L 509.0 301.1 L 500.2 303.3 L 491.2 304.0 L 482.2 303.1 L 473.5 300.8 L 465.3 297.4 L 457.5 293.1 Z" {...reg(fills, onRegion, 'body-5')} />
+      <path d="M 417.3 209.4 L 425.3 214.0 L 432.6 219.2 L 439.4 224.8 L 445.8 230.7 L 451.9 236.7 L 457.7 242.5 L 463.4 248.1 L 468.7 253.2 L 473.8 257.7 L 478.5 261.4 L 457.5 293.1 L 450.2 288.3 L 443.3 283.0 L 436.6 277.6 L 430.3 272.1 L 424.1 266.8 L 418.2 261.9 L 412.6 257.5 L 407.4 253.9 L 402.7 251.1 L 398.7 249.2 Z" {...reg(fills, onRegion, 'body-4')} />
+      <path d="M 330.4 231.7 L 337.3 225.5 L 344.6 219.6 L 352.4 214.2 L 360.8 209.4 L 369.8 205.7 L 379.4 203.2 L 389.3 202.3 L 399.2 203.2 L 408.6 205.7 L 417.3 209.4 L 398.7 249.2 L 395.4 248.2 L 392.8 247.9 L 390.7 248.1 L 388.6 248.7 L 386.2 249.7 L 383.2 251.4 L 379.6 254.0 L 375.4 257.5 L 370.7 262.0 L 365.6 267.2 Z" {...reg(fills, onRegion, 'body-3')} />
+      <path d="M 281.1 272.3 L 283.2 271.8 L 286.3 270.6 L 290.1 268.5 L 294.7 265.2 L 299.8 261.1 L 305.4 256.1 L 311.2 250.5 L 317.4 244.4 L 323.7 238.1 L 330.4 231.7 L 365.6 267.2 L 360.3 273.1 L 354.6 279.5 L 348.8 286.1 L 342.6 292.9 L 336.2 299.7 L 329.3 306.2 L 321.9 312.4 L 313.7 318.1 L 304.8 322.9 L 294.9 326.5 Z" {...reg(fills, onRegion, 'body-2')} />
+      <path d="M 249.1 247.3 L 254.7 252.9 L 259.9 258.0 L 264.7 262.4 L 269.0 265.9 L 272.6 268.6 L 275.4 270.3 L 277.4 271.3 L 278.7 271.9 L 279.8 272.2 L 281.1 272.3 L 294.9 326.5 L 284.2 328.6 L 273.3 328.8 L 262.6 327.2 L 252.6 324.1 L 243.4 319.8 L 235.0 314.9 L 227.3 309.5 L 220.1 303.9 L 213.3 298.2 L 206.9 292.7 Z" {...reg(fills, onRegion, 'body-1')} />
+      <path d="M 254.0 264.9 Q 256.7 276.9 244.0 276.3 M 246.5 280.5 Q 250.3 292.9 236.9 292.1 M 263.9 273.3 Q 266.5 283.6 255.4 285.5 M 257.9 289.0 Q 262.8 299.9 250.1 301.6 M 272.0 278.4 Q 275.0 286.9 266.3 291.8 M 269.0 294.4 Q 275.7 303.2 264.4 308.2 M 277.9 280.4 Q 282.5 287.4 276.5 294.7 M 279.6 296.2 Q 288.7 302.2 279.7 310.4 M 290.4 277.8 Q 300.9 278.9 297.3 289.6 M 301.3 288.7 Q 313.8 287.8 308.9 300.0 M 299.9 271.4 Q 312.0 269.4 308.5 281.6 M 312.9 279.6 Q 325.9 276.4 321.8 289.5 M 311.0 261.6 Q 323.8 257.7 320.3 270.8 M 324.8 268.1 Q 337.9 263.7 334.2 277.1 M 322.9 249.7 Q 336.1 245.1 332.3 258.4 M 336.8 255.5 Q 349.8 251.3 346.1 264.2 M 349.2 225.3 Q 362.6 223.2 356.9 234.8 M 361.4 232.8 Q 373.1 232.5 368.6 242.6 M 364.1 215.7 Q 377.3 216.6 369.8 226.2 M 374.2 225.4 Q 384.5 228.2 378.9 236.2 M 380.8 210.0 Q 392.8 214.8 383.1 221.4 M 387.3 221.9 Q 395.7 227.9 388.4 233.4 M 398.3 209.9 Q 408.0 218.3 396.6 221.1 M 400.4 223.0 Q 407.1 231.3 397.7 233.9 M 428.8 224.4 Q 434.6 235.8 422.5 233.1 M 425.6 236.7 Q 430.6 247.9 419.0 245.1 M 441.7 235.4 Q 446.8 247.1 434.8 243.2 M 437.7 247.3 Q 442.6 258.8 430.7 254.9 M 453.6 246.9 Q 458.4 258.2 446.7 254.3 M 449.6 258.4 Q 454.7 269.6 442.9 265.8 M 464.9 257.7 Q 469.6 267.6 458.5 265.1 M 461.4 268.8 Q 466.9 278.9 455.3 276.4 M 484.6 271.6 Q 489.6 277.6 481.3 280.2 M 484.3 282.2 Q 491.9 288.0 481.9 290.9 M 492.6 273.7 Q 498.8 277.7 492.2 282.6 M 495.4 283.5 Q 504.5 286.3 496.0 292.3 M 500.5 273.1 Q 508.8 274.3 503.0 281.3 M 506.6 281.0 Q 516.9 280.5 509.8 288.9 M 509.9 269.2 Q 519.7 267.2 514.2 276.2 M 518.2 274.6 Q 529.1 271.2 522.9 281.3 M 216.4 282.5 L 222.6 288.0 L 229.0 293.5 L 235.7 298.9 L 242.7 303.9 L 250.0 308.3 L 257.7 312.0 L 265.9 314.6 L 274.5 316.0 L 283.2 315.9 L 291.8 314.3 L 299.9 311.4 L 307.6 307.4 L 314.7 302.5 L 321.5 297.0 L 328.0 291.0 L 334.2 284.6 L 340.3 278.1 L 346.3 271.6 L 352.0 265.2 L 357.7 259.2 L 363.2 253.8 L 368.4 249.0 L 373.5 245.0 L 378.2 241.9 L 382.5 239.8 L 386.6 238.4 L 390.4 237.8 L 394.2 237.9 L 398.3 238.7 L 402.9 240.3 L 407.8 242.7 L 413.1 246.1 L 418.6 250.2 L 424.4 254.9 L 430.4 260.0 L 436.4 265.4 L 442.7 270.9 L 449.0 276.3 L 455.5 281.4 L 462.2 286.0 L 469.2 289.9 L 476.4 293.0 L 483.9 295.1 L 491.6 296.0 L 499.2 295.5 L 506.7 293.7 L 513.9 290.7 L 520.8 286.8 L 527.4 282.0 L 533.8 276.6" fill="none" strokeWidth="1.4" style={{ pointerEvents: 'none' }} />
+      <path d="M 218 210 Q 244 182 274 184 Q 258 198 256 210 Q 278 206 292 218 Q 268 226 258 240 Q 268 244 274 256 Q 252 254 230 262 Z" {...reg(fills, onRegion, 'mane-1')} />
+      <path d="M 230 254 Q 260 262 276 288 Q 256 284 250 294 Q 260 310 252 330 Q 236 306 196 300 Z" {...reg(fills, onRegion, 'mane-2')} />
+      <path d="M 202 206 Q 216 182 210 160 Q 224 166 226 178 Q 234 166 230 146 Q 252 168 222 216 Z" {...reg(fills, onRegion, 'horn-r')} />
+      <path d="M 168 200 Q 172 172 152 154 Q 172 156 178 168 Q 184 152 176 134 Q 202 152 194 202 Z" {...reg(fills, onRegion, 'horn-l')} />
+      <path d="M 130 300 Q 128 322 110 336 Q 134 336 144 320 Q 148 338 140 354 Q 168 342 170 304 Z" {...reg(fills, onRegion, 'beard')} />
+      <path d="M 150 262 Q 130 280 96 280 Q 92 294 110 302 Q 150 314 196 302 Q 166 290 150 262 Z" {...reg(fills, onRegion, 'jaw')} />
+      <path d="M 86 257 Q 116 268 152 262 Q 136 280 96 281 Z" {...reg(fills, onRegion, 'mouth')} />
+      <path d="M 94 260 L 99 270 L 104 262 Z M 110 263 L 115 273 L 120 264 Z M 126 264 L 130 272 L 136 264 Z" fill="#FFFDF5" strokeWidth="1.6" style={{ pointerEvents: 'none' }} />
+      <path d="M 216 212 Q 188 186 154 194 Q 138 206 130 226 Q 106 218 88 230 Q 76 244 84 257 Q 116 268 152 262 Q 168 290 196 302 Q 234 300 238 262 Q 236 230 216 212 Z" {...reg(fills, onRegion, 'head')} />
+      <path d="M 138 212 Q 150 184 186 196 Q 166 200 154 216 Z" {...reg(fills, onRegion, 'brow')} />
+      <ellipse cx="160" cy="226" rx="13" ry="13" {...reg(fills, onRegion, 'eye')} />
+      <circle cx="157" cy="227" r="5.5" fill={STROKE} stroke="none" style={{ pointerEvents: 'none' }} />
+      <circle cx="94" cy="240" r="3.6" fill={STROKE} stroke="none" style={{ pointerEvents: 'none' }} />
+      <path d="M 130 226 Q 118 232 116 242 M 186 240 Q 204 246 206 268 M 174 252 Q 186 262 188 280" fill="none" strokeWidth="2" style={{ pointerEvents: 'none' }} />
+      <path d="M 84 250 Q 66 262 72 284 Q 78 296 86 290 M 102 262 Q 92 276 96 300" fill="none" strokeWidth="2.4" style={{ pointerEvents: 'none' }} />
       </g>
-
-      {/* tiny legs along body (claws) */}
-      <g stroke={STROKE} strokeWidth="2" fill="none">
-        <path d="M 170 348 L 168 372 L 162 376 M 168 372 L 172 376 M 168 372 L 174 374" />
-        <path d="M 220 388 L 218 412 L 212 416 M 218 412 L 222 416 M 218 412 L 224 414" />
-        <path d="M 340 416 L 338 440 L 332 444 M 338 440 L 342 444 M 338 440 L 344 442" />
-        <path d="M 430 444 L 428 462 L 422 466 M 428 462 L 432 466 M 428 462 L 434 464" />
+      <g style={alive ? { animation: 'gentle-bob 2s ease-in-out infinite' } : null}>
+      <path d="M 56 178 Q 64 188 74 188 Q 82 196 78 206 Q 86 216 78 226 Q 72 238 56 236 Q 40 238 34 226 Q 26 216 34 206 Q 30 196 38 188 Q 48 188 56 178 Z" {...reg(fills, onRegion, 'pearl-flames')} />
+      <ellipse cx="56" cy="211" rx="14" ry="14" {...reg(fills, onRegion, 'pearl')} />
       </g>
-
-      {/* DRAGON HEAD — facing left */}
-      {/* main head */}
-      <path d="M 60 284 Q 30 260 50 232 Q 80 220 120 232 Q 150 248 150 280 Q 140 312 100 312 Q 70 308 60 284 Z" {...reg(fills, onRegion, 'head')} />
-      {/* horns */}
-      <path d="M 96 232 L 92 200 L 108 218 Z" {...reg(fills, onRegion, 'horn-l')} />
-      <path d="M 130 240 L 138 210 L 144 234 Z" {...reg(fills, onRegion, 'horn-r')} />
-      {/* mane */}
-      <path d="M 130 252 Q 156 244 174 256 Q 162 270 144 270 Z" {...reg(fills, onRegion, 'mane-1')} />
-      <path d="M 124 282 Q 152 282 168 294 Q 154 304 136 300 Z" {...reg(fills, onRegion, 'mane-2')} />
-      {/* eye */}
-      <circle cx="80" cy="252" r="5" fill="#FFFDF5" stroke={STROKE} strokeWidth="1.8" />
-      <circle cx="80" cy="252" r="2.4" fill={STROKE} stroke="none" />
-      {/* nostril */}
-      <circle cx="48" cy="270" r="2.4" fill={STROKE} stroke="none" />
-      {/* mouth open showing teeth */}
-      <path d="M 30 282 L 60 286 L 56 296 L 36 294 Z" {...reg(fills, onRegion, 'mouth')} />
-      <path d="M 36 286 L 38 292 L 40 286 Z" fill={STROKE} stroke="none" />
-      <path d="M 46 287 L 48 293 L 50 287 Z" fill={STROKE} stroke="none" />
-      <path d="M 56 288 L 58 294 L 60 288 Z" fill={STROKE} stroke="none" />
-      {/* whiskers — non-colorable */}
-      <path d="M 32 286 Q 16 296 8 312" fill="none" stroke={STROKE} strokeWidth="2" />
-      <path d="M 36 296 Q 22 312 18 332" fill="none" stroke={STROKE} strokeWidth="2" />
-
-      {/* banner */}
-      <rect x="160" y="540" width="280" height="34" rx="6" {...reg(fills, onRegion, 'banner')} />
-      <text x="300" y="563" textAnchor="middle" fontFamily="Fraunces, serif" fontSize="17" fontWeight="800" fill={STROKE} stroke="none" style={{ pointerEvents: 'none' }}>新年快樂 · LUNAR NEW YEAR</text>
+      <path d="M 40 466 L 72 466 L 80 520 L 64 522 L 56 486 L 46 522 L 30 520 Z" {...reg(fills, onRegion, 'dancer-1-pants')} />
+      <path d="M 38 428 Q 56 418 68 424 L 79 424 L 80 438 L 71 444 L 73 470 L 39 470 Z" {...reg(fills, onRegion, 'dancer-1-shirt')} />
+      <path d="M 39 460 L 72 460 M 48 436 Q 52 450 74 456" fill="none" strokeWidth="2" style={{ pointerEvents: 'none' }} />
+      <ellipse cx="54" cy="404" rx="14" ry="16" {...reg(fills, onRegion, 'dancer-1-face')} />
+      <path d="M 39 402 Q 38 384 54 384 Q 70 384 69 402 Q 54 394 39 402 Z" {...reg(fills, onRegion, 'dancer-1-hat')} />
+      <circle cx="48" cy="406" r="1.9" fill={STROKE} stroke="none" style={{ pointerEvents: 'none' }} />
+      <circle cx="59" cy="406" r="1.9" fill={STROKE} stroke="none" style={{ pointerEvents: 'none' }} />
+      <path d="M 48 412 Q 54 417 59 412" fill="none" strokeWidth="1.6" style={{ pointerEvents: 'none' }} />
+      <circle cx="77" cy="430" r="5" fill="#FFFDF5" strokeWidth="2" style={{ pointerEvents: 'none' }} />
+      <path d="M 180 466 L 212 466 L 220 520 L 204 522 L 196 486 L 186 522 L 170 520 Z" {...reg(fills, onRegion, 'dancer-2-pants')} />
+      <path d="M 178 428 Q 196 418 208 424 L 221 424 L 222 438 L 211 444 L 213 470 L 179 470 Z" {...reg(fills, onRegion, 'dancer-2-shirt')} />
+      <path d="M 179 460 L 212 460 M 188 436 Q 192 450 216 456" fill="none" strokeWidth="2" style={{ pointerEvents: 'none' }} />
+      <ellipse cx="194" cy="404" rx="14" ry="16" {...reg(fills, onRegion, 'dancer-2-face')} />
+      <path d="M 179 402 Q 178 384 194 384 Q 210 384 209 402 Q 194 394 179 402 Z" {...reg(fills, onRegion, 'dancer-2-hat')} />
+      <circle cx="188" cy="406" r="1.9" fill={STROKE} stroke="none" style={{ pointerEvents: 'none' }} />
+      <circle cx="199" cy="406" r="1.9" fill={STROKE} stroke="none" style={{ pointerEvents: 'none' }} />
+      <path d="M 188 412 Q 194 417 199 412" fill="none" strokeWidth="1.6" style={{ pointerEvents: 'none' }} />
+      <circle cx="219" cy="430" r="5" fill="#FFFDF5" strokeWidth="2" style={{ pointerEvents: 'none' }} />
+      <path d="M 266 466 L 298 466 L 306 520 L 290 522 L 282 486 L 272 522 L 256 520 Z" {...reg(fills, onRegion, 'dancer-3-pants')} />
+      <path d="M 264 428 Q 282 418 294 424 L 307 424 L 308 438 L 297 444 L 299 470 L 265 470 Z" {...reg(fills, onRegion, 'dancer-3-shirt')} />
+      <path d="M 265 460 L 298 460 M 274 436 Q 278 450 302 456" fill="none" strokeWidth="2" style={{ pointerEvents: 'none' }} />
+      <ellipse cx="280" cy="404" rx="14" ry="16" {...reg(fills, onRegion, 'dancer-3-face')} />
+      <path d="M 265 402 Q 264 384 280 384 Q 296 384 295 402 Q 280 394 265 402 Z" {...reg(fills, onRegion, 'dancer-3-hat')} />
+      <circle cx="274" cy="406" r="1.9" fill={STROKE} stroke="none" style={{ pointerEvents: 'none' }} />
+      <circle cx="285" cy="406" r="1.9" fill={STROKE} stroke="none" style={{ pointerEvents: 'none' }} />
+      <path d="M 274 412 Q 280 417 285 412" fill="none" strokeWidth="1.6" style={{ pointerEvents: 'none' }} />
+      <circle cx="305" cy="430" r="5" fill="#FFFDF5" strokeWidth="2" style={{ pointerEvents: 'none' }} />
+      <path d="M 350 466 L 382 466 L 390 520 L 374 522 L 366 486 L 356 522 L 340 520 Z" {...reg(fills, onRegion, 'dancer-4-pants')} />
+      <path d="M 348 428 Q 366 418 378 424 L 391 424 L 392 438 L 381 444 L 383 470 L 349 470 Z" {...reg(fills, onRegion, 'dancer-4-shirt')} />
+      <path d="M 349 460 L 382 460 M 358 436 Q 362 450 386 456" fill="none" strokeWidth="2" style={{ pointerEvents: 'none' }} />
+      <ellipse cx="364" cy="404" rx="14" ry="16" {...reg(fills, onRegion, 'dancer-4-face')} />
+      <path d="M 349 402 Q 348 384 364 384 Q 380 384 379 402 Q 364 394 349 402 Z" {...reg(fills, onRegion, 'dancer-4-hat')} />
+      <circle cx="358" cy="406" r="1.9" fill={STROKE} stroke="none" style={{ pointerEvents: 'none' }} />
+      <circle cx="369" cy="406" r="1.9" fill={STROKE} stroke="none" style={{ pointerEvents: 'none' }} />
+      <path d="M 358 412 Q 364 417 369 412" fill="none" strokeWidth="1.6" style={{ pointerEvents: 'none' }} />
+      <circle cx="389" cy="430" r="5" fill="#FFFDF5" strokeWidth="2" style={{ pointerEvents: 'none' }} />
+      <path d="M 432 466 L 464 466 L 472 520 L 456 522 L 448 486 L 438 522 L 422 520 Z" {...reg(fills, onRegion, 'dancer-5-pants')} />
+      <path d="M 430 428 Q 448 418 460 424 L 473 424 L 474 438 L 463 444 L 465 470 L 431 470 Z" {...reg(fills, onRegion, 'dancer-5-shirt')} />
+      <path d="M 431 460 L 464 460 M 440 436 Q 444 450 468 456" fill="none" strokeWidth="2" style={{ pointerEvents: 'none' }} />
+      <ellipse cx="446" cy="404" rx="14" ry="16" {...reg(fills, onRegion, 'dancer-5-face')} />
+      <path d="M 431 402 Q 430 384 446 384 Q 462 384 461 402 Q 446 394 431 402 Z" {...reg(fills, onRegion, 'dancer-5-hat')} />
+      <circle cx="440" cy="406" r="1.9" fill={STROKE} stroke="none" style={{ pointerEvents: 'none' }} />
+      <circle cx="451" cy="406" r="1.9" fill={STROKE} stroke="none" style={{ pointerEvents: 'none' }} />
+      <path d="M 440 412 Q 446 417 451 412" fill="none" strokeWidth="1.6" style={{ pointerEvents: 'none' }} />
+      <circle cx="471" cy="430" r="5" fill="#FFFDF5" strokeWidth="2" style={{ pointerEvents: 'none' }} />
+      <path d="M 508 466 L 540 466 L 548 520 L 532 522 L 524 486 L 514 522 L 498 520 Z" {...reg(fills, onRegion, 'dancer-6-pants')} />
+      <path d="M 506 428 Q 524 418 536 424 L 549 424 L 550 438 L 539 444 L 541 470 L 507 470 Z" {...reg(fills, onRegion, 'dancer-6-shirt')} />
+      <path d="M 507 460 L 540 460 M 516 436 Q 520 450 544 456" fill="none" strokeWidth="2" style={{ pointerEvents: 'none' }} />
+      <ellipse cx="522" cy="404" rx="14" ry="16" {...reg(fills, onRegion, 'dancer-6-face')} />
+      <path d="M 507 402 Q 506 384 522 384 Q 538 384 537 402 Q 522 394 507 402 Z" {...reg(fills, onRegion, 'dancer-6-hat')} />
+      <circle cx="516" cy="406" r="1.9" fill={STROKE} stroke="none" style={{ pointerEvents: 'none' }} />
+      <circle cx="527" cy="406" r="1.9" fill={STROKE} stroke="none" style={{ pointerEvents: 'none' }} />
+      <path d="M 516 412 Q 522 417 527 412" fill="none" strokeWidth="1.6" style={{ pointerEvents: 'none' }} />
+      <circle cx="547" cy="430" r="5" fill="#FFFDF5" strokeWidth="2" style={{ pointerEvents: 'none' }} />
+      <rect x="160" y="536" width="280" height="36" rx="6" {...reg(fills, onRegion, 'banner')} />
+      <text x="300" y="560" textAnchor="middle" fontFamily="Fraunces, serif" fontSize="17" fontWeight="800" fill={STROKE} stroke="none" style={{ pointerEvents: 'none' }}>新年快樂 · LUNAR NEW YEAR</text>
     </svg>
   );
 }
@@ -636,7 +638,7 @@ const CHINA_PAGES = [
     readingLevel: { lexile: 700, gradeBand: '3–4', guidedReading: 'M', wordCount: 32, complexity: 'Moderate' },
     keyVocab: ['dragon', 'lantern', 'fortune', 'parade', 'festival'],
     standards: ['RL.3.2', 'RI.4.4', 'SL.3.2', 'L.4.4'],
-    regions: ['sky','moon','lantern-1','lantern-1-top','lantern-1-bot','lantern-2','lantern-2-top','lantern-2-bot','lantern-3','lantern-3-top','lantern-3-bot','lantern-4','lantern-4-top','lantern-4-bot','tail-fin','body-5','body-4','body-3','body-2','body-1','head','horn-l','horn-r','mane-1','mane-2','mouth','banner'],
+    regions: ['sky','lantern-1','lantern-1-top','lantern-1-bot','lantern-2','lantern-2-top','lantern-2-bot','lantern-3','lantern-3-top','lantern-3-bot','lantern-4','lantern-4-top','lantern-4-bot','street','fins','tail-fin','body-5','body-4','body-3','body-2','body-1','mane-1','mane-2','horn-r','horn-l','beard','jaw','mouth','head','brow','eye','pearl-flames','pearl','dancer-1-pants','dancer-1-shirt','dancer-1-face','dancer-1-hat','dancer-2-pants','dancer-2-shirt','dancer-2-face','dancer-2-hat','dancer-3-pants','dancer-3-shirt','dancer-3-face','dancer-3-hat','dancer-4-pants','dancer-4-shirt','dancer-4-face','dancer-4-hat','dancer-5-pants','dancer-5-shirt','dancer-5-face','dancer-5-hat','dancer-6-pants','dancer-6-shirt','dancer-6-face','dancer-6-hat','banner'],
     quest: {
       heading: 'A Friendly Dragon',
       author: 'China · Lunar New Year',

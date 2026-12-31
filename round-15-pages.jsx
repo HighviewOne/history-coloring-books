@@ -378,160 +378,132 @@ function JoanOfArcSVG({ fills, onRegion, alive }) {
 function HarrietTubmanSVG({ fills, onRegion, alive }) {
   return (
     <svg viewBox="0 0 600 600" width="100%" height="100%" stroke={STROKE} strokeWidth={STROKE_W} strokeLinejoin="round" strokeLinecap="round">
-      {/* night sky */}
       <rect x="20" y="20" width="560" height="560" rx="28" {...reg(fills, onRegion, 'sky')} />
-
-      {/* THE NORTH STAR — the guiding star (Polaris) */}
-      <g style={alive ? { animation: 'glow-pulse 1.8s ease-in-out infinite', transformOrigin: '480px 90px' } : null}>
-        <circle cx="480" cy="90" r="6" fill="#FFFDF5" stroke={STROKE} strokeWidth="2" />
-        {/* star points */}
-        <path d="M 480 76 L 482 88 L 480 90 L 478 88 Z" fill="#FFFDF5" stroke={STROKE} strokeWidth="1.4" />
-        <path d="M 480 104 L 482 92 L 480 90 L 478 92 Z" fill="#FFFDF5" stroke={STROKE} strokeWidth="1.4" />
-        <path d="M 466 90 L 478 92 L 480 90 L 478 88 Z" fill="#FFFDF5" stroke={STROKE} strokeWidth="1.4" />
-        <path d="M 494 90 L 482 92 L 480 90 L 482 88 Z" fill="#FFFDF5" stroke={STROKE} strokeWidth="1.4" />
-        {/* sparkle rays */}
-        {Array.from({length:8}).map((_,i)=>{
-          const a = i * Math.PI / 4 + Math.PI/8;
-          return <line key={`ns-${i}`} x1={480 + Math.cos(a)*10} y1={90 + Math.sin(a)*10} x2={480 + Math.cos(a)*18} y2={90 + Math.sin(a)*18} stroke={STROKE} strokeWidth="1.4" />;
-        })}
+      {/* the North Star */}
+      <g style={alive ? { animation: 'glow-pulse 1.8s ease-in-out infinite', transformOrigin: '480px 66px' } : null}>
+      <path d="M 480 44 L 485 61 L 502 66 L 485 71 L 480 88 L 475 71 L 458 66 L 475 61 Z" {...reg(fills, onRegion, 'north-star')} />
+      <path d="M 491.1 70.6 L 498.5 73.7 M 484.6 77.1 L 487.7 84.5 M 475.4 77.1 L 472.3 84.5 M 468.9 70.6 L 461.5 73.7 M 468.9 61.4 L 461.5 58.3 M 475.4 54.9 L 472.3 47.5 M 484.6 54.9 L 487.7 47.5 M 491.1 61.4 L 498.5 58.3" fill="none" strokeWidth="1.6" style={{ pointerEvents: 'none' }} />
       </g>
-      <text x="480" y="124" textAnchor="middle" fontFamily="Fraunces, serif" fontSize="11" fontWeight="800" fill={STROKE} stroke="none" style={{ pointerEvents: 'none' }}>NORTH</text>
-
-      {/* DRINKING GOURD (Big Dipper) constellation — pointer to North Star */}
-      <g stroke={STROKE} strokeWidth="1.6" fill="#FFFDF5">
-        <circle cx="380" cy="160" r="2.4" />
-        <circle cx="406" cy="150" r="2.4" />
-        <circle cx="430" cy="140" r="2.4" />
-        <circle cx="450" cy="130" r="2.4" />
-        <circle cx="446" cy="158" r="2.4" />
-        <circle cx="428" cy="172" r="2.4" />
-        <circle cx="404" cy="178" r="2.4" />
-        {/* connecting lines */}
-        <line x1="380" y1="160" x2="406" y2="150" />
-        <line x1="406" y1="150" x2="430" y2="140" />
-        <line x1="430" y1="140" x2="450" y2="130" />
-        <line x1="450" y1="130" x2="446" y2="158" />
-        <line x1="446" y1="158" x2="428" y2="172" />
-        <line x1="428" y1="172" x2="404" y2="178" />
-        <line x1="404" y1="178" x2="380" y2="160" />
-        {/* arrow line up to North Star */}
-        <line x1="450" y1="130" x2="478" y2="98" strokeDasharray="3 3" />
-      </g>
-
-      {/* scattered stars */}
+      <text x="533" y="71" textAnchor="middle" fontFamily="Fraunces, serif" fontSize="12" fontWeight="800" fill={STROKE} stroke="none" style={{ pointerEvents: 'none' }}>NORTH</text>
+      {/* the Big Dipper: the two stars at the end of its bowl point to the North Star */}
+      <path d="M 328 130 L 351 127 L 370 136 L 391 146 L 425 161 L 414 180 L 384 164 L 391 146" fill="none" strokeWidth="1.6" style={{ pointerEvents: 'none' }} />
+      <path d="M 425 161 L 470 84" fill="none" strokeWidth="1.6" strokeDasharray="3 5" style={{ pointerEvents: 'none' }} />
+      <circle cx="370" cy="136" r="3.6" fill="#FFFDF5" strokeWidth="1.8" style={{ pointerEvents: 'none' }} />
+      <circle cx="351" cy="127" r="3.6" fill="#FFFDF5" strokeWidth="1.8" style={{ pointerEvents: 'none' }} />
+      <circle cx="328" cy="130" r="3.6" fill="#FFFDF5" strokeWidth="1.8" style={{ pointerEvents: 'none' }} />
+      <circle cx="391" cy="146" r="3.6" fill="#FFFDF5" strokeWidth="1.8" style={{ pointerEvents: 'none' }} />
+      <circle cx="425" cy="161" r="3.6" fill="#FFFDF5" strokeWidth="1.8" style={{ pointerEvents: 'none' }} />
+      <circle cx="414" cy="180" r="3.6" fill="#FFFDF5" strokeWidth="1.8" style={{ pointerEvents: 'none' }} />
+      <circle cx="384" cy="164" r="3.6" fill="#FFFDF5" strokeWidth="1.8" style={{ pointerEvents: 'none' }} />
       <g style={alive ? { animation: 'twinkle 2.4s ease-in-out infinite' } : null}>
-        <circle cx="80" cy="60" r="2" fill="#FFFDF5" stroke={STROKE} strokeWidth="1.4" />
-        <circle cx="150" cy="100" r="1.6" fill="#FFFDF5" stroke={STROKE} strokeWidth="1.2" />
-        <circle cx="220" cy="50" r="2" fill="#FFFDF5" stroke={STROKE} strokeWidth="1.4" />
-        <circle cx="540" cy="50" r="1.6" fill="#FFFDF5" stroke={STROKE} strokeWidth="1.2" />
-        <circle cx="100" cy="180" r="1.6" fill="#FFFDF5" stroke={STROKE} strokeWidth="1.2" />
-        <circle cx="200" cy="200" r="1.6" fill="#FFFDF5" stroke={STROKE} strokeWidth="1.2" />
-        <circle cx="540" cy="200" r="1.6" fill="#FFFDF5" stroke={STROKE} strokeWidth="1.2" />
-        <circle cx="320" cy="80" r="1.4" fill="#FFFDF5" stroke={STROKE} strokeWidth="1" />
+      <circle cx="180" cy="60" r="2" fill="#FFFDF5" strokeWidth="1.4" />
+      <circle cx="240" cy="110" r="2" fill="#FFFDF5" strokeWidth="1.4" />
+      <circle cx="150" cy="150" r="2" fill="#FFFDF5" strokeWidth="1.4" />
+      <circle cx="290" cy="60" r="2" fill="#FFFDF5" strokeWidth="1.4" />
+      <circle cx="545" cy="140" r="2" fill="#FFFDF5" strokeWidth="1.4" />
+      <circle cx="60" cy="190" r="2" fill="#FFFDF5" strokeWidth="1.4" />
+      <circle cx="390" cy="56" r="2" fill="#FFFDF5" strokeWidth="1.4" />
       </g>
-
-      {/* CRESCENT MOON */}
-      <g style={alive ? { animation: 'glow-pulse 3s ease-in-out infinite', transformOrigin: '90px 110px' } : null}>
-        <path d="M 80 96 Q 60 110 80 130 Q 96 122 90 110 Q 90 102 80 96 Z" {...reg(fills, onRegion, 'moon')} />
+      <g style={alive ? { animation: 'glow-pulse 3s ease-in-out infinite', transformOrigin: '84px 96px' } : null}>
+      <path d="M 104 56 Q 60 60 62 100 Q 66 138 108 136 Q 84 122 84 96 Q 84 70 104 56 Z" {...reg(fills, onRegion, 'moon')} />
       </g>
-
-      {/* dense forest silhouettes (background trees) */}
-      <g>
-        {[60, 130, 210, 290, 370, 450, 530].map((x,i) => (
-          <g key={`tree-${i}`}>
-            <rect x={x-4} y="320" width="8" height="80" {...reg(fills, onRegion, `tree-trunk-${i}`)} />
-            <polygon points={`${x-30},340 ${x+30},340 ${x},290`} {...reg(fills, onRegion, `tree-bot-${i}`)} />
-            <polygon points={`${x-26},310 ${x+26},310 ${x},268`} {...reg(fills, onRegion, `tree-mid-${i}`)} />
-            <polygon points={`${x-22},282 ${x+22},282 ${x},244`} {...reg(fills, onRegion, `tree-top-${i}`)} />
-          </g>
-        ))}
+      <rect x="40" y="330" width="12" height="82" rx="0" {...reg(fills, onRegion, 'tree-trunk-0')} />
+      <path d="M 10 360 L 82 360 L 46 304 Z" {...reg(fills, onRegion, 'tree-bot-0')} />
+      <path d="M 16 324 L 76 324 L 46 270 Z" {...reg(fills, onRegion, 'tree-mid-0')} />
+      <path d="M 22 288 L 70 288 L 46 234 Z" {...reg(fills, onRegion, 'tree-top-0')} />
+      <rect x="84" y="330" width="12" height="82" rx="0" {...reg(fills, onRegion, 'tree-trunk-1')} />
+      <path d="M 54 326 L 126 326 L 90 270 Z" {...reg(fills, onRegion, 'tree-bot-1')} />
+      <path d="M 60 290 L 120 290 L 90 236 Z" {...reg(fills, onRegion, 'tree-mid-1')} />
+      <path d="M 66 254 L 114 254 L 90 200 Z" {...reg(fills, onRegion, 'tree-top-1')} />
+      <rect x="178" y="330" width="12" height="82" rx="0" {...reg(fills, onRegion, 'tree-trunk-2')} />
+      <path d="M 148 338 L 220 338 L 184 282 Z" {...reg(fills, onRegion, 'tree-bot-2')} />
+      <path d="M 154 302 L 214 302 L 184 248 Z" {...reg(fills, onRegion, 'tree-mid-2')} />
+      <path d="M 160 266 L 208 266 L 184 212 Z" {...reg(fills, onRegion, 'tree-top-2')} />
+      <rect x="222" y="330" width="12" height="82" rx="0" {...reg(fills, onRegion, 'tree-trunk-3')} />
+      <path d="M 192 368 L 264 368 L 228 312 Z" {...reg(fills, onRegion, 'tree-bot-3')} />
+      <path d="M 198 332 L 258 332 L 228 278 Z" {...reg(fills, onRegion, 'tree-mid-3')} />
+      <path d="M 204 296 L 252 296 L 228 242 Z" {...reg(fills, onRegion, 'tree-top-3')} />
+      <rect x="314" y="330" width="12" height="82" rx="0" {...reg(fills, onRegion, 'tree-trunk-4')} />
+      <path d="M 284 336 L 356 336 L 320 280 Z" {...reg(fills, onRegion, 'tree-bot-4')} />
+      <path d="M 290 300 L 350 300 L 320 246 Z" {...reg(fills, onRegion, 'tree-mid-4')} />
+      <path d="M 296 264 L 344 264 L 320 210 Z" {...reg(fills, onRegion, 'tree-top-4')} />
+      <rect x="468" y="330" width="12" height="82" rx="0" {...reg(fills, onRegion, 'tree-trunk-5')} />
+      <path d="M 438 342 L 510 342 L 474 286 Z" {...reg(fills, onRegion, 'tree-bot-5')} />
+      <path d="M 444 306 L 504 306 L 474 252 Z" {...reg(fills, onRegion, 'tree-mid-5')} />
+      <path d="M 450 270 L 498 270 L 474 216 Z" {...reg(fills, onRegion, 'tree-top-5')} />
+      <rect x="550" y="330" width="12" height="82" rx="0" {...reg(fills, onRegion, 'tree-trunk-6')} />
+      <path d="M 520 362 L 592 362 L 556 306 Z" {...reg(fills, onRegion, 'tree-bot-6')} />
+      <path d="M 526 326 L 586 326 L 556 272 Z" {...reg(fills, onRegion, 'tree-mid-6')} />
+      <path d="M 532 290 L 580 290 L 556 236 Z" {...reg(fills, onRegion, 'tree-top-6')} />
+      <path d="M 20 408 Q 160 394 300 406 Q 440 396 580 408 L 580 580 L 20 580 Z" {...reg(fills, onRegion, 'ground')} />
+      <path d="M 60 470 Q 70 462 78 470 M 520 450 Q 530 442 538 450 M 500 556 Q 510 548 518 556 M 60 548 Q 70 540 78 548" fill="none" strokeWidth="1.8" style={{ pointerEvents: 'none' }} />
+      {/* a man with a bundle */}
+      <path d="M 146 392 L 66 330" fill="none" strokeWidth="5" style={{ pointerEvents: 'none' }} />
+      <path d="M 70 326 Q 40 330 42 358 Q 48 380 72 378 Q 94 374 92 350 Q 88 332 70 326 Z" {...reg(fills, onRegion, 'bindle')} />
+      <path d="M 58 332 Q 70 340 82 334" fill="none" strokeWidth="1.6" style={{ pointerEvents: 'none' }} />
+      <path d="M 104 508 L 128 508 L 128 526 L 96 526 Q 96 514 104 508 Z M 136 508 L 158 508 Q 166 514 166 526 L 136 526 Z" {...reg(fills, onRegion, 'fig2-boots')} />
+      <path d="M 102 436 L 160 436 L 160 512 L 135 512 L 131 460 L 128 512 L 102 512 Z" {...reg(fills, onRegion, 'fig2-pants')} />
+      <path d="M 121 342 L 141 342 L 143 362 L 119 362 Z" {...reg(fills, onRegion, 'fig2-neck')} />
+      <path d="M 98 372 Q 104 356 120 354 L 131 366 L 142 354 Q 160 356 164 372 L 166 444 L 96 444 Z" {...reg(fills, onRegion, 'fig2-coat')} />
+      <path d="M 131 366 L 131 444 M 112 384 L 112 420" fill="none" strokeWidth="1.8" style={{ pointerEvents: 'none' }} />
+      <path d="M 150 372 Q 168 376 168 396 Q 164 410 146 402 L 136 396 L 142 384 L 152 388 Z" {...reg(fills, onRegion, 'fig2-arm')} />
+      <ellipse cx="131" cy="324" rx="20" ry="24" {...reg(fills, onRegion, 'fig2-face')} />
+      <circle cx="124.2" cy="325" r="2.21" fill={STROKE} stroke="none" style={{ pointerEvents: 'none' }} />
+      <circle cx="137.8" cy="325" r="2.21" fill={STROKE} stroke="none" style={{ pointerEvents: 'none' }} />
+      <path d="M 119.95 318.35 Q 124.2 315.8 128.45 318.35 M 133.55 318.35 Q 137.8 315.8 142.05 318.35 M 131 326 L 128.45 331.95 L 132.7 332.8 M 125.05 337.9 Q 131 341.3 136.95 337.9" fill="none" strokeWidth="1.8" style={{ pointerEvents: 'none' }} />
+      <path d="M 113 308 L 116 282 Q 131 274 146 282 L 149 308 Z" {...reg(fills, onRegion, 'fig2-hat')} />
+      <path d="M 98 308 Q 131 298 164 308 Q 131 318 98 308 Z" {...reg(fills, onRegion, 'fig2-hat-brim')} />
+      {/* a mother and child */}
+      <path d="M 246 432 L 296 432 Q 306 480 312 524 L 230 524 Q 236 480 246 432 Z" {...reg(fills, onRegion, 'fig1-skirt')} />
+      <path d="M 262 444 L 256 516 M 280 444 L 284 516" fill="none" strokeWidth="1.6" style={{ pointerEvents: 'none' }} />
+      <path d="M 262 344 L 280 344 L 282 364 L 260 364 Z" {...reg(fills, onRegion, 'fig1-neck')} />
+      <path d="M 240 376 Q 246 358 262 356 L 271 368 L 280 356 Q 298 358 302 376 L 304 440 Q 271 448 238 440 Z" {...reg(fills, onRegion, 'fig1-coat')} />
+      <path d="M 271 368 L 271 442" fill="none" strokeWidth="1.8" style={{ pointerEvents: 'none' }} />
+      <ellipse cx="271" cy="328" rx="19" ry="23" {...reg(fills, onRegion, 'fig1-face')} />
+      <circle cx="264.44" cy="329" r="2.132" fill={STROKE} stroke="none" style={{ pointerEvents: 'none' }} />
+      <circle cx="277.56" cy="329" r="2.132" fill={STROKE} stroke="none" style={{ pointerEvents: 'none' }} />
+      <path d="M 260.34 322.62 Q 264.44 320.16 268.54 322.62 M 273.46 322.62 Q 277.56 320.16 281.66 322.62 M 271 330 L 268.54 335.74 L 272.64 336.56 M 265.26 341.48 Q 271 344.76 276.74 341.48" fill="none" strokeWidth="1.8" style={{ pointerEvents: 'none' }} />
+      <path d="M 250 330 Q 244 298 271 294 Q 298 298 292 330 Q 288 312 271 312 Q 254 312 250 330 Z" {...reg(fills, onRegion, 'fig1-scarf')} />
+      <path d="M 196 502 L 208 502 L 208 524 L 190 524 Z M 214 502 L 226 502 L 232 524 L 214 524 Z" {...reg(fills, onRegion, 'child-shoes')} />
+      <path d="M 200 450 Q 211 444 222 450 L 234 506 L 188 506 Z" {...reg(fills, onRegion, 'child-body')} />
+      <ellipse cx="211" cy="430" rx="16" ry="17" {...reg(fills, onRegion, 'child-face')} />
+      <circle cx="205.8" cy="430" r="1.6900000000000002" fill={STROKE} stroke="none" style={{ pointerEvents: 'none' }} />
+      <circle cx="216.2" cy="430" r="1.6900000000000002" fill={STROKE} stroke="none" style={{ pointerEvents: 'none' }} />
+      <path d="M 202.55 425.15 Q 205.8 423.2 209.05 425.15 M 212.95 425.15 Q 216.2 423.2 219.45 425.15 M 211 431 L 209.05 435.55 L 212.3 436.2 M 206.45 440.1 Q 211 442.7 215.55 440.1" fill="none" strokeWidth="1.8" style={{ pointerEvents: 'none' }} />
+      <path d="M 194 430 Q 192 408 211 407 Q 230 408 228 430 Q 222 418 211 418 Q 200 418 194 430 Z" {...reg(fills, onRegion, 'child-hair')} />
+      <path d="M 242 382 Q 224 408 224 446 L 216 460 L 224 468 L 236 452 Q 238 424 252 404 Z" {...reg(fills, onRegion, 'fig1-arm')} />
+      {/* Harriet Tubman leads the way */}
+      <path d="M 374 512 L 396 512 L 396 532 L 366 532 Q 366 520 374 512 Z" {...reg(fills, onRegion, 'tubman-boot-l')} />
+      <path d="M 404 512 L 426 512 Q 434 520 434 532 L 404 532 Z" {...reg(fills, onRegion, 'tubman-boot-r')} />
+      <path d="M 366 404 L 434 404 Q 446 460 456 522 Q 400 530 344 522 Q 354 460 366 404 Z" {...reg(fills, onRegion, 'tubman-skirt')} />
+      <path d="M 360 440 L 354 514 M 440 440 L 446 514" fill="none" strokeWidth="1.6" style={{ pointerEvents: 'none' }} />
+      <path d="M 380 410 L 420 410 L 430 500 Q 400 510 370 500 Z" {...reg(fills, onRegion, 'tubman-apron')} />
+      <path d="M 388 300 L 412 300 L 414 322 L 386 322 Z" {...reg(fills, onRegion, 'tubman-neck')} />
+      <path d="M 438 330 Q 478 322 508 266 L 528 280 Q 504 346 448 368 Z" {...reg(fills, onRegion, 'tubman-arm-r')} />
+      <path d="M 364 330 Q 330 346 322 398 L 342 404 Q 350 380 368 366 Z" {...reg(fills, onRegion, 'tubman-arm-l')} />
+      <path d="M 322 398 L 342 404 Q 342 424 328 424 Q 316 418 322 398 Z" {...reg(fills, onRegion, 'tubman-hand-l')} />
+      <path d="M 360 330 Q 370 316 388 314 L 400 328 L 412 314 Q 430 316 440 330 Q 450 372 446 412 Q 400 424 354 412 Q 350 372 360 330 Z" {...reg(fills, onRegion, 'tubman-coat')} />
+      <path d="M 400 328 L 400 416" fill="none" strokeWidth="2" style={{ pointerEvents: 'none' }} />
+      <circle cx="406" cy="350" r="2.5" fill={STROKE} stroke="none" style={{ pointerEvents: 'none' }} />
+      <circle cx="406" cy="374" r="2.5" fill={STROKE} stroke="none" style={{ pointerEvents: 'none' }} />
+      <circle cx="406" cy="398" r="2.5" fill={STROKE} stroke="none" style={{ pointerEvents: 'none' }} />
+      <ellipse cx="400" cy="278" rx="25" ry="30" {...reg(fills, onRegion, 'tubman-face')} />
+      <circle cx="391.6" cy="280" r="2.7300000000000004" fill={STROKE} stroke="none" style={{ pointerEvents: 'none' }} />
+      <circle cx="408.4" cy="280" r="2.7300000000000004" fill={STROKE} stroke="none" style={{ pointerEvents: 'none' }} />
+      <path d="M 386.35 271.55 Q 391.6 268.4 396.85 271.55 M 403.15 271.55 Q 408.4 268.4 413.65 271.55 M 400 281 L 396.85 288.35 L 402.1 289.4 M 392.65 295.7 Q 400 299.9 407.35 295.7" fill="none" strokeWidth="1.8" style={{ pointerEvents: 'none' }} />
+      <path d="M 376 254 Q 356 246 350 262 Q 354 278 374 270 Z" {...reg(fills, onRegion, 'tubman-knot')} />
+      <path d="M 373 280 Q 364 236 400 232 Q 436 236 427 280 Q 420 258 400 258 Q 380 258 373 280 Z" {...reg(fills, onRegion, 'tubman-headscarf')} />
+      <g style={alive ? { animation: 'glow-pulse 2s ease-in-out infinite', transformOrigin: '531px 334px' } : null}>
+      <path d="M 518 306 Q 518 282 531 282 Q 544 282 544 306" fill="none" strokeWidth="2.4" style={{ pointerEvents: 'none' }} />
+      <rect x="516" y="314" width="30" height="38" rx="0" {...reg(fills, onRegion, 'lantern')} />
+      <rect x="512" y="304" width="38" height="10" rx="2" {...reg(fills, onRegion, 'lantern-top')} />
+      <rect x="512" y="350" width="38" height="9" rx="2" {...reg(fills, onRegion, 'lantern-bot')} />
+      <path d="M 531 320 Q 541 334 531 347 Q 521 334 531 320 Z" {...reg(fills, onRegion, 'lantern-flame')} />
+      <path d="M 508 326 L 500 322 M 508 344 L 500 348 M 554 326 L 562 322 M 554 344 L 562 348" fill="none" strokeWidth="1.8" style={{ pointerEvents: 'none' }} />
       </g>
-
-      {/* path through woods */}
-
-      {/* ground */}
-      <path d="M 20 400 L 580 400 L 580 580 L 20 580 Z" {...reg(fills, onRegion, 'ground')} />
-
-      {/* ---- HARRIET TUBMAN — leading, with lantern raised ---- */}
-      <g style={alive ? { animation: 'gentle-bob 3.6s ease-in-out infinite' } : null} transform="translate(290, 530)">
-        {/* legs / long skirt */}
-        <path d="M -22 50 L 22 50 L 28 0 L -28 0 Z" {...reg(fills, onRegion, 'tubman-skirt')} />
-        {/* skirt vertical pleats */}
-        <line x1="-10" y1="6" x2="-12" y2="46" stroke={STROKE} strokeWidth="1.2" />
-        <line x1="0" y1="6" x2="0" y2="46" stroke={STROKE} strokeWidth="1.2" />
-        <line x1="10" y1="6" x2="12" y2="46" stroke={STROKE} strokeWidth="1.2" />
-        {/* boots */}
-        <rect x="-20" y="46" width="14" height="14" {...reg(fills, onRegion, 'tubman-boot-l')} />
-        <rect x="6" y="46" width="14" height="14" {...reg(fills, onRegion, 'tubman-boot-r')} />
-        {/* shawl / coat over shoulders */}
-        <path d="M -30 -60 Q -32 -20 -28 0 L 28 0 Q 32 -20 30 -60 Q 0 -56 -30 -60 Z" {...reg(fills, onRegion, 'tubman-coat')} />
-        {/* apron */}
-        <path d="M -16 0 L 16 0 L 18 -50 L -18 -50 Z" {...reg(fills, onRegion, 'tubman-apron')} />
-        {/* right arm — raised, holding lantern */}
-        <path d="M 30 -54 Q 56 -76 60 -100 L 46 -104 Q 38 -82 24 -64 Z" {...reg(fills, onRegion, 'tubman-arm-r')} />
-        {/* lantern */}
-        <g style={alive ? { animation: 'glow-pulse 2s ease-in-out infinite', transformOrigin: '60px -118px' } : null}>
-          <rect x="50" y="-130" width="20" height="22" {...reg(fills, onRegion, 'lantern')} />
-          <rect x="48" y="-132" width="24" height="4" {...reg(fills, onRegion, 'lantern-top')} />
-          <rect x="48" y="-110" width="24" height="4" {...reg(fills, onRegion, 'lantern-bot')} />
-          {/* handle */}
-          <path d="M 56 -136 Q 60 -144 64 -136" fill="none" stroke={STROKE} strokeWidth="1.8" />
-          {/* flame inside */}
-          <path d="M 56 -114 Q 56 -124 60 -126 Q 64 -124 64 -114 Z" {...reg(fills, onRegion, 'lantern-flame')} />
-          {/* light rays */}
-          {Array.from({length:6}).map((_,i)=>{
-            const a = i * Math.PI / 3 + Math.PI/6;
-            return <line key={`lr-${i}`} x1={60 + Math.cos(a)*16} y1={-120 + Math.sin(a)*16} x2={60 + Math.cos(a)*24} y2={-120 + Math.sin(a)*24} stroke={STROKE} strokeWidth="1.4" />;
-          })}
-        </g>
-        {/* left arm — extended, beckoning */}
-        <path d="M -30 -54 Q -46 -40 -50 -16 L -38 -10 Q -34 -32 -22 -42 Z" {...reg(fills, onRegion, 'tubman-arm-l')} />
-        {/* face */}
-        <ellipse cx="0" cy="-76" rx="14" ry="16" {...reg(fills, onRegion, 'tubman-face')} />
-        {/* headscarf / kerchief tied at top */}
-        <path d="M -16 -78 Q -16 -98 0 -100 Q 16 -98 16 -78 Q 12 -90 0 -90 Q -12 -90 -16 -78 Z" {...reg(fills, onRegion, 'tubman-headscarf')} />
-        {/* knot of headscarf */}
-        <path d="M -4 -98 L 4 -98 L 0 -106 Z" {...reg(fills, onRegion, 'tubman-knot')} />
-        {/* face features */}
-        <circle cx="-4" cy="-76" r="1.4" fill={STROKE} stroke="none" />
-        <circle cx="4" cy="-76" r="1.4" fill={STROKE} stroke="none" />
-        <path d="M -2 -70 Q 0 -68 2 -70" fill="none" stroke={STROKE} strokeWidth="1.2" />
-        <path d="M -4 -64 Q 0 -62 4 -64" fill="none" stroke={STROKE} strokeWidth="1.4" />
-      </g>
-
-      {/* ---- TWO FREEDOM SEEKERS following ---- */}
-      {/* figure 1 (woman + child) */}
-      <g transform="translate(200, 540)">
-        <path d="M -16 36 L 16 36 L 20 0 L -20 0 Z" {...reg(fills, onRegion, 'fig1-skirt')} />
-        <path d="M -22 -50 Q -22 -10 -20 0 L 20 0 Q 22 -10 22 -50 Q 0 -46 -22 -50 Z" {...reg(fills, onRegion, 'fig1-coat')} />
-        <ellipse cx="0" cy="-62" rx="10" ry="11" {...reg(fills, onRegion, 'fig1-face')} />
-        <path d="M -12 -64 Q -12 -78 0 -80 Q 12 -78 12 -64 Q 8 -72 0 -72 Q -8 -72 -12 -64 Z" {...reg(fills, onRegion, 'fig1-scarf')} />
-        <circle cx="-3" cy="-62" r="1" fill={STROKE} stroke="none" />
-        <circle cx="3" cy="-62" r="1" fill={STROKE} stroke="none" />
-        {/* small child clinging to her */}
-        <ellipse cx="-18" cy="-10" rx="6" ry="9" {...reg(fills, onRegion, 'child-body')} />
-        <circle cx="-18" cy="-22" r="5" {...reg(fills, onRegion, 'child-face')} />
-      </g>
-
-      {/* figure 2 (man with bundle) */}
-      <g transform="translate(120, 545)">
-        <path d="M -14 32 L 14 32 L 14 -8 L -14 -8 Z" {...reg(fills, onRegion, 'fig2-pants')} />
-        <path d="M -18 -46 Q -18 -16 -14 -8 L 14 -8 Q 18 -16 18 -46 Q 0 -42 -18 -46 Z" {...reg(fills, onRegion, 'fig2-coat')} />
-        {/* hat */}
-        <path d="M -12 -58 L 12 -58 L 10 -64 L -10 -64 Z" {...reg(fills, onRegion, 'fig2-hat')} />
-        <rect x="-14" y="-58" width="28" height="3" {...reg(fills, onRegion, 'fig2-hat-brim')} />
-        <ellipse cx="0" cy="-50" rx="9" ry="10" {...reg(fills, onRegion, 'fig2-face')} />
-        <circle cx="-3" cy="-50" r="1" fill={STROKE} stroke="none" />
-        <circle cx="3" cy="-50" r="1" fill={STROKE} stroke="none" />
-        {/* bindle/bundle on stick */}
-        <line x1="14" y1="-32" x2="32" y2="-50" stroke={STROKE} strokeWidth="2" />
-        <path d="M 28 -54 Q 24 -64 36 -68 Q 44 -64 40 -54 Q 38 -48 32 -50 Z" {...reg(fills, onRegion, 'bindle')} />
-        <line x1="30" y1="-54" x2="38" y2="-54" stroke={STROKE} strokeWidth="0.8" />
-      </g>
-
-      {/* banner */}
-      <rect x="160" y="20" width="280" height="34" rx="6" {...reg(fills, onRegion, 'banner')} />
-      <text x="300" y="43" textAnchor="middle" fontFamily="Fraunces, serif" fontSize="17" fontWeight="800" fill={STROKE} stroke="none" style={{ pointerEvents: 'none' }}>HARRIET TUBMAN · FOLLOW THE STAR</text>
+      <path d="M 508 266 Q 512 254 528 256 Q 542 262 540 278 Q 536 288 526 284 Z" {...reg(fills, onRegion, 'tubman-hand-r')} />
+      <rect x="190" y="540" width="220" height="32" rx="6" {...reg(fills, onRegion, 'banner')} />
+      <text x="300" y="562" textAnchor="middle" fontFamily="Fraunces, serif" fontSize="18" fontWeight="800" fill={STROKE} stroke="none" style={{ pointerEvents: 'none' }}>HARRIET TUBMAN</text>
     </svg>
   );
 }
@@ -642,7 +614,7 @@ const ROUND_15_PAGES = [
   {
     id: 'harriet-tubman',
     title: 'Harriet Tubman',
-    subtitle: 'Follow the Drinking Gourd',
+    subtitle: 'Following the North Star',
     collection: 'us',
     eraLabel: 'Underground Railroad',
     eraColor: '#1F4D3C',
@@ -652,7 +624,7 @@ const ROUND_15_PAGES = [
     readingLevel: { lexile: 880, gradeBand: '4–5', guidedReading: 'P', wordCount: 38, complexity: 'Challenging' },
     keyVocab: ['conductor', 'freedom', 'fugitive', 'abolition', 'Polaris'],
     standards: ['RI.4.4', 'RI.4.1', 'L.4.4', 'SL.4.2'],
-    regions: ['sky','moon','tree-trunk-0','tree-bot-0','tree-mid-0','tree-top-0','tree-trunk-1','tree-bot-1','tree-mid-1','tree-top-1','tree-trunk-2','tree-bot-2','tree-mid-2','tree-top-2','tree-trunk-3','tree-bot-3','tree-mid-3','tree-top-3','tree-trunk-4','tree-bot-4','tree-mid-4','tree-top-4','tree-trunk-5','tree-bot-5','tree-mid-5','tree-top-5','tree-trunk-6','tree-bot-6','tree-mid-6','tree-top-6','ground','tubman-skirt','tubman-boot-l','tubman-boot-r','tubman-coat','tubman-apron','tubman-arm-r','lantern','lantern-top','lantern-bot','lantern-flame','tubman-arm-l','tubman-face','tubman-headscarf','tubman-knot','fig1-skirt','fig1-coat','fig1-face','fig1-scarf','child-body','child-face','fig2-pants','fig2-coat','fig2-hat','fig2-hat-brim','fig2-face','bindle','banner'],
+    regions: ['sky','north-star','moon','tree-trunk-0','tree-bot-0','tree-mid-0','tree-top-0','tree-trunk-1','tree-bot-1','tree-mid-1','tree-top-1','tree-trunk-2','tree-bot-2','tree-mid-2','tree-top-2','tree-trunk-3','tree-bot-3','tree-mid-3','tree-top-3','tree-trunk-4','tree-bot-4','tree-mid-4','tree-top-4','tree-trunk-5','tree-bot-5','tree-mid-5','tree-top-5','tree-trunk-6','tree-bot-6','tree-mid-6','tree-top-6','ground','bindle','fig2-boots','fig2-pants','fig2-neck','fig2-coat','fig2-arm','fig2-face','fig2-hat','fig2-hat-brim','fig1-skirt','fig1-neck','fig1-coat','fig1-face','fig1-scarf','child-shoes','child-body','child-face','child-hair','fig1-arm','tubman-boot-l','tubman-boot-r','tubman-skirt','tubman-apron','tubman-neck','tubman-arm-r','tubman-arm-l','tubman-hand-l','tubman-coat','tubman-face','tubman-knot','tubman-headscarf','lantern','lantern-top','lantern-bot','lantern-flame','tubman-hand-r','banner'],
     quest: {
       heading: 'Follow the Star',
       author: 'Maryland → Pennsylvania · 1850s',
