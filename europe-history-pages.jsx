@@ -4,72 +4,71 @@
 // =================================================================
 
 // ----- 15. THE ROMAN COLOSSEUM — c. 80 AD -----
+// Seen from a little above, whole, as it looked when new. Every point on the
+// round wall comes from at(): `t` runs 0 (left edge) to 1 (right edge), `y` is
+// the height at the edges, and the front bulges down toward the viewer.
 function ColosseumSVG({ fills, onRegion, alive }) {
+  const CX = 300, RX = 236, RY = 62, TOP = 200;
+  const at = (t, y) => [CX - RX * Math.cos(t * Math.PI), y + RY * Math.sin(t * Math.PI)];
+  const line = (pts) => pts.map(([x, y], i) => `${i ? 'L' : 'M'} ${x.toFixed(1)} ${y.toFixed(1)}`).join(' ');
+  const span = (n, f) => Array.from({ length: n + 1 }, (_, i) => f(i / n));
+  const band = (y0, y1) => line([...span(40, k => at(k, y0)), ...span(40, k => at(1 - k, y1))]) + ' Z';
+  // Seven bays, evenly spaced around the wall, so the outer ones look narrower
+  const BAYS = [0, 1, 2, 3, 4, 5, 6], edge = (i) => 0.1 + i * (0.8 / 7);
+  const arch = (i, floor, spring, rise) => {
+    const a = edge(i) + 0.02, b = edge(i + 1) - 0.02, mid = (a + b) / 2, half = (b - a) / 2;
+    return line([at(a, floor), ...span(14, k => at(mid - half * Math.cos(k * Math.PI), spring - rise * Math.sin(k * Math.PI))), at(b, floor)]) + ' Z';
+  };
+  const windowPath = (i) => {
+    const mid = (edge(i) + edge(i + 1)) / 2;
+    return line([at(mid - 0.02, TOP + 14), at(mid + 0.02, TOP + 14), at(mid + 0.02, TOP + 34), at(mid - 0.02, TOP + 34)]) + ' Z';
+  };
+  const TIERS = [['tier-3', 'arch3', TOP + 48], ['tier-2', 'arch2', TOP + 104], ['tier-1', 'arch1', TOP + 160]];
   return (
     <svg viewBox="0 0 600 600" width="100%" height="100%" stroke={STROKE} strokeWidth={STROKE_W} strokeLinejoin="round" strokeLinecap="round">
       <rect x="20" y="20" width="560" height="560" rx="28" {...reg(fills, onRegion, 'sky')} />
-      <g style={alive ? { animation: 'sun-pulse 2.4s ease-in-out infinite', transformOrigin: '500px 120px' } : null}>
-        <circle cx="500" cy="120" r="40" {...reg(fills, onRegion, 'sun')} />
+      <g style={alive ? { animation: 'sun-pulse 2.4s ease-in-out infinite', transformOrigin: '500px 84px' } : null}>
+        <circle cx="500" cy="84" r="36" {...reg(fills, onRegion, 'sun')} />
       </g>
-      <path d="M 90 100 Q 90 80 112 80 Q 118 66 138 66 Q 158 66 162 80 Q 182 80 182 100 Z" {...reg(fills, onRegion, 'cloud')} />
-      {/* ground / arena floor */}
-      <path d="M 20 500 Q 200 488 380 500 Q 480 490 580 500 L 580 580 L 20 580 Z" {...reg(fills, onRegion, 'ground')} />
-      {/* ---- Colosseum facade, 4 tiers ---- */}
-      {/* tier 4 attic */}
-      <rect x="90" y="240" width="420" height="60" {...reg(fills, onRegion, 'tier-4-attic')} />
-      {/* tier 3 */}
-      <rect x="90" y="300" width="420" height="60" {...reg(fills, onRegion, 'tier-3')} />
-      {/* tier 2 */}
-      <rect x="90" y="360" width="420" height="60" {...reg(fills, onRegion, 'tier-2')} />
-      {/* tier 1 (bottom) */}
-      <rect x="90" y="420" width="420" height="60" {...reg(fills, onRegion, 'tier-1')} />
-      {/* partial ruined right edge — diagonal step */}
-      <polygon points="510,240 530,280 530,320 510,360 510,240" {...reg(fills, onRegion, 'ruin-step')} />
-      {/* tier 1 arches */}
-      {[0,1,2,3,4,5].map(i => {
-        const x = 110 + i * 70;
-        return (
-          <path key={`a1-${i}`}
-            d={`M ${x} 478 L ${x} 446 Q ${x+25} 426 ${x+50} 446 L ${x+50} 478 Z`}
-            {...reg(fills, onRegion, `arch1-${i}`)} />
-        );
+      <path d="M 90 96 Q 90 76 112 76 Q 118 62 138 62 Q 158 62 162 76 Q 182 76 182 96 Z" {...reg(fills, onRegion, 'cloud')} />
+      <path d="M 20 404 Q 300 388 580 404 L 580 552 Q 580 580 552 580 L 48 580 Q 20 580 20 552 Z" {...reg(fills, onRegion, 'ground')} />
+
+      {/* ---- Outer wall: three rows of arches, then the attic with windows ---- */}
+      {TIERS.map(([tier, name, y]) => (
+        <g key={tier}>
+          <path d={band(y, y + 56)} {...reg(fills, onRegion, tier)} />
+          {BAYS.map(i => <path key={i} d={arch(i, y + 54, y + 26, 16)} {...reg(fills, onRegion, `${name}-${i}`)} />)}
+        </g>
+      ))}
+      <path d={band(TOP, TOP + 48)} {...reg(fills, onRegion, 'tier-4-attic')} />
+      {BAYS.map(i => <path key={i} d={windowPath(i)} {...reg(fills, onRegion, `window-${i}`)} />)}
+      {/* half-columns between the bays — non-colorable */}
+      {[...BAYS, 7].map(i => <path key={i} d={line([at(edge(i), TOP), at(edge(i), TOP + 216)])} fill="none" strokeWidth="1.6" style={{ pointerEvents: 'none' }} />)}
+
+      {/* ---- Inside: rim, two rings of seats, and the sandy arena floor ---- */}
+      <ellipse cx={CX} cy={TOP} rx={RX} ry={RY} {...reg(fills, onRegion, 'rim')} />
+      <ellipse cx={CX} cy={TOP + 1} rx="212" ry="50" {...reg(fills, onRegion, 'seats-upper')} />
+      <ellipse cx={CX} cy={TOP + 6} rx="158" ry="33" {...reg(fills, onRegion, 'seats-lower')} />
+      {/* stairs between the seats — non-colorable */}
+      {Array.from({ length: 16 }, (_, i) => {
+        const a = (i + 0.5) * Math.PI / 8, c = Math.cos(a), s = Math.sin(a);
+        return <line key={i} x1={CX + 212 * c} y1={TOP + 1 + 50 * s} x2={CX + 100 * c} y2={TOP + 10 + 18 * s} strokeWidth="1.4" style={{ pointerEvents: 'none' }} />;
       })}
-      {/* tier 2 arches */}
-      {[0,1,2,3,4,5].map(i => {
-        const x = 110 + i * 70;
-        return (
-          <path key={`a2-${i}`}
-            d={`M ${x} 418 L ${x} 388 Q ${x+25} 368 ${x+50} 388 L ${x+50} 418 Z`}
-            {...reg(fills, onRegion, `arch2-${i}`)} />
-        );
-      })}
-      {/* tier 3 arches */}
-      {[0,1,2,3,4,5].map(i => {
-        const x = 110 + i * 70;
-        return (
-          <path key={`a3-${i}`}
-            d={`M ${x} 358 L ${x} 328 Q ${x+25} 308 ${x+50} 328 L ${x+50} 358 Z`}
-            {...reg(fills, onRegion, `arch3-${i}`)} />
-        );
-      })}
-      {/* attic windows — rectangles */}
-      {[0,1,2,3,4,5].map(i => {
-        const x = 122 + i * 70;
-        return <rect key={`w-${i}`} x={x} y={258} width="22" height="28" {...reg(fills, onRegion, `window-${i}`)} />;
-      })}
-      {/* column lines between arches — non-colorable */}
-      {[0,1,2,3,4,5,6].map(i => {
-        const x = 110 + i * 70;
-        return <line key={`c-${i}`} x1={x} y1="240" x2={x} y2="478" stroke={STROKE} strokeWidth="1.6" />;
-      })}
-      {/* Roman standard with banner */}
-      <line x1="560" y1="540" x2="560" y2="380" stroke={STROKE} strokeWidth="3" />
-      <g style={alive ? { animation: 'wave-flag 3s ease-in-out infinite', transformOrigin: '560px 400px' } : null}>
-        <path d="M 560 380 L 596 388 L 588 400 L 596 412 L 588 424 L 596 436 L 560 432 Z" {...reg(fills, onRegion, 'standard-banner')} />
-        <text x="578" y="412" textAnchor="middle" fontFamily="Fraunces, serif" fontSize="9" fontWeight="900" fill={STROKE} stroke="none" style={{ pointerEvents: 'none' }}>SPQR</text>
+      <ellipse cx={CX} cy={TOP + 10} rx="100" ry="18" {...reg(fills, onRegion, 'arena')} />
+
+      {/* ---- Umbrella pine, the tree Rome is known for ---- */}
+      <path d="M 68 560 L 72 476 L 56 456 L 64 452 L 77 466 L 90 450 L 98 454 L 84 476 L 88 560 Z" {...reg(fills, onRegion, 'pine-trunk')} />
+      <path d="M 30 456 Q 24 436 44 430 Q 50 410 76 412 Q 104 406 112 428 Q 134 434 126 456 Q 78 466 30 456 Z" {...reg(fills, onRegion, 'pine')} />
+
+      {/* ---- Roman standard: a cloth hanging from a crossbar ---- */}
+      <line x1="516" y1="562" x2="516" y2="424" strokeWidth="5" />
+      <g style={alive ? { animation: 'wave-flag 3s ease-in-out infinite', transformOrigin: '516px 440px' } : null}>
+        <line x1="472" y1="440" x2="560" y2="440" strokeWidth="5" />
+        <path d="M 480 440 L 552 440 L 552 498 L 540 508 L 528 498 L 516 508 L 504 498 L 492 508 L 480 498 Z" {...reg(fills, onRegion, 'standard-banner')} />
+        <text x="516" y="477" textAnchor="middle" fontFamily="Fraunces, serif" fontSize="20" fontWeight="900" fill={STROKE} stroke="none" style={{ pointerEvents: 'none' }}>SPQR</text>
       </g>
-      {/* eagle finial on top of pole */}
-      <path d="M 560 380 L 556 370 L 564 370 Z" fill={STROKE} stroke="none" />
+      <circle cx="516" cy="418" r="9" {...reg(fills, onRegion, 'standard-top')} />
+
       {/* banner */}
       <rect x="180" y="528" width="240" height="38" rx="6" {...reg(fills, onRegion, 'banner')} />
       <text x="300" y="554" textAnchor="middle" fontFamily="Fraunces, serif" fontSize="20" fontWeight="800" fill={STROKE} stroke="none" style={{ pointerEvents: 'none' }}>ROMA · 80 AD</text>
@@ -245,67 +244,89 @@ function ShakespeareSVG({ fills, onRegion, alive }) {
 }
 
 // ----- 18. EIFFEL TOWER — Paris, 1889 -----
+// The tower's real proportions, slightly widened so there is room to color.
+// half(y) is the distance from the middle to the outer edge at height y;
+// inner(y) is the distance to the inside edge of the legs.
 function EiffelSVG({ fills, onRegion, alive }) {
+  const HEIGHTS = [[118, 9], [325, 29], [404, 55], [482, 104]];
+  const half = (y) => {
+    const i = Math.min(2, Math.max(0, HEIGHTS.findIndex(([h]) => y <= h) - 1));
+    const [y0, w0] = HEIGHTS[i], [y1, w1] = HEIGHTS[i + 1];
+    return w0 * Math.pow(w1 / w0, (y - y0) / (y1 - y0));
+  };
+  const inner = (y) => half(y) * (0.26 + 0.3 * (y - 325) / 157);
+  const steps = (a, b) => Array.from({ length: 9 }, (_, i) => a + (b - a) * i / 8);
+  const shape = (pts) => pts.map(([x, y], i) => `${i ? 'L' : 'M'} ${x.toFixed(1)} ${y.toFixed(1)}`).join(' ') + ' Z';
+  const leg = (side, y0, y1) => shape([...steps(y0, y1).map(y => [300 + side * half(y), y]), ...steps(y1, y0).map(y => [300 + side * inner(y), y])]);
+  const legs = (y0, y1) => leg(-1, y0, y1) + ' ' + leg(1, y0, y1);
+  // Crossed iron bars between two edges, over the given heights
+  const lattice = (ys, l, r) => ys.slice(1).map((y1, i) => {
+    const y0 = ys[i];
+    return `M ${l(y0)} ${y0} L ${r(y1)} ${y1} M ${r(y0)} ${y0} L ${l(y1)} ${y1} M ${l(y1)} ${y1} L ${r(y1)} ${y1}`;
+  }).join(' ');
+  const L = (y) => 300 - half(y), LI = (y) => 300 - inner(y), RI = (y) => 300 + inner(y), R = (y) => 300 + half(y);
+  const iron = [
+    lattice([136, 156, 178, 202, 228, 256, 286, 316], L, R),
+    lattice([340, 366, 392], L, LI), lattice([340, 366, 392], RI, R),
+    lattice([418, 446, 478], L, LI), lattice([418, 446, 478], RI, R),
+  ].join(' ');
+  const windows = [[50, 396], [78, 396], [50, 436], [78, 436], [128, 416], [154, 416], [128, 446], [154, 446],
+    [438, 406], [466, 406], [438, 442], [466, 442], [514, 424], [542, 424], [514, 452], [542, 452]];
   return (
     <svg viewBox="0 0 600 600" width="100%" height="100%" stroke={STROKE} strokeWidth={STROKE_W} strokeLinejoin="round" strokeLinecap="round">
       <rect x="20" y="20" width="560" height="560" rx="28" {...reg(fills, onRegion, 'sky')} />
-      <g style={alive ? { animation: 'sun-pulse 2.4s ease-in-out infinite', transformOrigin: '100px 120px' } : null}>
-        <circle cx="100" cy="120" r="34" {...reg(fills, onRegion, 'sun')} />
+      <g style={alive ? { animation: 'sun-pulse 2.4s ease-in-out infinite', transformOrigin: '110px 110px' } : null}>
+        <circle cx="110" cy="110" r="38" {...reg(fills, onRegion, 'sun')} />
       </g>
-      <path d="M 380 80 Q 380 60 402 60 Q 408 46 428 46 Q 448 46 452 60 Q 472 60 472 80 Z" {...reg(fills, onRegion, 'cloud')} />
-      {/* Hausmann buildings flanking */}
-      <rect x="40" y="380" width="100" height="90" {...reg(fills, onRegion, 'building-l-1')} />
-      <polygon points="40,380 140,380 130,348 50,348" {...reg(fills, onRegion, 'roof-l-1')} />
-      <rect x="140" y="400" width="80" height="70" {...reg(fills, onRegion, 'building-l-2')} />
-      <polygon points="140,400 220,400 210,370 150,370" {...reg(fills, onRegion, 'roof-l-2')} />
-      <rect x="450" y="390" width="90" height="80" {...reg(fills, onRegion, 'building-r-1')} />
-      <polygon points="450,390 540,390 530,358 460,358" {...reg(fills, onRegion, 'roof-r-1')} />
-      <rect x="540" y="410" width="40" height="60" {...reg(fills, onRegion, 'building-r-2')} />
-      {/* Hausmann windows — non-colorable */}
-      {[60,90,158,178,468,498].map((x,i) => (
-        <rect key={`hw-${i}`} x={x} y={400} width="14" height="22" fill="none" stroke={STROKE} strokeWidth="1.4" />
-      ))}
-      {/* French flag on left building */}
-      <line x1="90" y1="348" x2="90" y2="312" stroke={STROKE} strokeWidth="2" />
-      <g style={alive ? { animation: 'wave-flag 2.6s ease-in-out infinite', transformOrigin: '90px 324px' } : null}>
-        <rect x="90" y="312" width="14" height="24" {...reg(fills, onRegion, 'flag-blue')} />
-        <rect x="104" y="312" width="14" height="24" {...reg(fills, onRegion, 'flag-white')} />
-        <rect x="118" y="312" width="14" height="24" {...reg(fills, onRegion, 'flag-red')} />
+      <path d="M 410 120 Q 410 98 434 98 Q 441 82 463 82 Q 485 82 490 98 Q 512 98 512 120 Z" {...reg(fills, onRegion, 'cloud')} />
+
+      {/* ---- Paris houses, with their tall sloping roofs ---- */}
+      <rect x="36" y="380" width="74" height="102" {...reg(fills, onRegion, 'building-l-1')} />
+      <path d="M 32 380 L 42 340 L 104 340 L 114 380 Z" {...reg(fills, onRegion, 'roof-l-1')} />
+      <rect x="114" y="402" width="66" height="80" {...reg(fills, onRegion, 'building-l-2')} />
+      <path d="M 110 402 L 120 368 L 174 368 L 184 402 Z" {...reg(fills, onRegion, 'roof-l-2')} />
+      <rect x="424" y="390" width="74" height="92" {...reg(fills, onRegion, 'building-r-1')} />
+      <path d="M 420 390 L 430 352 L 492 352 L 502 390 Z" {...reg(fills, onRegion, 'roof-r-1')} />
+      <rect x="502" y="410" width="66" height="72" {...reg(fills, onRegion, 'building-r-2')} />
+      <path d="M 498 410 L 508 378 L 562 378 L 572 410 Z" {...reg(fills, onRegion, 'roof-r-2')} />
+      {/* windows — non-colorable */}
+      {windows.map(([x, y]) => <rect key={`${x}-${y}`} x={x} y={y} width="14" height="20" fill="none" strokeWidth="1.6" style={{ pointerEvents: 'none' }} />)}
+
+      {/* French flag */}
+      <line x1="60" y1="340" x2="60" y2="276" strokeWidth="3" />
+      <g style={alive ? { animation: 'wave-flag 2.6s ease-in-out infinite', transformOrigin: '60px 296px' } : null}>
+        <rect x="60" y="278" width="20" height="38" {...reg(fills, onRegion, 'flag-blue')} />
+        <rect x="80" y="278" width="20" height="38" {...reg(fills, onRegion, 'flag-white')} />
+        <rect x="100" y="278" width="20" height="38" {...reg(fills, onRegion, 'flag-red')} />
       </g>
-      {/* Seine river */}
-      <path d="M 20 470 Q 200 460 380 470 Q 480 462 580 470 L 580 512 L 20 512 Z" {...reg(fills, onRegion, 'seine')} />
-      {/* embankment */}
-      <path d="M 20 512 L 580 512 L 580 580 L 20 580 Z" {...reg(fills, onRegion, 'embankment')} />
-      {/* Seine ripples — non-colorable */}
-      <path d="M 80 488 Q 110 482 140 488" fill="none" stroke={STROKE} strokeWidth="1.4" />
-      <path d="M 460 490 Q 490 484 520 490" fill="none" stroke={STROKE} strokeWidth="1.4" />
-      {/* ---- Eiffel Tower ---- */}
-      {/* base — flared 4-leg silhouette */}
-      <path d="M 220 470 L 280 380 L 320 380 L 380 470 L 358 470 L 320 400 L 280 400 L 242 470 Z" {...reg(fills, onRegion, 'tower-base')} />
-      {/* level 1 platform */}
-      <rect x="240" y="370" width="120" height="20" {...reg(fills, onRegion, 'platform-1')} />
-      {/* mid-section */}
-      <path d="M 270 370 L 285 270 L 315 270 L 330 370 Z" {...reg(fills, onRegion, 'tower-mid')} />
-      {/* level 2 platform */}
-      <rect x="278" y="260" width="44" height="14" {...reg(fills, onRegion, 'platform-2')} />
-      {/* top section */}
-      <path d="M 288 260 L 294 178 L 306 178 L 312 260 Z" {...reg(fills, onRegion, 'tower-top')} />
-      {/* peak / antenna */}
-      <path d="M 296 178 L 304 178 L 300 128 Z" {...reg(fills, onRegion, 'tower-peak')} />
-      <line x1="300" y1="128" x2="300" y2="98" stroke={STROKE} strokeWidth="2" />
-      <circle cx="300" cy="98" r="3" fill={STROKE} stroke="none" />
-      {/* lattice diagonals — non-colorable */}
-      <line x1="240" y1="470" x2="320" y2="380" stroke={STROKE} strokeWidth="1" />
-      <line x1="358" y1="470" x2="280" y2="380" stroke={STROKE} strokeWidth="1" />
-      <line x1="260" y1="430" x2="340" y2="430" stroke={STROKE} strokeWidth="1" />
-      <line x1="270" y1="410" x2="330" y2="410" stroke={STROKE} strokeWidth="1" />
-      <line x1="278" y1="340" x2="322" y2="340" stroke={STROKE} strokeWidth="1" />
-      <line x1="284" y1="310" x2="316" y2="310" stroke={STROKE} strokeWidth="1" />
-      <line x1="289" y1="240" x2="311" y2="240" stroke={STROKE} strokeWidth="1" />
-      <line x1="292" y1="210" x2="308" y2="210" stroke={STROKE} strokeWidth="1" />
+
+      {/* The tower stands in a park beside the river Seine */}
+      <path d="M 20 482 L 580 482 L 580 518 L 20 518 Z" {...reg(fills, onRegion, 'embankment')} />
+      <path d="M 20 518 L 580 518 L 580 552 Q 580 580 552 580 L 48 580 Q 20 580 20 552 Z" {...reg(fills, onRegion, 'seine')} />
+      <path d="M 456 538 Q 468 532 480 538 T 504 538 M 500 560 Q 512 554 524 560 T 548 560" fill="none" strokeWidth="1.6" style={{ pointerEvents: 'none' }} />
+
+      {/* river boat */}
+      <g style={alive ? { animation: 'gentle-bob 2.6s ease-in-out infinite' } : null}>
+        <rect x="64" y="526" width="62" height="18" rx="3" {...reg(fills, onRegion, 'boat-cabin')} />
+        <path d="M 40 544 L 152 544 Q 146 564 132 564 L 58 564 Q 46 562 40 544 Z" {...reg(fills, onRegion, 'boat-hull')} />
+      </g>
+
+      {/* ---- Eiffel Tower, bottom to top ---- */}
+      <path d={legs(404, 482)} {...reg(fills, onRegion, 'tower-base')} />
+      <path d="M 238 482 A 62 66 0 0 1 362 482 L 348 482 A 48 52 0 0 0 252 482 Z" {...reg(fills, onRegion, 'tower-arch')} />
+      <path d={legs(325, 398)} {...reg(fills, onRegion, 'tower-mid')} />
+      <path d={shape([...steps(126, 325).map(y => [L(y), y]), ...steps(325, 126).map(y => [R(y), y])])} {...reg(fills, onRegion, 'tower-top')} />
+      <path d={iron} fill="none" strokeWidth="1.3" style={{ pointerEvents: 'none' }} />
+      <path d="M 188 482 L 256 482 L 256 496 L 184 496 Z M 344 482 L 412 482 L 416 496 L 344 496 Z" {...reg(fills, onRegion, 'tower-feet')} />
+      <rect x="238" y="396" width="124" height="20" rx="2" {...reg(fills, onRegion, 'platform-1')} />
+      <rect x="264" y="322" width="72" height="16" rx="2" {...reg(fills, onRegion, 'platform-2')} />
+      <rect x="284" y="116" width="32" height="14" rx="2" {...reg(fills, onRegion, 'platform-3')} />
+      <path d="M 290 116 L 290 104 Q 290 92 300 90 Q 310 92 310 104 L 310 116 Z" {...reg(fills, onRegion, 'tower-peak')} />
+      <line x1="300" y1="90" x2="300" y2="56" strokeWidth="3" />
+
       {/* banner */}
-      <rect x="170" y="528" width="260" height="38" rx="6" {...reg(fills, onRegion, 'banner')} />
-      <text x="300" y="554" textAnchor="middle" fontFamily="Fraunces, serif" fontSize="20" fontWeight="800" fill={STROKE} stroke="none" style={{ pointerEvents: 'none' }}>PARIS · 1889</text>
+      <rect x="170" y="530" width="260" height="38" rx="6" {...reg(fills, onRegion, 'banner')} />
+      <text x="300" y="556" textAnchor="middle" fontFamily="Fraunces, serif" fontSize="20" fontWeight="800" fill={STROKE} stroke="none" style={{ pointerEvents: 'none' }}>PARIS · 1889</text>
     </svg>
   );
 }
@@ -322,7 +343,7 @@ const EUROPE_HISTORY_PAGES = [
     bgPreview: '#F0DEC5',
     fact: "The Colosseum held 50,000 spectators — almost as many as a modern football stadium. It has stood for nearly 2,000 years.",
     Component: ColosseumSVG,
-    regions: ['sky','sun','cloud','ground','tier-4-attic','tier-3','tier-2','tier-1','ruin-step','arch1-0','arch1-1','arch1-2','arch1-3','arch1-4','arch1-5','arch2-0','arch2-1','arch2-2','arch2-3','arch2-4','arch2-5','arch3-0','arch3-1','arch3-2','arch3-3','arch3-4','arch3-5','window-0','window-1','window-2','window-3','window-4','window-5','standard-banner','banner'],
+    regions: ['sky','sun','cloud','ground','tier-4-attic','tier-3','tier-2','tier-1','arch1-0','arch1-1','arch1-2','arch1-3','arch1-4','arch1-5','arch1-6','arch2-0','arch2-1','arch2-2','arch2-3','arch2-4','arch2-5','arch2-6','arch3-0','arch3-1','arch3-2','arch3-3','arch3-4','arch3-5','arch3-6','window-0','window-1','window-2','window-3','window-4','window-5','window-6','rim','seats-upper','seats-lower','arena','pine','pine-trunk','standard-banner','standard-top','banner'],
     readingLevel: { lexile: 720, gradeBand: '3–4', guidedReading: 'N', wordCount: 22, complexity: 'Moderate' },
     keyVocab: ['amphitheater', 'arches', 'marble', 'gladiator'],
     standards: ['RI.3.7', 'RI.3.1', 'L.3.4', 'SL.3.2'],
@@ -424,7 +445,7 @@ const EUROPE_HISTORY_PAGES = [
     bgPreview: '#F5D5DC',
     fact: "Built for the 1889 World\u2019s Fair, the Eiffel Tower used 18,000 iron pieces and 2.5 million rivets. For 41 years, it was the tallest structure on Earth.",
     Component: EiffelSVG,
-    regions: ['sky','sun','cloud','building-l-1','roof-l-1','building-l-2','roof-l-2','building-r-1','roof-r-1','building-r-2','flag-blue','flag-white','flag-red','seine','embankment','tower-base','platform-1','tower-mid','platform-2','tower-top','tower-peak','banner'],
+    regions: ['sky','sun','cloud','building-l-1','roof-l-1','building-l-2','roof-l-2','building-r-1','roof-r-1','building-r-2','roof-r-2','flag-blue','flag-white','flag-red','embankment','seine','boat-cabin','boat-hull','tower-base','tower-arch','tower-feet','platform-1','tower-mid','platform-2','tower-top','platform-3','tower-peak','banner'],
     readingLevel: { lexile: 780, gradeBand: '3–4', guidedReading: 'N', wordCount: 22, complexity: 'Moderate' },
     keyVocab: ['liberty', 'iron', 'engineer', 'tricolor'],
     standards: ['RI.4.4', 'RI.3.7', 'SL.4.2', 'L.4.4'],

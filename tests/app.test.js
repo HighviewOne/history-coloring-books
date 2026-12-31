@@ -163,6 +163,32 @@ test('every region can be tapped: none is hidden behind other shapes', async () 
   await ctx.close();
 });
 
+test('celebration: moving parts stay in place on every page', async () => {
+  for (const html of ['History Coloring Books.html', 'History Coloring Books Mobile.html']) {
+    const { ctx, page, errors } = await openApp(html);
+    const moved = await page.evaluate(async () => {
+      const out = [];
+      const host = document.body.appendChild(document.createElement('div'));
+      host.style.cssText = 'position:fixed;top:0;left:0;width:600px;height:600px;z-index:9999';
+      for (const pg of PAGES_DATA) {
+        const where = async (alive) => {
+          const rootEl = ReactDOM.createRoot(host);
+          await new Promise(r => { rootEl.render(React.createElement(pg.Component, { fills: {}, onRegion: null, alive })); setTimeout(r, 20); });
+          const at = Object.fromEntries([...host.querySelectorAll('[data-region]')].map(e => { const b = e.getBoundingClientRect(); return [e.dataset.region, [b.x + b.width / 2, b.y + b.height / 2]]; }));
+          rootEl.unmount();
+          return at;
+        };
+        const still = await where(false), alive = await where(true);
+        Object.keys(still).filter(id => Math.hypot(still[id][0] - alive[id][0], still[id][1] - alive[id][1]) > 40).forEach(id => out.push(`${pg.id}: ${id}`));
+      }
+      return out;
+    });
+    assert.deepEqual(moved, [], html);
+    assert.deepEqual(errors, []);
+    await ctx.close();
+  }
+});
+
 const VARIANTS = [
   { html: 'History Coloring Books.html', mobile: false, style: 'tap-choice' },
   { html: 'History Coloring Books.html', mobile: false, style: 'drag-drop' },
