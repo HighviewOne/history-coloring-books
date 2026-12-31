@@ -37,6 +37,8 @@ CI must be green.
   with `countColored` (hand fills + `brushed`; Random's fills sit in `dice` until colored over). From 50% the child can
   press "I'm done".
 - A region fully hidden behind later shapes can't be tapped, so its page never reaches 100% (a test checks this).
+- In artwork, never animate `transform` on a `<g>` that has a `transform="…"` attribute: CSS replaces it and the figure
+  jumps to the corner. `gentle-bob` uses `translate` for this reason (a test checks every page).
 - Printing: `PrintReport` is a portal on `<body>`, and print CSS hides `#root`. It must fit one page with all 62
   pages finished (a test prints it). The app saves on leaving, so seed test progress from `index.html`, not the app.
 - Word Quest scores use `quest.first` (first answer per blank); `correct`/`wrong` count every tap, replays included.

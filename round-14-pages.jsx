@@ -434,108 +434,62 @@ function SteamLocomotiveSVG({ fills, onRegion, alive }) {
 
 // ----- 58. ULURU — Aboriginal Australia -----
 function UluruSVG({ fills, onRegion, alive }) {
+  // The Southern Cross
+  const stars = [[112, 78, 13], [118, 170, 14], [76, 126, 13], [154, 112, 12], [140, 142, 8]];
+  const spinifex = (x, y, s) => `M ${x - 34 * s} ${y} L ${x - 40 * s} ${y - 22 * s} L ${x - 26 * s} ${y - 14 * s} L ${x - 24 * s} ${y - 36 * s} L ${x - 11 * s} ${y - 22 * s} L ${x} ${y - 44 * s} L ${x + 11 * s} ${y - 22 * s} L ${x + 24 * s} ${y - 36 * s} L ${x + 26 * s} ${y - 14 * s} L ${x + 40 * s} ${y - 22 * s} L ${x + 34 * s} ${y} Q ${x} ${y + 8 * s} ${x - 34 * s} ${y} Z`;
   return (
     <svg viewBox="0 0 600 600" width="100%" height="100%" stroke={STROKE} strokeWidth={STROKE_W} strokeLinejoin="round" strokeLinecap="round">
-      {/* sunset sky — large color block */}
+      {/* sunset sky */}
       <rect x="20" y="20" width="560" height="560" rx="28" {...reg(fills, onRegion, 'sky')} />
-
-      {/* sun setting */}
-      <g style={alive ? { animation: 'sun-pulse 2.8s ease-in-out infinite', transformOrigin: '460px 220px' } : null}>
-        <circle cx="460" cy="220" r="44" {...reg(fills, onRegion, 'sun')} />
+      <g style={alive ? { animation: 'sun-pulse 2.8s ease-in-out infinite', transformOrigin: '450px 178px' } : null}>
+        <circle cx="450" cy="178" r="50" {...reg(fills, onRegion, 'sun')} />
       </g>
+      {stars.map(([cx, cy, size], i) => <StarShape key={i} cx={cx} cy={cy} size={size} id={`star-${i + 1}`} fills={fills} onRegion={onRegion} />)}
 
-      {/* stars / Southern Cross */}
-      <g style={alive ? { animation: 'twinkle 2.2s ease-in-out infinite' } : null}>
-        <circle cx="120" cy="80" r="2.4" fill={STROKE} stroke="none" />
-        <circle cx="150" cy="120" r="2" fill={STROKE} stroke="none" />
-        <circle cx="100" cy="140" r="2.4" fill={STROKE} stroke="none" />
-        <circle cx="140" cy="170" r="2" fill={STROKE} stroke="none" />
-        <circle cx="120" cy="110" r="1.6" fill={STROKE} stroke="none" />
+      {/* ---- ULURU: long and flat-topped, with steep sides cut by deep grooves ---- */}
+      <path d="M 44 366 C 52 330 60 300 84 274 C 102 252 128 244 160 236 C 210 222 262 214 318 214 C 380 214 432 222 470 238 C 506 254 524 284 536 316 C 544 338 550 350 556 366 Z" {...reg(fills, onRegion, 'uluru')} />
+      {/* shadowed grooves */}
+      <path d="M 150 239 C 162 262 160 300 148 344 C 172 318 184 276 178 232 Z" {...reg(fills, onRegion, 'groove-1')} />
+      <path d="M 262 218 C 276 250 276 290 264 338 C 292 306 302 260 294 215 Z" {...reg(fills, onRegion, 'groove-2')} />
+      <path d="M 386 219 C 394 250 394 288 384 334 C 410 304 422 264 416 224 Z" {...reg(fills, onRegion, 'groove-3')} />
+      {/* finer ridges — non-colorable */}
+      <path d="M 106 258 C 104 286 96 310 88 334 M 216 226 C 226 258 224 292 214 326 M 340 215 C 346 250 344 288 336 322 M 458 235 C 464 262 462 296 454 328 M 496 260 C 504 284 506 306 504 332"
+        fill="none" strokeWidth="1.6" style={{ pointerEvents: 'none' }} />
+      {/* fallen rock along the foot */}
+      <path d="M 44 366 Q 70 340 104 350 Q 140 338 180 350 Q 230 336 280 350 Q 340 338 390 350 Q 440 336 486 350 Q 526 342 556 366 Z" {...reg(fills, onRegion, 'uluru-foot')} />
+
+      {/* red desert */}
+      <path d="M 20 366 L 580 366 L 580 446 L 20 446 Z" {...reg(fills, onRegion, 'desert-back')} />
+      <path d="M 20 440 Q 160 420 320 438 Q 460 452 580 432 L 580 552 Q 580 580 552 580 L 48 580 Q 20 580 20 552 Z" {...reg(fills, onRegion, 'desert-front')} />
+
+      {/* ---- Desert oak ---- */}
+      <path d="M 88 524 C 94 484 92 456 84 424 L 98 424 L 104 446 L 114 420 L 126 424 C 112 456 110 490 116 524 Z" {...reg(fills, onRegion, 'oak-trunk')} />
+      <path d="M 44 426 Q 28 404 50 390 Q 48 362 78 362 Q 96 338 122 356 Q 152 352 156 380 Q 180 398 160 420 Q 148 438 124 430 Q 104 442 84 432 Q 60 440 44 426 Z" {...reg(fills, onRegion, 'oak-leaves')} />
+
+      {/* spiky spinifex grass */}
+      <path d={spinifex(212, 484, 0.8)} {...reg(fills, onRegion, 'spinifex-1')} />
+      <path d={spinifex(336, 470, 0.7)} {...reg(fills, onRegion, 'spinifex-2')} />
+      <path d={spinifex(180, 566, 1)} {...reg(fills, onRegion, 'spinifex-3')} />
+
+      {/* boomerang */}
+      <path d="M 258 552 C 262 520 284 500 316 498 C 330 498 332 512 318 514 C 296 518 282 530 276 554 C 272 566 256 564 258 552 Z" {...reg(fills, onRegion, 'boomerang')} />
+
+      {/* ---- KANGAROO ---- */}
+      <g style={alive ? { animation: 'gentle-bob 2.2s ease-in-out infinite' } : null} transform="translate(448, 558)">
+        <path d="M 42 -64 C 70 -52 82 -22 116 -10 C 124 -6 120 3 110 3 C 78 3 56 -12 34 -28 Z" {...reg(fills, onRegion, 'roo-tail')} />
+        <path d="M -8 -156 C -6 -172 2 -184 12 -188 C 14 -174 8 -158 0 -148 Z M -20 -156 C -26 -172 -22 -186 -15 -193 C -7 -184 -6 -170 -7 -156 Z" {...reg(fills, onRegion, 'roo-ear')} />
+        <path d="M -14 -114 C 6 -126 26 -112 38 -92 C 56 -64 58 -32 38 -16 C 18 -6 -8 -12 -16 -34 C -22 -52 -28 -76 -26 -94 C -25 -104 -21 -111 -14 -114 Z" {...reg(fills, onRegion, 'roo-body')} />
+        <path d="M -18 -106 C -18 -118 -20 -126 -26 -131 L -48 -128 C -60 -128 -60 -140 -52 -143 C -42 -152 -32 -160 -19 -160 C -6 -160 1 -151 3 -140 C 5 -128 12 -120 17 -111 C 8 -98 -10 -97 -18 -106 Z" {...reg(fills, onRegion, 'roo-head')} />
+        <path d="M 44 -58 C 56 -36 46 -12 24 -11 L 12 -9 C 0 -14 -2 -34 9 -48 C 18 -61 35 -66 44 -58 Z" {...reg(fills, onRegion, 'roo-leg-back')} />
+        <path d="M 24 -13 L 10 -10 L -28 -7 C -38 -6 -38 3 -28 3 L 24 3 C 34 1 34 -10 24 -13 Z" {...reg(fills, onRegion, 'roo-leg-front')} />
+        <path d="M -20 -94 C -32 -86 -38 -76 -42 -64 L -50 -57 C -49 -49 -40 -49 -35 -55 C -28 -66 -16 -73 -7 -82 C -4 -92 -12 -98 -20 -94 Z" {...reg(fills, onRegion, 'roo-arm')} />
+        <circle cx="-28" cy="-146" r="2.6" fill={STROKE} stroke="none" style={{ pointerEvents: 'none' }} />
+        <circle cx="-54" cy="-137" r="3" fill={STROKE} stroke="none" style={{ pointerEvents: 'none' }} />
       </g>
-
-      {/* distant flat ground */}
-      <path d="M 20 360 L 580 360 L 580 460 L 20 460 Z" {...reg(fills, onRegion, 'desert-back')} />
-      {/* horizon line */}
-      <line x1="20" y1="360" x2="580" y2="360" stroke={STROKE} strokeWidth="1.4" />
-
-      {/* ---- ULURU — the iconic monolith ---- */}
-      <path d="M 80 360 Q 100 280 220 260 L 480 260 Q 540 280 540 360 Z" {...reg(fills, onRegion, 'uluru')} />
-      {/* vertical groove/scar lines on Uluru — non-colorable */}
-      <path d="M 140 360 Q 144 320 156 280" fill="none" stroke={STROKE} strokeWidth="1.4" />
-      <path d="M 200 360 Q 204 320 220 286" fill="none" stroke={STROKE} strokeWidth="1.4" />
-      <path d="M 280 360 Q 282 310 292 274" fill="none" stroke={STROKE} strokeWidth="1.4" />
-      <path d="M 360 360 Q 362 310 372 274" fill="none" stroke={STROKE} strokeWidth="1.4" />
-      <path d="M 440 360 Q 444 320 460 286" fill="none" stroke={STROKE} strokeWidth="1.4" />
-      <path d="M 500 360 Q 504 320 514 290" fill="none" stroke={STROKE} strokeWidth="1.4" />
-      {/* highlight ridge along top */}
-      <path d="M 96 320 Q 200 280 300 268 Q 400 280 524 320" fill="none" stroke={STROKE} strokeWidth="1.6" />
-
-      {/* near red desert */}
-      <path d="M 20 460 Q 200 450 380 460 Q 480 454 580 460 L 580 580 L 20 580 Z" {...reg(fills, onRegion, 'desert-front')} />
-
-      {/* spinifex grass tufts — non-colorable */}
-      {[60,160,260,360,460,540].map((x,i) => (
-        <path key={`gt-${i}`} d={`M ${x} 488 L ${x+4} 476 L ${x+8} 488 L ${x+12} 476 L ${x+16} 488 L ${x+20} 476 L ${x+24} 488`} fill="none" stroke={STROKE} strokeWidth="1.4" />
-      ))}
-
-      {/* ---- Aboriginal-style dot painting circle (concentric, foreground left) ---- */}
-      <g style={alive ? { animation: 'glow-pulse 2.6s ease-in-out infinite', transformOrigin: '110px 530px' } : null}>
-        <circle cx="110" cy="530" r="38" {...reg(fills, onRegion, 'dot-ring-outer')} />
-        <circle cx="110" cy="530" r="26" {...reg(fills, onRegion, 'dot-ring-mid')} />
-        <circle cx="110" cy="530" r="14" {...reg(fills, onRegion, 'dot-ring-inner')} />
-        <circle cx="110" cy="530" r="4" {...reg(fills, onRegion, 'dot-center')} />
-        {/* surrounding dots */}
-        {Array.from({length: 16}).map((_, i) => {
-          const a = i * Math.PI * 2 / 16;
-          return <circle key={`dot-${i}`} cx={110 + Math.cos(a)*44} cy={530 + Math.sin(a)*44} r="2.4" fill={STROKE} stroke="none" />;
-        })}
-        {Array.from({length: 12}).map((_, i) => {
-          const a = i * Math.PI * 2 / 12;
-          return <circle key={`dot2-${i}`} cx={110 + Math.cos(a)*32} cy={530 + Math.sin(a)*32} r="2" fill={STROKE} stroke="none" />;
-        })}
-        {Array.from({length: 8}).map((_, i) => {
-          const a = i * Math.PI * 2 / 8;
-          return <circle key={`dot3-${i}`} cx={110 + Math.cos(a)*20} cy={530 + Math.sin(a)*20} r="1.8" fill={STROKE} stroke="none" />;
-        })}
-      </g>
-
-      {/* ---- KANGAROO silhouette (right foreground) ---- */}
-      <g style={alive ? { animation: 'gentle-bob 2.2s ease-in-out infinite' } : null} transform="translate(440, 540)">
-        {/* body */}
-        <path d="M 0 0 Q 0 -34 30 -40 L 60 -40 Q 84 -36 80 -10 L 70 8 L 16 8 Z" {...reg(fills, onRegion, 'roo-body')} />
-        {/* head — turned profile */}
-        <path d="M 60 -40 Q 76 -54 86 -50 Q 92 -40 84 -34 Q 76 -28 60 -32 Z" {...reg(fills, onRegion, 'roo-head')} />
-        {/* ear */}
-        <path d="M 76 -54 L 80 -68 L 86 -54 Z" {...reg(fills, onRegion, 'roo-ear')} />
-        {/* eye */}
-        <circle cx="78" cy="-46" r="1.4" fill={STROKE} stroke="none" />
-        {/* nose */}
-        <circle cx="90" cy="-42" r="1.4" fill={STROKE} stroke="none" />
-        {/* tail */}
-        <path d="M 0 -6 Q -24 -2 -32 14 Q -30 24 -18 22 Q -8 8 4 6 Z" {...reg(fills, onRegion, 'roo-tail')} />
-        {/* legs */}
-        <path d="M 14 4 Q 18 22 32 30 L 44 30 L 44 22 Q 38 18 32 8 Z" {...reg(fills, onRegion, 'roo-leg-back')} />
-        <path d="M 56 4 L 60 22 L 70 22 L 70 10 Z" {...reg(fills, onRegion, 'roo-leg-front')} />
-        {/* small joey arm */}
-        <path d="M 52 -22 L 60 -14 L 56 -10 L 50 -16 Z" {...reg(fills, onRegion, 'roo-arm')} />
-      </g>
-
-      {/* ---- Boomerang on the ground ---- */}
-      <path d="M 240 540 Q 280 540 300 510 Q 290 510 286 516 Q 268 528 250 528 Q 246 534 240 540 Z" {...reg(fills, onRegion, 'boomerang')} />
-      {/* boomerang pattern lines */}
-      <path d="M 250 532 Q 270 520 290 510" fill="none" stroke={STROKE} strokeWidth="1.2" />
-      <path d="M 252 538 Q 268 528 288 514" fill="none" stroke={STROKE} strokeWidth="1.2" />
-
-      {/* ---- Didgeridoo ---- */}
-      <path d="M 330 542 L 410 542 L 414 552 L 326 552 Z" {...reg(fills, onRegion, 'didgeridoo')} />
-      {/* didgeridoo dot pattern */}
-      {[340, 354, 368, 382, 396].map((x,i) => (
-        <circle key={`dd-${i}`} cx={x} cy="547" r="1.6" fill={STROKE} stroke="none" />
-      ))}
 
       {/* banner */}
-      <rect x="170" y="20" width="260" height="34" rx="6" {...reg(fills, onRegion, 'banner')} />
-      <text x="300" y="43" textAnchor="middle" fontFamily="Fraunces, serif" fontSize="17" fontWeight="800" fill={STROKE} stroke="none" style={{ pointerEvents: 'none' }}>ULURU · ABORIGINAL AUSTRALIA</text>
+      <rect x="190" y="38" width="230" height="38" rx="6" {...reg(fills, onRegion, 'banner')} />
+      <text x="305" y="64" textAnchor="middle" fontFamily="Fraunces, serif" fontSize="20" fontWeight="800" fill={STROKE} stroke="none" style={{ pointerEvents: 'none' }}>ULURU · AUSTRALIA</text>
     </svg>
   );
 }
@@ -659,7 +613,7 @@ const ROUND_14_PAGES = [
     readingLevel: { lexile: 760, gradeBand: '3–4', guidedReading: 'N', wordCount: 34, complexity: 'Moderate' },
     keyVocab: ['Aboriginal', 'monolith', 'sacred', 'outback', 'sandstone'],
     standards: ['RI.4.7', 'RI.4.4', 'RI.4.1', 'SL.4.2'],
-    regions: ['sky','sun','desert-back','uluru','desert-front','dot-ring-outer','dot-ring-mid','dot-ring-inner','dot-center','roo-body','roo-head','roo-ear','roo-tail','roo-leg-back','roo-leg-front','roo-arm','boomerang','didgeridoo','banner'],
+    regions: ['sky','sun','star-1','star-2','star-3','star-4','star-5','uluru','groove-1','groove-2','groove-3','uluru-foot','desert-back','desert-front','oak-trunk','oak-leaves','spinifex-1','spinifex-2','spinifex-3','boomerang','roo-body','roo-head','roo-ear','roo-tail','roo-leg-back','roo-leg-front','roo-arm','banner'],
     quest: {
       heading: 'The Heart of the Outback',
       author: "Anangu Country · Australia",
