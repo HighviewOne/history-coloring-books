@@ -27,6 +27,7 @@ const SHARED = [
   'next-set-pages.jsx',
   'round-14-pages.jsx',
   'round-15-pages.jsx',
+  'page-frame.jsx',
   'brush-layer.jsx',
 ];
 
