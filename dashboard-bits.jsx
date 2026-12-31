@@ -413,7 +413,7 @@ function CopyLinkButton({ page }) {
   );
 }
 
-function PageRow({ page, progress, onOpen, onReset }) {
+function PageRow({ page, progress, onOpen, onReset, onQr }) {
   const total = page.regions.length;
   const fills = progress?.fills || {};
   const colored = countColored(page, progress);
@@ -488,7 +488,7 @@ function PageRow({ page, progress, onOpen, onReset }) {
         <div style={{ fontSize: 11 }}>{lastOpenedLabel}</div>
       </td>
       <td style={{ padding: '12px 8px', whiteSpace: 'nowrap' }}>
-        <div style={{ position: 'relative', display: 'flex', flexWrap: 'wrap', gap: 6, width: 232 }}>
+        <div style={{ position: 'relative', display: 'flex', flexWrap: 'wrap', gap: 6, width: 296 }}>
           <button onClick={() => onOpen(page.id)} style={{
             padding: '6px 10px',
             background: 'var(--ink)', color: 'var(--paper)',
@@ -496,6 +496,12 @@ function PageRow({ page, progress, onOpen, onReset }) {
             fontFamily: 'var(--font-display)', fontWeight: 700, fontSize: 12,
           }}>Open</button>
           <CopyLinkButton page={page} />
+          <button onClick={() => onQr(page)} aria-label={`QR code for ${page.title}`} style={{
+            padding: '6px 10px',
+            background: 'var(--paper)', color: 'var(--ink)',
+            border: '2px solid var(--ink)', borderRadius: 8,
+            fontFamily: 'var(--font-display)', fontWeight: 700, fontSize: 12,
+          }}>QR code</button>
           <button onClick={() => onReset(page.id)} style={{
             padding: '6px 10px',
             background: 'var(--paper)', color: 'var(--ink-soft)',

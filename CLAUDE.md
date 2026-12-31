@@ -43,6 +43,8 @@ CI must be green.
   can be plain rectangles. It must load after all page files. It covers `PAGES_DATA` only, not direct uses like `<MLKSVG>`.
 - Assigned links: `/?page=<id>` → `index.html` picks phone or desktop → `useAssignedPage` opens the page. Page ids are now
   public addresses (and progress keys): never rename one. `?page=` is dropped from the address when the child leaves the page.
+- QR codes (`qr-handout.jsx`): `build.mjs` puts the `qrcode-generator` library in the desktop bundle as `qrcode`. The dashboard mounts
+  either `PrintQr` or `PrintReport`, never both. `jsqr` is only for the test that scans what gets printed.
 - Printing: `PrintReport` is a portal on `<body>`, and print CSS hides `#root`. It must fit one page with all 62
   pages finished (a test prints it). The app saves on leaving, so seed test progress from `index.html`, not the app.
 - Word Quest scores use `quest.first` (first answer per blank); `correct`/`wrong` count every tap, replays included.

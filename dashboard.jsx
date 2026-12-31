@@ -278,6 +278,7 @@ function SettingsBlock({ tweaks, setTweak, voiceList }) {
 function DashboardScreen({ progressMap, pages, tweaks, setTweak, voiceList, onBack, onOpen, onResetPage, onResetAll }) {
   // Locked again every time the dashboard is left
   const [unlocked, setUnlocked] = useStateDS(false);
+  const [qrPage, setQrPage] = useStateDS(null); // page whose QR code is open
   const [reportName, setReportName] = useStateDS(''); // never saved
   const [sortBy, setSortBy] = useStateDS('default'); // default | lexile | status
 
@@ -305,7 +306,10 @@ function DashboardScreen({ progressMap, pages, tweaks, setTweak, voiceList, onBa
 
   return (
     <div style={{ width: '100%', height: '100%', overflowY: 'auto', background: 'var(--paper)' }} className="paper-grain">
-      <PrintReport pages={pages} progressMap={progressMap} name={reportName} />
+      {/* One or the other: whatever is here is what prints */}
+      {qrPage
+        ? <QrDialog page={qrPage} onClose={() => setQrPage(null)} />
+        : <PrintReport pages={pages} progressMap={progressMap} name={reportName} />}
 
       <div style={{ maxWidth: 1280, margin: '0 auto', padding: '32px 40px 80px' }}>
         {/* Header */}
@@ -423,7 +427,7 @@ function DashboardScreen({ progressMap, pages, tweaks, setTweak, voiceList, onBa
           }
         >
           <div style={{ fontSize: 13, color: 'var(--ink-soft)', lineHeight: 1.5, marginBottom: 10 }}>
-            <b>Copy link</b> gives you a web address that opens straight to that picture, on a phone, tablet or computer. The child's progress stays on the device that opens it, so it won't show up here.
+            <b>Copy link</b> gives you a web address that opens straight to that picture, on a phone, tablet or computer. <b>QR code</b> prints the same link for a camera to scan. The child's progress stays on the device that opens it, so it won't show up here.
           </div>
           <div style={{ overflowX: 'auto' }}>
             <table style={{ width: '100%', borderCollapse: 'collapse', minWidth: 720 }}>
@@ -441,7 +445,7 @@ function DashboardScreen({ progressMap, pages, tweaks, setTweak, voiceList, onBa
               </thead>
               <tbody>
                 {sortedPages.map(p => (
-                  <PageRow key={p.id} page={p} progress={progressMap[p.id]} onOpen={onOpen} onReset={onResetPage} />
+                  <PageRow key={p.id} page={p} progress={progressMap[p.id]} onOpen={onOpen} onReset={onResetPage} onQr={setQrPage} />
                 ))}
               </tbody>
             </table>
