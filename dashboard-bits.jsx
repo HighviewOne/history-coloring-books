@@ -5,25 +5,50 @@
 const { useState: useStateDB, useEffect: useEffectDB, useMemo: useMemoDB } = React;
 
 // -----------------------------------------------------------------
-// Parent gate: kids shouldn't wander in. Simple multiplication.
+// Parent gate: kids shouldn't wander in. Asks for the PIN if one is set,
+// otherwise a typed sum that is hard to guess. Three misses = a short wait.
 // -----------------------------------------------------------------
-function ParentGate({ onUnlock, onCancel }) {
-  // Pick a random product on mount; remember the right answer + 3 distractors.
-  const [{ a, b, choices, answer }] = useStateDB(() => {
-    const a = 4 + Math.floor(Math.random() * 7);   // 4..10
-    const b = 4 + Math.floor(Math.random() * 7);
-    const answer = a * b;
-    const decoys = new Set([answer]);
-    while (decoys.size < 4) {
-      const delta = (Math.random() < 0.5 ? -1 : 1) * (2 + Math.floor(Math.random() * 9));
-      const v = answer + delta;
-      if (v > 0) decoys.add(v);
-    }
-    const choices = [...decoys].sort(() => Math.random() - 0.5);
-    return { a, b, choices, answer };
-  });
-  const [wrong, setWrong] = useStateDB(false);
+const GATE_TRIES = 3, GATE_WAIT_S = 30;
+const gate = { misses: 0, openAt: 0 }; // kept outside the component so closing the box doesn't reset it
 
+function ParentGate({ onUnlock, onCancel }) {
+  const newSum = () => ({ a: 12 + Math.floor(Math.random() * 8), b: 6 + Math.floor(Math.random() * 4) }); // 12–19 × 6–9
+  const [pin] = useStateDB(getParentPin);
+  const [sum, setSum] = useStateDB(newSum);
+  const [text, setText] = useStateDB('');
+  const [message, setMessage] = useStateDB('');
+  const [shake, setShake] = useStateDB(false);
+  const [forgot, setForgot] = useStateDB(false);
+  const secondsLeft = () => Math.max(0, Math.ceil((gate.openAt - Date.now()) / 1000));
+  const [wait, setWait] = useStateDB(secondsLeft);
+  const dialog = useDialog(onCancel);
+  const input = React.useRef(null);
+
+  useEffectDB(() => {
+    if (!wait) { if (input.current) input.current.focus(); return; }
+    const t = setInterval(() => setWait(secondsLeft()), 500);
+    return () => clearInterval(t);
+  }, [wait > 0]);
+
+  const submit = (e) => {
+    e.preventDefault();
+    if (wait || !text) return;
+    if (text === (pin || String(sum.a * sum.b))) { gate.misses = 0; onUnlock(); return; }
+    gate.misses += 1;
+    setText('');
+    setSum(newSum());
+    setShake(true); setTimeout(() => setShake(false), 360);
+    if (gate.misses >= GATE_TRIES) {
+      gate.misses = 0;
+      gate.openAt = Date.now() + GATE_WAIT_S * 1000;
+      setMessage('');
+      setWait(GATE_WAIT_S);
+    } else {
+      setMessage(pin ? 'That PIN is not right. Try again.' : 'Not quite. Here is a new one.');
+    }
+  };
+
+  const label = pin ? 'Grown-ups PIN' : `${sum.a} × ${sum.b} = ?`;
   return (
     <div style={{
       position: 'absolute', inset: 0, zIndex: 90,
@@ -31,14 +56,14 @@ function ParentGate({ onUnlock, onCancel }) {
       display: 'flex', alignItems: 'center', justifyContent: 'center',
       padding: 24,
     }}>
-      <div style={{
-        width: 'min(440px, 100%)',
+      <div {...dialog} aria-label="Just for grown-ups" style={{
+        width: 'min(440px, 100%)', maxHeight: '100%', overflowY: 'auto',
         background: 'var(--paper)',
         border: '3px solid var(--ink)',
         borderRadius: 22,
         boxShadow: '8px 8px 0 var(--accent-2)',
         padding: '28px 28px 22px',
-        animation: wrong ? 'shake 320ms ease-out' : 'pop 240ms ease-out',
+        animation: shake ? 'shake 320ms ease-out' : 'none',
       }} className="paper-grain">
         <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginBottom: 6 }}>
           <div style={{
@@ -50,38 +75,51 @@ function ParentGate({ onUnlock, onCancel }) {
           }}>🔒</div>
           <div>
             <div style={{ fontFamily: 'var(--font-hand)', fontSize: 20, color: 'var(--ink-soft)', lineHeight: 1 }}>just for grown-ups</div>
-            <div style={{ fontFamily: 'var(--font-display)', fontSize: 24, fontWeight: 900, lineHeight: 1.1 }}>Quick check</div>
+            <div style={{ fontFamily: 'var(--font-display)', fontSize: 24, fontWeight: 900, lineHeight: 1.1 }}>{pin ? 'Enter your PIN' : 'Quick check'}</div>
           </div>
         </div>
         <p style={{ margin: '8px 0 14px', color: 'var(--ink-soft)', fontSize: 14, lineHeight: 1.5 }}>
-          Solve this to open the parent &amp; teacher dashboard. Kids — go pick a coloring page!
+          {pin ? 'Type the 4-digit PIN' : 'Solve this'} to open the parent &amp; teacher dashboard. Kids — go pick a coloring page!
         </p>
-        <div style={{
-          background: 'var(--paper-2)',
-          border: '2.5px dashed var(--rule)',
-          borderRadius: 14,
-          padding: '18px 22px',
-          textAlign: 'center',
-          marginBottom: 14,
-        }}>
-          <div style={{ fontFamily: 'var(--font-display)', fontWeight: 900, fontSize: 42, letterSpacing: '0.04em' }}>
-            {a} × {b} = ?
+        <form onSubmit={submit}>
+          <label style={{
+            display: 'block', padding: '16px 22px', marginBottom: 12, textAlign: 'center',
+            background: 'var(--paper-2)', border: '2.5px dashed var(--rule)', borderRadius: 14,
+            fontFamily: 'var(--font-display)', fontWeight: 900, fontSize: pin ? 16 : 36, letterSpacing: '0.04em',
+          }}>
+            {label}
+            <input ref={input} value={text} disabled={wait > 0}
+              onChange={e => setText(e.target.value.replace(/\D/g, '').slice(0, 4))}
+              type={pin ? 'password' : 'text'} inputMode="numeric" autoComplete="off"
+              style={{
+                display: 'block', width: 150, margin: '10px auto 0', padding: '8px 10px',
+                background: 'var(--paper)', color: 'var(--ink)',
+                border: '2.5px solid var(--ink)', borderRadius: 12, textAlign: 'center',
+                fontFamily: 'var(--font-display)', fontWeight: 800, fontSize: 24, letterSpacing: pin ? '0.3em' : 0,
+              }} />
+          </label>
+          <div role="alert" style={{ minHeight: 20, marginBottom: 8, textAlign: 'center', fontSize: 14, fontWeight: 700, color: 'var(--accent)' }}>
+            {wait > 0 ? 'Too many tries. Wait a moment, then try again.' : message}
           </div>
-        </div>
-        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 10 }}>
-          {choices.map(c => (
-            <button key={c} onClick={() => {
-              if (c === answer) onUnlock();
-              else { setWrong(true); setTimeout(() => setWrong(false), 360); }
-            }} style={{
-              padding: '14px 0',
-              background: 'var(--paper)',
-              border: '2.5px solid var(--ink)', borderRadius: 12,
-              boxShadow: '4px 4px 0 var(--ink)',
-              fontFamily: 'var(--font-display)', fontWeight: 800, fontSize: 22,
-            }}>{c}</button>
-          ))}
-        </div>
+          <button type="submit" disabled={wait > 0 || !text} style={{
+            width: '100%', padding: '12px 0',
+            background: 'var(--accent-2)', color: '#fff',
+            border: '2.5px solid var(--ink)', borderRadius: 12,
+            boxShadow: '4px 4px 0 var(--ink)', opacity: wait > 0 || !text ? 0.55 : 1,
+            fontFamily: 'var(--font-display)', fontWeight: 800, fontSize: 18,
+          }}>{wait > 0 ? `Wait ${wait}s` : 'Open'}</button>
+        </form>
+        {pin && (forgot ? (
+          <p style={{ margin: '14px 0 0', fontSize: 13, color: 'var(--ink-soft)', lineHeight: 1.5 }}>
+            The PIN is saved only in this browser, so nobody can send it to you. Clearing this site's data in the
+            browser settings removes it, and also erases all coloring progress.
+          </p>
+        ) : (
+          <button onClick={() => setForgot(true)} style={{
+            display: 'block', margin: '12px auto 0', padding: 6, background: 'transparent', border: 'none',
+            color: 'var(--ink-soft)', textDecoration: 'underline', fontSize: 13,
+          }}>Forgot the PIN?</button>
+        ))}
         <button onClick={onCancel} style={{
           marginTop: 14, width: '100%',
           padding: '10px 14px',
@@ -92,6 +130,121 @@ function ParentGate({ onUnlock, onCancel }) {
       </div>
     </div>
   );
+}
+
+// Set, change or remove the PIN (shown in the dashboard, so already unlocked).
+function PinSettings() {
+  const [saved, setSaved] = useStateDB(() => !!getParentPin());
+  const [text, setText] = useStateDB('');
+  const [message, setMessage] = useStateDB('');
+  const store = (pin) => {
+    if (!setParentPin(pin)) { setMessage('This browser is not saving data, so a PIN can\u2019t be set.'); return; }
+    setSaved(!!pin); setText('');
+    setMessage(pin ? 'PIN saved. You\u2019ll need it next time.' : 'PIN removed.');
+  };
+  const button = {
+    padding: '8px 14px', background: 'var(--ink)', color: 'var(--paper)',
+    border: '2px solid var(--ink)', borderRadius: 999,
+    fontFamily: 'var(--font-display)', fontWeight: 700, fontSize: 13,
+  };
+  return (
+    <form onSubmit={e => { e.preventDefault(); if (text.length === 4) store(text); }} style={{ display: 'flex', gap: 8, flexWrap: 'wrap', alignItems: 'center' }}>
+      <input value={text} onChange={e => setText(e.target.value.replace(/\D/g, '').slice(0, 4))}
+        aria-label={saved ? 'New 4-digit PIN' : '4-digit PIN'} placeholder={saved ? 'New PIN' : '4 digits'}
+        inputMode="numeric" autoComplete="off" style={{
+          width: 96, padding: '8px 12px', background: 'var(--paper)', color: 'var(--ink)',
+          border: '2px solid var(--ink)', borderRadius: 10, fontFamily: 'var(--font-body)', fontSize: 14,
+        }} />
+      <button type="submit" disabled={text.length !== 4} style={{ ...button, opacity: text.length === 4 ? 1 : 0.5 }}>{saved ? 'Change PIN' : 'Set PIN'}</button>
+      {saved && <button type="button" onClick={() => store(null)} style={{ ...button, background: 'var(--paper)', color: 'var(--ink)' }}>Remove PIN</button>}
+      <span role="status" style={{ fontSize: 13, fontWeight: 700, color: 'var(--ink-soft)' }}>{message}</span>
+    </form>
+  );
+}
+
+// -----------------------------------------------------------------
+// Numbers shared by the cards, the table and the printed report
+// -----------------------------------------------------------------
+function formatDuration(ms) {
+  const s = Math.round((ms || 0) / 1000);
+  if (s < 60) return `${s}s`;
+  const m = Math.floor(s / 60);
+  return m < 60 ? `${m}m ${s % 60}s` : `${Math.floor(m / 60)}h ${m % 60}m`;
+}
+
+// First answers only: { right, hint, total }
+function firstTries(quest) {
+  const all = Object.values(quest?.first || {});
+  return { right: all.filter(v => v === 'right').length, hint: all.filter(v => v === 'hint').length, total: all.length };
+}
+
+function progressStats(pages, progressMap) {
+  const out = { n: pages.length, inProgress: 0, completed: 0, questsSolved: 0, right: 0, hint: 0, total: 0, timeMs: 0 };
+  pages.forEach(p => {
+    const pr = progressMap[p.id];
+    if (!pr) return;
+    if (pr.completed) out.completed += 1;
+    else if (hasStarted(pr)) out.inProgress += 1;
+    if (pr.questSolved) out.questsSolved += 1;
+    const f = firstTries(pr.quest);
+    out.right += f.right; out.hint += f.hint; out.total += f.total;
+    out.timeMs += pr.timeMs || 0;
+  });
+  out.firstTryPct = out.total ? Math.round((out.right / out.total) * 100) : null;
+  return out;
+}
+
+// -----------------------------------------------------------------
+// Printed report: one page, shown only on paper. It sits outside #root so the
+// app's fixed-height, scrolling layout can't cut it off.
+// -----------------------------------------------------------------
+function PrintReport({ pages, progressMap, name }) {
+  const stats = progressStats(pages, progressMap);
+  const done = pages.filter(p => progressMap[p.id]?.completed);
+  const going = pages.filter(p => !progressMap[p.id]?.completed && hasStarted(progressMap[p.id]));
+  const line = (p) => {
+    const q = progressMap[p.id]?.quest;
+    const f = firstTries(q);
+    return f.total ? `${f.right}/${f.total}${progressMap[p.id].questSolved ? ' ★' : ''}` : progressMap[p.id]?.questSolved ? '★' : '–';
+  };
+  const list = (items) => (
+    <ul>{items.map(p => <li key={p.id}><span>{p.title}</span><b>{line(p)}</b></li>)}</ul>
+  );
+  return ReactDOM.createPortal(
+    <div className="print-report">
+      <style>{`
+        .print-report { display: none; }
+        @media print {
+          @page { margin: 14mm; }
+          html, body { height: auto !important; background: #fff !important; }
+          #root { display: none !important; }
+          .print-report { display: block; color: #000; font: 10pt/1.35 Nunito, Arial, sans-serif; }
+          .print-report h1 { font: 800 18pt/1.2 Fraunces, Georgia, serif; margin: 0; }
+          .print-report h2 { font: 800 12pt/1.2 Fraunces, Georgia, serif; margin: 12pt 0 4pt; border-bottom: 1px solid #000; }
+          .print-report p { margin: 3pt 0; }
+          .print-report table { width: calc(100% - 2px); margin-left: 1px; border-collapse: collapse; margin-top: 10pt; }
+          .print-report td { border: 1px solid #000; padding: 5pt 8pt; width: 25%; vertical-align: top; }
+          .print-report td b { display: block; font-size: 15pt; }
+          .print-report ul { columns: 3; column-gap: 14pt; list-style: none; margin: 0; padding: 0; font-size: 9pt; }
+          .print-report li { display: flex; justify-content: space-between; gap: 6pt; break-inside: avoid; }
+          .print-report li b { white-space: nowrap; }
+          .print-report small { font-size: 8pt; }
+        }
+      `}</style>
+      <h1>History Coloring Books: progress report</h1>
+      <p>Name: {name.trim() || '______________________________'} &nbsp; Date: {new Date().toLocaleDateString()}</p>
+      <table><tbody><tr>
+        <td><b>{stats.completed} of {stats.n}</b>pages finished ({stats.inProgress} in progress)</td>
+        <td><b>{stats.questsSolved}</b>Word Quests solved</td>
+        <td><b>{stats.total ? `${stats.right} of ${stats.total}` : '–'}</b>blanks right on the first try, no hint</td>
+        <td><b>{formatDuration(stats.timeMs)}</b>on the coloring screen</td>
+      </tr></tbody></table>
+      <h2>Finished</h2>
+      {done.length ? list(done) : <p>None yet.</p>}
+      {going.length > 0 && <><h2>In progress</h2>{list(going)}</>}
+      <p><small>Numbers beside a page: Word Quest blanks right on the first try without a hint. ★ = Word Quest solved, with
+        as many tries as needed. This shows activity in this browser, which may include more than one child. It is not a test score.</small></p>
+    </div>, document.body);
 }
 
 // -----------------------------------------------------------------
@@ -163,7 +316,7 @@ function ReadingLevelMap({ pages, progressMap }) {
           <h3 style={{ margin: '2px 0 0', fontFamily: 'var(--font-display)', fontSize: 24, fontWeight: 900 }}>Reading Level Map</h3>
         </div>
         <div style={{ fontSize: 12, color: 'var(--ink-soft)' }}>
-          Approx. Lexile for the simplified speech text on each page.
+          A rough guide: our own estimates, not official Lexile scores.
         </div>
       </div>
 
@@ -235,12 +388,8 @@ function PageRow({ page, progress, onOpen, onReset }) {
   const status = progress?.completed ? 'Complete' : (hasStarted(progress) ? 'In progress' : 'Not started');
   const statusColor = status === 'Complete' ? '#2D6A4F' : (status === 'In progress' ? '#C8102E' : '#7A8593');
   const quest = progress?.quest || { correct: 0, wrong: 0, solved: false };
-  const accuracy = (quest.correct + quest.wrong) > 0
-    ? Math.round((quest.correct / (quest.correct + quest.wrong)) * 100)
-    : null;
-  const minutes = Math.round(((progress?.timeMs) || 0) / 60000);
-  const seconds = Math.round((((progress?.timeMs) || 0) % 60000) / 1000);
-  const timeLabel = progress?.timeMs ? (minutes > 0 ? `${minutes}m ${seconds}s` : `${seconds}s`) : '—';
+  const first = firstTries(quest);
+  const timeLabel = progress?.timeMs ? formatDuration(progress.timeMs) : '—';
   const lastOpenedLabel = (() => {
     const t = progress?.lastOpenedAt;
     if (!t) return '—';
@@ -273,8 +422,8 @@ function PageRow({ page, progress, onOpen, onReset }) {
         <div style={{ fontSize: 12, color: 'var(--ink-soft)' }}>{page.subtitle}</div>
       </td>
       <td style={{ padding: '12px 8px', whiteSpace: 'nowrap' }}>
-        <div style={{ fontFamily: 'var(--font-display)', fontWeight: 800, fontSize: 16 }}>{rl.lexile || '—'}L</div>
-        <div style={{ fontSize: 11, color: 'var(--ink-soft)' }}>Gr {rl.gradeBand || '—'} · F&amp;P {rl.guidedReading || '—'}</div>
+        <div style={{ fontFamily: 'var(--font-display)', fontWeight: 800, fontSize: 16 }}>{rl.lexile ? `~${rl.lexile}L` : '—'}</div>
+        <div style={{ fontSize: 11, color: 'var(--ink-soft)' }}>Gr {rl.gradeBand || '—'}</div>
       </td>
       <td style={{ padding: '12px 8px', minWidth: 130 }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
@@ -286,13 +435,15 @@ function PageRow({ page, progress, onOpen, onReset }) {
         <div style={{ fontSize: 11, color: statusColor, fontWeight: 800, marginTop: 4, letterSpacing: '0.04em' }}>{status}</div>
       </td>
       <td style={{ padding: '12px 8px', whiteSpace: 'nowrap' }}>
-        {accuracy !== null ? (
+        {first.total > 0 || quest.correct + quest.wrong > 0 ? (
           <>
-            <div style={{ fontFamily: 'var(--font-display)', fontWeight: 800, fontSize: 16 }}>
-              {accuracy}% <span style={{ fontSize: 11, color: 'var(--ink-soft)' }}>({quest.correct}/{quest.correct + quest.wrong})</span>
-            </div>
+            {first.total > 0 && (
+              <div style={{ fontFamily: 'var(--font-display)', fontWeight: 800, fontSize: 16 }}>
+                {first.right}/{first.total} <span style={{ fontSize: 11, color: 'var(--ink-soft)' }}>first try{first.hint ? ` · ${first.hint} with a hint` : ''}</span>
+              </div>
+            )}
             <div style={{ fontSize: 11, color: quest.solved ? '#2D6A4F' : 'var(--ink-soft)', fontWeight: 700 }}>
-              {quest.solved ? '★ Solved' : 'Attempted'}
+              {quest.solved ? '★ Solved' : 'Started'}
             </div>
           </>
         ) : (
@@ -327,3 +478,5 @@ window.ParentGate = ParentGate;
 window.KpiCard = KpiCard;
 window.ReadingLevelMap = ReadingLevelMap;
 window.PageRow = PageRow;
+window.PrintReport = PrintReport;
+window.PinSettings = PinSettings;

@@ -1,7 +1,7 @@
 // =================================================================
 // DashboardScreen — Parent & Teacher view of all pages and progress.
 // =================================================================
-const { useState: useStateDS, useMemo: useMemoDS, useEffect: useEffectDS } = React;
+const { useState: useStateDS, useMemo: useMemoDS } = React;
 
 function SectionCard({ title, kicker, right, children, pad = 22 }) {
   return (
@@ -26,6 +26,19 @@ function SectionCard({ title, kicker, right, children, pad = 22 }) {
     </section>
   );
 }
+
+// What each code asks for. The middle dot stands for the grade: RI.·.4 in grade 3 is RI.3.4.
+const STANDARD_SKILLS = [
+  ['RI.·.1', 'Ask and answer questions using details from an informational text'],
+  ['RI.·.4', 'Work out what words and phrases in the text mean'],
+  ['RI.·.7', 'Use pictures along with the words to understand'],
+  ['RL.·.1', 'Ask and answer questions using details from a story'],
+  ['RL.·.2', 'Retell a story, myth or legend and find its message'],
+  ['RL.·.3', 'Describe the characters, setting and events'],
+  ['RL.·.4', 'Work out what words and phrases in a story mean'],
+  ['SL.·.2', 'Retell the main ideas of something read aloud'],
+  ['L.·.4', 'Figure out new words'],
+];
 
 // Era coverage donut + list
 function EraCoverage({ pages, progressMap }) {
@@ -185,53 +198,58 @@ function Recommendations({ pages, progressMap, onOpen }) {
   );
 }
 
+// Defined out here, not inside SettingsBlock: there, every setting change would
+// rebuild the controls and drop the focus (and a half-typed PIN).
+const SettingsField = ({ label, hint, children }) => (
+  <div style={{ display: 'grid', gridTemplateColumns: '160px 1fr', gap: 16, alignItems: 'center', padding: '12px 0', borderBottom: '1.5px dashed var(--rule)' }}>
+    <div>
+      <div style={{ fontFamily: 'var(--font-display)', fontWeight: 800, fontSize: 14 }}>{label}</div>
+      {hint && <div style={{ fontSize: 11, color: 'var(--ink-soft)', marginTop: 2 }}>{hint}</div>}
+    </div>
+    <div>{children}</div>
+  </div>
+);
+
+const SettingsPill = ({ active, onClick, children }) => (
+  <button onClick={onClick} style={{
+    padding: '8px 14px',
+    background: active ? 'var(--ink)' : 'var(--paper)',
+    color: active ? 'var(--paper)' : 'var(--ink)',
+    border: '2px solid var(--ink)', borderRadius: 999,
+    fontFamily: 'var(--font-display)', fontWeight: 700, fontSize: 13,
+    marginRight: 6, marginBottom: 6,
+  }}>{children}</button>
+);
+
 // Settings — surfaces selected tweaks in a teacher-friendly UI
 function SettingsBlock({ tweaks, setTweak, voiceList }) {
-  const Field = ({ label, hint, children }) => (
-    <div style={{ display: 'grid', gridTemplateColumns: '160px 1fr', gap: 16, alignItems: 'center', padding: '12px 0', borderBottom: '1.5px dashed var(--rule)' }}>
-      <div>
-        <div style={{ fontFamily: 'var(--font-display)', fontWeight: 800, fontSize: 14 }}>{label}</div>
-        {hint && <div style={{ fontSize: 11, color: 'var(--ink-soft)', marginTop: 2 }}>{hint}</div>}
-      </div>
-      <div>{children}</div>
-    </div>
-  );
-
-  const Pill = ({ active, onClick, children }) => (
-    <button onClick={onClick} style={{
-      padding: '8px 14px',
-      background: active ? 'var(--ink)' : 'var(--paper)',
-      color: active ? 'var(--paper)' : 'var(--ink)',
-      border: '2px solid var(--ink)', borderRadius: 999,
-      fontFamily: 'var(--font-display)', fontWeight: 700, fontSize: 13,
-      marginRight: 6, marginBottom: 6,
-    }}>{children}</button>
-  );
-
   return (
     <div>
-      <Field label="Age & density" hint="K–2 makes the Word Quest word buttons bigger.">
-        <Pill active={tweaks.age_density === 'big'} onClick={() => setTweak('age_density', 'big')}>K–2 (big)</Pill>
-        <Pill active={tweaks.age_density === 'mid'} onClick={() => setTweak('age_density', 'mid')}>Grade 3–5</Pill>
-      </Field>
-      <Field label="Visual theme" hint="Background palette for the whole app.">
+      <SettingsField label="Grown-ups PIN" hint="Optional. Replaces the times-table question. Don't reuse a phone or bank PIN.">
+        <PinSettings />
+      </SettingsField>
+      <SettingsField label="Age & density" hint="K–2 makes the Word Quest word buttons bigger.">
+        <SettingsPill active={tweaks.age_density === 'big'} onClick={() => setTweak('age_density', 'big')}>K–2 (big)</SettingsPill>
+        <SettingsPill active={tweaks.age_density === 'mid'} onClick={() => setTweak('age_density', 'mid')}>Grade 3–5</SettingsPill>
+      </SettingsField>
+      <SettingsField label="Visual theme" hint="Background palette for the whole app.">
         {[
           { v: 'warm-classroom', l: 'Warm Classroom' },
           { v: 'bright-playful', l: 'Bright & Playful' },
           { v: 'parchment-museum', l: 'Parchment Museum' },
         ].map(o => (
-          <Pill key={o.v} active={tweaks.theme === o.v} onClick={() => setTweak('theme', o.v)}>{o.l}</Pill>
+          <SettingsPill key={o.v} active={tweaks.theme === o.v} onClick={() => setTweak('theme', o.v)}>{o.l}</SettingsPill>
         ))}
-      </Field>
-      <Field label="Sound effects" hint="Crayon scribble, cheers, button pops.">
-        <Pill active={tweaks.sound_on} onClick={() => setTweak('sound_on', true)}>On</Pill>
-        <Pill active={!tweaks.sound_on} onClick={() => setTweak('sound_on', false)}>Mute</Pill>
-      </Field>
-      <Field label="Read famous speech aloud" hint="Auto-narrates the Word Quest text when it opens.">
-        <Pill active={tweaks.auto_narrate} onClick={() => setTweak('auto_narrate', true)}>On</Pill>
-        <Pill active={!tweaks.auto_narrate} onClick={() => setTweak('auto_narrate', false)}>Off</Pill>
-      </Field>
-      <Field label="Narrator voice" hint="Choose a system voice. Each page has its own preferred pitch.">
+      </SettingsField>
+      <SettingsField label="Sound effects" hint="Crayon scribble, cheers, button pops.">
+        <SettingsPill active={tweaks.sound_on} onClick={() => setTweak('sound_on', true)}>On</SettingsPill>
+        <SettingsPill active={!tweaks.sound_on} onClick={() => setTweak('sound_on', false)}>Mute</SettingsPill>
+      </SettingsField>
+      <SettingsField label="Read famous speech aloud" hint="Auto-narrates the Word Quest text when it opens.">
+        <SettingsPill active={tweaks.auto_narrate} onClick={() => setTweak('auto_narrate', true)}>On</SettingsPill>
+        <SettingsPill active={!tweaks.auto_narrate} onClick={() => setTweak('auto_narrate', false)}>Off</SettingsPill>
+      </SettingsField>
+      <SettingsField label="Narrator voice" hint="Choose a system voice. Each page has its own preferred pitch.">
         <select
           value={tweaks.voice_override || 'auto'}
           onChange={(e) => setTweak('voice_override', e.target.value)}
@@ -246,10 +264,10 @@ function SettingsBlock({ tweaks, setTweak, voiceList }) {
           <option value="auto">Auto — pick best per page</option>
           {voiceList.map(v => <option key={v.name} value={v.name}>{v.name}{v.lang ? ' · ' + v.lang : ''}</option>)}
         </select>
-      </Field>
-      <Field label="Reading speed" hint={`Currently ${tweaks.voice_rate}% of normal.`}>
+      </SettingsField>
+      <SettingsField label="Reading speed" hint={`Currently ${tweaks.voice_rate}% of normal.`}>
         <input type="range" min="60" max="140" step="5" value={tweaks.voice_rate} onChange={(e) => setTweak('voice_rate', parseInt(e.target.value, 10))} style={{ width: '100%', maxWidth: 360 }} />
-      </Field>
+      </SettingsField>
     </div>
   );
 }
@@ -258,35 +276,12 @@ function SettingsBlock({ tweaks, setTweak, voiceList }) {
 // Main DashboardScreen
 // =================================================================
 function DashboardScreen({ progressMap, pages, tweaks, setTweak, voiceList, onBack, onOpen, onResetPage, onResetAll }) {
-  const [unlocked, setUnlocked] = useStateDS(() => {
-    try { return sessionStorage.getItem('hcb-parent-unlocked') === '1'; } catch (e) { return false; }
-  });
+  // Locked again every time the dashboard is left
+  const [unlocked, setUnlocked] = useStateDS(false);
+  const [reportName, setReportName] = useStateDS(''); // never saved
   const [sortBy, setSortBy] = useStateDS('default'); // default | lexile | status
 
-  useEffectDS(() => {
-    if (unlocked) { try { sessionStorage.setItem('hcb-parent-unlocked', '1'); } catch (e) {} }
-  }, [unlocked]);
-
-  // ----- KPIs -----
-  const stats = useMemoDS(() => {
-    const n = pages.length;
-    let started = 0, completed = 0, questsSolved = 0;
-    let questCorrect = 0, questWrong = 0, timeMs = 0;
-    pages.forEach(p => {
-      const pr = progressMap[p.id];
-      if (!pr) return;
-      if (hasStarted(pr)) started += 1;
-      if (pr.completed) completed += 1;
-      if (pr.questSolved) questsSolved += 1;
-      questCorrect += pr.quest?.correct || 0;
-      questWrong += pr.quest?.wrong || 0;
-      timeMs += pr.timeMs || 0;
-    });
-    const accuracy = (questCorrect + questWrong) > 0
-      ? Math.round((questCorrect / (questCorrect + questWrong)) * 100)
-      : null;
-    return { n, started, completed, questsSolved, accuracy, questCorrect, questWrong, timeMs };
-  }, [pages, progressMap]);
+  const stats = useMemoDS(() => progressStats(pages, progressMap), [pages, progressMap]);
 
   // ----- Sorted pages for table -----
   const sortedPages = useMemoDS(() => {
@@ -300,16 +295,6 @@ function DashboardScreen({ progressMap, pages, tweaks, setTweak, voiceList, onBa
     return arr;
   }, [pages, progressMap, sortBy]);
 
-  // ----- Time pretty -----
-  const totalTime = (() => {
-    const s = Math.round(stats.timeMs / 1000);
-    if (s < 60) return `${s}s`;
-    const m = Math.floor(s / 60);
-    const r = s - m * 60;
-    if (m < 60) return `${m}m ${r}s`;
-    return `${Math.floor(m / 60)}h ${m % 60}m`;
-  })();
-
   if (!unlocked) {
     return (
       <div style={{ width: '100%', height: '100%', background: 'var(--paper)', position: 'relative' }} className="paper-grain">
@@ -320,13 +305,7 @@ function DashboardScreen({ progressMap, pages, tweaks, setTweak, voiceList, onBa
 
   return (
     <div style={{ width: '100%', height: '100%', overflowY: 'auto', background: 'var(--paper)' }} className="paper-grain">
-      {/* Print styles (scoped to this view) */}
-      <style>{`
-        @media print {
-          .no-print { display: none !important; }
-          body { background: #fff !important; }
-        }
-      `}</style>
+      <PrintReport pages={pages} progressMap={progressMap} name={reportName} />
 
       <div style={{ maxWidth: 1280, margin: '0 auto', padding: '32px 40px 80px' }}>
         {/* Header */}
@@ -356,11 +335,11 @@ function DashboardScreen({ progressMap, pages, tweaks, setTweak, voiceList, onBa
               <div style={{ fontFamily: 'var(--font-hand)', fontSize: 24, color: 'var(--accent-2)', lineHeight: 1, marginBottom: 2 }}>parents &amp; teachers</div>
               <h1 style={{ margin: 0, fontFamily: 'var(--font-display)', fontSize: 40, fontWeight: 900, lineHeight: 1, letterSpacing: '-0.02em' }}>Grown-Ups Dashboard</h1>
               <div style={{ fontSize: 13, color: 'var(--ink-soft)', marginTop: 4 }}>
-                Progress, reading levels, and standards alignment for History Coloring Books.
+                Progress, reading levels, and related standards for History Coloring Books.
               </div>
             </div>
           </div>
-          <div className="no-print" style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
+          <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
             <button onClick={() => window.print()} style={{
               padding: '12px 18px',
               background: 'var(--paper)',
@@ -378,7 +357,7 @@ function DashboardScreen({ progressMap, pages, tweaks, setTweak, voiceList, onBa
           </div>
         </div>
 
-        {/* Learner card — single profile for now, with stub for adding another */}
+        {/* Learner card — one browser, one set of progress */}
         <div style={{
           marginTop: 22,
           display: 'flex', alignItems: 'center', gap: 14,
@@ -398,16 +377,24 @@ function DashboardScreen({ progressMap, pages, tweaks, setTweak, voiceList, onBa
           }}>E</div>
           <div style={{ flex: 1, minWidth: 200 }}>
             <div style={{ fontFamily: 'var(--font-display)', fontWeight: 800, fontSize: 18, lineHeight: 1.1 }}>Explorer · this device</div>
-            <div style={{ fontSize: 12, color: 'var(--ink-soft)' }}>Single learner profile · all data stays on this device.</div>
+            <div style={{ fontSize: 12, color: 'var(--ink-soft)' }}>Progress is saved only in this browser. The next child to use it sees and adds to the same progress until you reset it.</div>
           </div>
+          <label style={{ fontSize: 12, fontWeight: 700, color: 'var(--ink-soft)' }}>
+            Name for the printed report (not saved)
+            <input value={reportName} onChange={e => setReportName(e.target.value)} maxLength={60} autoComplete="off" style={{
+              display: 'block', marginTop: 4, width: 240, boxSizing: 'border-box', padding: '8px 12px',
+              background: 'var(--paper)', color: 'var(--ink)', border: '2px solid var(--ink)', borderRadius: 10,
+              fontFamily: 'var(--font-body)', fontSize: 14,
+            }} />
+          </label>
         </div>
 
         {/* KPIs */}
         <div style={{ display: 'flex', gap: 14, flexWrap: 'wrap', marginTop: 22 }}>
-          <KpiCard icon="📖" value={`${stats.completed}/${stats.n}`} label="Pages completed" sub={`${stats.started} started`} accent="#5A8F4A" />
-          <KpiCard icon="📜" value={stats.questsSolved} label="Word Quests solved" sub={stats.questsSolved === stats.completed ? 'on every finished page' : `of ${stats.n}`} accent="var(--accent-2)" />
-          <KpiCard icon="🎯" value={stats.accuracy !== null ? stats.accuracy + '%' : '—'} label="Quest accuracy" sub={stats.accuracy !== null ? `${stats.questCorrect} correct / ${stats.questWrong} retries` : 'No attempts yet'} accent="var(--accent)" />
-          <KpiCard icon="⏱" value={totalTime} label="Time on task" sub="All pages combined" accent="var(--accent-3)" />
+          <KpiCard icon="📖" value={`${stats.completed}/${stats.n}`} label="Pages finished" sub={`${stats.inProgress} more in progress`} accent="#5A8F4A" />
+          <KpiCard icon="📜" value={stats.questsSolved} label="Word Quests solved" sub={`of ${stats.n}, with as many tries as needed`} accent="var(--accent-2)" />
+          <KpiCard icon="🎯" value={stats.firstTryPct !== null ? stats.firstTryPct + '%' : '—'} label="Right first try" sub={stats.total ? `${stats.right} of ${stats.total} blanks${stats.hint ? `, plus ${stats.hint} after a hint` : ''}` : 'No answers yet'} accent="var(--accent)" />
+          <KpiCard icon="⏱" value={formatDuration(stats.timeMs)} label="Coloring time" sub="While a picture is open on screen. Word Quests not included." accent="var(--accent-3)" />
         </div>
 
         {/* Reading level map */}
@@ -420,7 +407,7 @@ function DashboardScreen({ progressMap, pages, tweaks, setTweak, voiceList, onBa
           kicker="every adventure, at a glance"
           title="Page-by-page progress"
           right={
-            <div className="no-print" style={{ display: 'flex', gap: 6, alignItems: 'center' }}>
+            <div style={{ display: 'flex', gap: 6, alignItems: 'center' }}>
               <span style={{ fontSize: 12, color: 'var(--ink-soft)', marginRight: 4 }}>Sort:</span>
               {['default','lexile','status'].map(s => (
                 <button key={s} onClick={() => setSortBy(s)} style={{
@@ -439,7 +426,7 @@ function DashboardScreen({ progressMap, pages, tweaks, setTweak, voiceList, onBa
             <table style={{ width: '100%', borderCollapse: 'collapse', minWidth: 720 }}>
               <thead>
                 <tr style={{ borderBottom: '2px solid var(--ink)' }}>
-                  {['Page','','Reading level','Coloring','Word Quest','Time / last','Actions'].map((h,i) => (
+                  {['Page','','Reading level (rough)','Coloring','Word Quest','Time / last','Actions'].map((h,i) => (
                     <th key={i} style={{
                       textAlign: 'left', padding: '8px',
                       fontFamily: 'var(--font-display)', fontSize: 11,
@@ -469,7 +456,13 @@ function DashboardScreen({ progressMap, pages, tweaks, setTweak, voiceList, onBa
         </div>
 
         {/* Standards alignment */}
-        <SectionCard kicker="what kids practice" title="Standards & skills">
+        <SectionCard kicker="skills these pages touch" title="Related standards">
+          <div style={{ fontSize: 13, color: 'var(--ink-soft)', lineHeight: 1.5, marginBottom: 14 }}>
+            Common Core codes for planning, in our own short words. A three-blank Word Quest gives practice; it doesn't show that a child has met a standard.
+            <ul style={{ margin: '8px 0 0', padding: 0, listStyle: 'none', display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: '4px 18px', color: 'var(--ink)' }}>
+              {STANDARD_SKILLS.map(([code, skill]) => <li key={code}><b style={{ fontFamily: 'monospace' }}>{code}</b> {skill}</li>)}
+            </ul>
+          </div>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(260px, 1fr))', gap: 14 }}>
             {pages.map(p => (
               <div key={p.id} style={{
@@ -518,7 +511,7 @@ function DashboardScreen({ progressMap, pages, tweaks, setTweak, voiceList, onBa
               Erases every coloring fill, sticker, time-on-task and Word Quest score on this device.
               Use this between learners or to give a child a fresh start.
             </div>
-            <button className="no-print" onClick={() => {
+            <button onClick={() => {
               if (!confirm('Erase ALL coloring progress, stickers, and Word Quest scores?')) return;
               onResetAll();
             }} style={{
@@ -533,7 +526,7 @@ function DashboardScreen({ progressMap, pages, tweaks, setTweak, voiceList, onBa
 
         {/* Footer note */}
         <div style={{ marginTop: 28, padding: '14px 18px', background: 'var(--paper-2)', border: '2px dashed var(--rule)', borderRadius: 12, fontSize: 12, color: 'var(--ink-soft)', lineHeight: 1.5 }}>
-          <b>About reading levels:</b> Lexile and grade band estimates reflect the simplified speech text used inside each Word Quest, not the original historical document.
+          <b>About reading levels:</b> These are our own rough estimates, not official Lexile scores. They reflect the simplified speech text used inside each Word Quest, not the original historical document.
           Pair higher-level pages with the built-in read-aloud (above) for emerging readers.
         </div>
       </div>

@@ -88,7 +88,8 @@ const SCENES = {
     await clickButton(page, 'Grown-Ups');
     await page.waitForTimeout(300);
     const [a, b] = (await page.evaluate(() => document.body.innerText)).match(/(\d+) × (\d+)/).slice(1).map(Number);
-    await page.evaluate((n) => [...document.querySelectorAll('button')].find(el => el.innerText.trim() === String(n)).click(), a * b);
+    await page.locator('[role="dialog"] input').fill(String(a * b));
+    await page.keyboard.press('Enter');
   },
   '09-reading-map': async (page, size) => {
     if (await SCENES['08-dashboard'](page, size) === null) return null;

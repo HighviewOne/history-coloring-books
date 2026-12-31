@@ -614,7 +614,7 @@ const ROUND_15_PAGES = [
     eraLabel: 'Medieval France',
     eraColor: '#8B95B5',
     bgPreview: '#EDE2D0',
-    fact: "Joan was a 17-year-old farm girl who said she heard voices telling her to save France. She convinced France's prince to send her with an army, helped free the city of Orléans, and became one of history's most famous warriors.",
+    fact: "Joan was a 17-year-old farm girl who said she heard voices telling her to save France. She convinced France's uncrowned king to send her with an army, helped free the city of Orléans, and became one of history's most famous warriors.",
     Component: JoanOfArcSVG,
     readingLevel: { lexile: 860, gradeBand: '4–5', guidedReading: 'P', wordCount: 36, complexity: 'Challenging' },
     keyVocab: ['armor', 'fleur-de-lis', 'siege', 'Maid of Orléans'],

@@ -78,6 +78,20 @@ const colorRegions = (page, { skip = 0 } = {}) => page.evaluate(async (skip) => 
   }
   return ids;
 }, skip);
+const typeInGate = async (page, text) => {
+  await page.locator('[role="dialog"] input').fill(String(text));
+  await page.keyboard.press('Enter');
+  await page.waitForTimeout(150);
+};
+const gateAnswer = async (page) => {
+  const [a, b] = (await bodyText(page)).match(/(\d+) × (\d+)/).slice(1).map(Number);
+  return a * b;
+};
+const openDashboard = async (page) => {
+  await clickText(page, /Grown-Ups/);
+  await page.waitForTimeout(200);
+  await typeInGate(page, await gateAnswer(page));
+};
 const celebrated = (page) => page.waitForFunction(() => /woohoo/i.test(document.body.innerText), null, { timeout: 5000 });
 
 test('every page: regions match the SVG and the Word Quest is solvable', async () => {
@@ -259,7 +273,7 @@ for (const v of VARIANTS) {
     await page.waitForTimeout(1300);
     const solved = await progress(page, ID);
     assert.ok(solved.questSolved, 'questSolved saved');
-    assert.deepEqual(solved.quest, { correct: answers.length, wrong: 0, solved: true });
+    assert.deepEqual(solved.quest, { correct: answers.length, wrong: 0, solved: true, first: { 0: 'hint', 1: 'right', 2: 'right' } });
     assert.match(await bodyText(page), /Junior Historian/);
 
     if (!v.mobile && v.style === 'tap-choice') {
@@ -280,15 +294,12 @@ for (const v of VARIANTS) {
       assert.ok(t1 > 0 && t2 - t1 < 500, `hidden time not counted (+${t2 - t1}ms)`);
 
       // Grown-ups dashboard: solve the gate, see the completed page
-      await clickText(page, /Grown-Ups/);
-      await page.waitForTimeout(300);
-      const [a, b] = (await bodyText(page)).match(/(\d+) × (\d+)/).slice(1).map(Number);
-      await page.evaluate((n) => [...document.querySelectorAll('button')].find(el => el.innerText.trim() === String(n)).click(), a * b);
-      await page.waitForTimeout(300);
+      await openDashboard(page);
       const txt = await bodyText(page);
       const total = await page.evaluate(() => PAGES_DATA.length);
       assert.match(txt, /Grown-Ups Dashboard/);
       assert.ok(txt.includes(`1/${total}`), 'dashboard shows 1 completed page');
+      assert.match(txt, /2 of 3 blanks, plus 1 after a hint/);
     }
     assert.deepEqual(errors, []);
     await ctx.close();
@@ -584,16 +595,121 @@ test('page count and grade levels agree everywhere', async () => {
   const { ctx, page, errors } = await openApp('History Coloring Books.html');
   const pages = await page.evaluate(() => PAGES_DATA.map(p => p.readingLevel.gradeBand));
   assert.match(fs.readFileSync(path.join(root, 'index.html'), 'utf8'), new RegExp(`> ${pages.length} coloring pages<`), 'start page count');
-  await clickText(page, /Grown-Ups/);
-  await page.waitForTimeout(200);
-  const [a, b] = (await bodyText(page)).match(/(\d+) × (\d+)/).slice(1).map(Number);
-  await clickText(page, new RegExp(`^${a * b}$`));
-  await page.waitForTimeout(200);
+  await openDashboard(page);
   const txt = await bodyText(page);
   for (const band of new Set(pages)) {
     const n = pages.filter(p => p === band).length;
     assert.ok(txt.includes(`Grade ${band} · ${n} page`), `Reading Level Map lists ${n} pages for grade ${band}`);
   }
+  assert.deepEqual(errors, []);
+  await ctx.close();
+});
+
+test('grown-ups gate: typed answer, a wait after three misses, locks again on leaving', async () => {
+  const { ctx, page, errors } = await openApp('History Coloring Books.html');
+  const open = async () => /Grown-Ups Dashboard/.test(await bodyText(page));
+  await openDashboard(page);
+  assert.ok(await open());
+  await clickText(page, /Back to Library/);
+  await clickText(page, /Grown-Ups/);
+  assert.ok(!await open(), 'locked again after leaving');
+  for (let i = 0; i < 3; i++) await typeInGate(page, 1);
+  assert.match(await bodyText(page), /Too many tries/);
+  await clickText(page, /Back to coloring/);
+  await clickText(page, /Grown-Ups/);
+  assert.match(await bodyText(page), /Too many tries/, 'closing the box does not skip the wait');
+  assert.ok(await page.locator('[role="dialog"] input').isDisabled());
+  await page.evaluate(() => { const now = Date.now; Date.now = () => now() + 31000; });
+  await page.waitForTimeout(700);
+  await typeInGate(page, await gateAnswer(page));
+  assert.ok(await open(), 'opens after the wait');
+  assert.deepEqual(errors, []);
+  await ctx.close();
+});
+
+test('grown-ups PIN: set, needed next time, hides the phone reset, can be removed', async () => {
+  const { ctx, page, errors } = await openApp('History Coloring Books.html');
+  await openDashboard(page);
+  await page.fill('input[aria-label="4-digit PIN"]', '4821');
+  await clickText(page, /^Set PIN$/);
+  assert.match(await bodyText(page), /PIN saved/);
+  const phoneReset = async () => {
+    const phone = await ctx.newPage();
+    await phone.goto(base + encodeURI('History Coloring Books Mobile.html'));
+    await phone.waitForFunction(() => document.querySelectorAll('svg').length > 20);
+    await phone.evaluate(() => window.postMessage({ type: '__activate_edit_mode' }, '*'));
+    await phone.waitForFunction(() => /Auto-narrate/.test(document.body.innerText));
+    const shown = /Reset all progress/.test(await bodyText(phone));
+    await phone.close();
+    return shown;
+  };
+  assert.equal(await phoneReset(), false);
+  await page.reload();
+  await page.waitForFunction(() => document.querySelectorAll('svg').length > 20);
+  await clickText(page, /Grown-Ups/);
+  assert.doesNotMatch(await bodyText(page), /\d+ × \d+/, 'the PIN replaces the question');
+  await typeInGate(page, '1111');
+  assert.match(await bodyText(page), /PIN is not right/);
+  await typeInGate(page, '4821');
+  assert.match(await bodyText(page), /Grown-Ups Dashboard/);
+  await clickText(page, /Remove PIN/);
+  assert.equal(await phoneReset(), true);
+  assert.deepEqual(errors, []);
+  await ctx.close();
+});
+
+test('Word Quest score: only the first answer counts, not later guesses or replays', async () => {
+  const { ctx, page, errors } = await openApp('History Coloring Books.html');
+  await openLibertyBell(page);
+  const blanks = await page.evaluate(() => PAGES_DATA.find(p => p.id === 'liberty-bell').quest.blanks);
+  const choose = async (w) => {
+    await page.evaluate((w) => [...document.querySelectorAll('[role="dialog"] [role="button"]')].find(e => e.innerText === w).click(), w);
+    await page.waitForTimeout(60);
+  };
+  const play = async (missFirst) => {
+    await clickText(page, /Word Quest/);
+    if (missFirst) await choose(blanks[0].choices.find(c => c !== blanks[0].answer));
+    for (const b of blanks) await choose(b.answer);
+    await page.waitForTimeout(1300);
+    await clickText(page, /Done/);
+  };
+  await play(true);
+  await play(false);
+  assert.deepEqual((await progress(page, 'liberty-bell')).quest.first, { 0: 'wrong', 1: 'right', 2: 'right' });
+  await clickText(page, /Library$/);
+  await openDashboard(page);
+  assert.match(await bodyText(page), /2 of 3 blanks/);
+  assert.deepEqual(errors, []);
+  await ctx.close();
+});
+
+test('printed report: one page, even with everything finished', async () => {
+  const { ctx, page, errors } = await openApp('History Coloring Books.html');
+  const pdfPages = async () => ((await page.pdf({ format: 'Letter' })).toString('latin1').match(/\/Type\s*\/Page\b(?!s)/g) || []).length;
+  const ids = await page.evaluate(() => PAGES_DATA.map(p => [p.id, p.regions[0]]));
+  const fill = (done) => page.evaluate(([ids, done]) => {
+    const first = { 0: 'right', 1: 'hint', 2: 'wrong' };
+    localStorage.setItem('hcb-progress-v1', JSON.stringify(Object.fromEntries(ids.map(([id, region], i) => [id,
+      { fills: { [region]: '#E63946' }, completed: i < done, questSolved: true, quest: { correct: 3, wrong: 1, solved: true, first }, timeMs: 90000 }]))));
+  }, [ids, done]);
+  for (const done of [62, 31]) {
+    await page.goto(base); // the start page: the app itself would save over the test data on leaving
+    await fill(done);
+    await page.goto(base + encodeURI('History Coloring Books.html'));
+    await page.waitForFunction(() => document.querySelectorAll('svg').length > 20);
+    await openDashboard(page);
+    await page.fill('label:has-text("Name for the printed report") input', 'Sam');
+    assert.match(await page.evaluate(() => document.querySelector('.print-report').textContent), new RegExp(`${done} of 62`));
+    assert.equal(await pdfPages(), 1);
+  }
+  await page.emulateMedia({ media: 'print' });
+  const txt = await bodyText(page);
+  assert.match(txt, /Name: Sam/);
+  assert.match(txt, /31 of 62/);
+  assert.match(txt, /62 of 186/);
+  assert.match(txt, /1h 33m/);
+  assert.doesNotMatch(txt, /Reset everything/, 'the dashboard itself is not printed');
+  assert.ok(!await page.evaluate(() => JSON.stringify({ ...localStorage }).includes('Sam')), 'the name is not saved');
   assert.deepEqual(errors, []);
   await ctx.close();
 });
