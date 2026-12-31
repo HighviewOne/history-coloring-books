@@ -8,157 +8,102 @@
 
 // ----- 31. SAMURAI WARRIOR -----
 function SamuraiSVG({ fills, onRegion, alive }) {
+  // Five-petaled cherry blossom
+  const blossom = (cx, cy, r) => Array.from({ length: 5 }, (_, i) => {
+    const at = (k, d) => { const a = -Math.PI / 2 + (i + k) * Math.PI * 2 / 5; return `${(cx + Math.cos(a) * d).toFixed(1)} ${(cy + Math.sin(a) * d).toFixed(1)}`; };
+    return `${i ? '' : `M ${at(-0.5, r * 0.5)} `}C ${at(-0.5, r * 1.15)} ${at(-0.2, r * 1.25)} ${at(0, r)} C ${at(0.2, r * 1.25)} ${at(0.5, r * 1.15)} ${at(0.5, r * 0.5)}`;
+  }).join(' ') + ' Z';
   return (
     <svg viewBox="0 0 600 600" width="100%" height="100%" stroke={STROKE} strokeWidth={STROKE_W} strokeLinejoin="round" strokeLinecap="round">
-      {/* background — shoji screen */}
+      {/* paper screen */}
       <rect x="20" y="20" width="560" height="560" rx="28" {...reg(fills, onRegion, 'background')} />
-      {/* shoji grid — non-colorable */}
-      {[140,260,380,500].map((x,i) => <line key={`sv-${i}`} x1={x} y1="20" x2={x} y2="460" stroke={STROKE} strokeWidth="1.2" />)}
-      {[120,220,320,420].map((y,i) => <line key={`sh-${i}`} x1="20" y1={y} x2="580" y2={y} stroke={STROKE} strokeWidth="1.2" />)}
-
-      {/* tatami floor */}
-      <path d="M 20 460 L 580 460 L 580 580 L 20 580 Z" {...reg(fills, onRegion, 'tatami')} />
-      {/* tatami mat seams */}
-      <line x1="20" y1="500" x2="580" y2="500" stroke={STROKE} strokeWidth="1.4" />
-      <line x1="20" y1="540" x2="580" y2="540" stroke={STROKE} strokeWidth="1.4" />
-      <line x1="200" y1="460" x2="200" y2="580" stroke={STROKE} strokeWidth="1.4" />
-      <line x1="400" y1="460" x2="400" y2="580" stroke={STROKE} strokeWidth="1.4" />
-
-      {/* bamboo behind on left */}
-      <rect x="60" y="60" width="14" height="380" {...reg(fills, onRegion, 'bamboo')} />
-      {[120,180,240,300,360].map((y,i) => (
-        <line key={`bn-${i}`} x1="60" y1={y} x2="74" y2={y} stroke={STROKE} strokeWidth="1.6" />
-      ))}
-      <path d="M 74 200 Q 110 192 130 180 Q 110 196 80 208 Z" {...reg(fills, onRegion, 'bamboo-leaf-1')} />
-      <path d="M 74 280 Q 120 272 140 254 Q 116 274 80 288 Z" {...reg(fills, onRegion, 'bamboo-leaf-2')} />
-
-      {/* cherry blossom branch top-right */}
-      <path d="M 580 70 Q 520 80 470 120 Q 460 130 470 138 Q 510 110 580 100 Z" {...reg(fills, onRegion, 'branch')} />
+      <path d="M 140 20 L 140 460 M 260 20 L 260 460 M 380 20 L 380 460 M 500 20 L 500 460 M 20 120 L 580 120 M 20 220 L 580 220 M 20 320 L 580 320 M 20 420 L 580 420" fill="none" strokeWidth="1.2" style={{ pointerEvents: 'none' }} />
+      {/* tatami mats */}
+      <path d="M 20 460 L 580 460 L 580 552 Q 580 580 552 580 L 48 580 Q 20 580 20 552 Z" {...reg(fills, onRegion, 'tatami')} />
+      <path d="M 20 522 L 580 522 M 130 460 L 130 522 M 470 460 L 470 522" fill="none" strokeWidth="1.6" style={{ pointerEvents: 'none' }} />
+      {/* bamboo */}
+      <path d="M 52 478 L 54 60 L 74 60 L 76 478 Z" {...reg(fills, onRegion, 'bamboo')} />
+      <path d="M 88 478 L 90 130 L 106 130 L 108 478 Z" {...reg(fills, onRegion, 'bamboo-2')} />
+      <path d="M 50 132 L 78 132 M 50 212 L 78 212 M 50 292 L 78 292 M 50 372 L 78 372 M 50 440 L 78 440 M 86 190 L 110 190 M 86 270 L 110 270 M 86 350 L 110 350 M 86 424 L 110 424" fill="none" strokeWidth="2.4" style={{ pointerEvents: 'none' }} />
+      <path d="M 76 132 Q 100 84 140 82 Q 118 122 76 132 Z" {...reg(fills, onRegion, 'bamboo-leaf-1')} />
+      <path d="M 76 134 Q 116 128 142 156 Q 104 164 76 134 Z" {...reg(fills, onRegion, 'bamboo-leaf-2')} />
+      <path d="M 52 212 Q 26 206 26 168 Q 50 178 52 212 Z" {...reg(fills, onRegion, 'bamboo-leaf-3')} />
+      <path d="M 108 350 Q 124 306 158 300 Q 144 340 108 350 Z" {...reg(fills, onRegion, 'bamboo-leaf-4')} />
+      {/* cherry blossom branch */}
+      <path d="M 580 78 Q 516 80 446 142 Q 442 152 452 152 Q 514 104 580 98 Z" {...reg(fills, onRegion, 'branch')} />
       <g style={alive ? { animation: 'gentle-bob 3s ease-in-out infinite' } : null}>
-        <circle cx="500" cy="100" r="9" {...reg(fills, onRegion, 'blossom-1')} />
-        <circle cx="520" cy="118" r="8" {...reg(fills, onRegion, 'blossom-2')} />
-        <circle cx="476" cy="124" r="7" {...reg(fills, onRegion, 'blossom-3')} />
-        <circle cx="540" cy="92" r="7" {...reg(fills, onRegion, 'blossom-4')} />
-        {/* petal center marks */}
-        <circle cx="500" cy="100" r="2" fill={STROKE} stroke="none" />
-        <circle cx="520" cy="118" r="2" fill={STROKE} stroke="none" />
-        <circle cx="476" cy="124" r="2" fill={STROKE} stroke="none" />
-        <circle cx="540" cy="92" r="2" fill={STROKE} stroke="none" />
+      <path d={blossom(474, 128, 20)} {...reg(fills, onRegion, 'blossom-1')} />
+      <circle cx="474" cy="128" r="2.6" fill={STROKE} stroke="none" style={{ pointerEvents: 'none' }} />
+      <path d={blossom(508, 86, 19)} {...reg(fills, onRegion, 'blossom-2')} />
+      <circle cx="508" cy="86" r="2.6" fill={STROKE} stroke="none" style={{ pointerEvents: 'none' }} />
+      <path d={blossom(528, 122, 17)} {...reg(fills, onRegion, 'blossom-3')} />
+      <circle cx="528" cy="122" r="2.6" fill={STROKE} stroke="none" style={{ pointerEvents: 'none' }} />
+      <path d={blossom(556, 74, 18)} {...reg(fills, onRegion, 'blossom-4')} />
+      <circle cx="556" cy="74" r="2.6" fill={STROKE} stroke="none" style={{ pointerEvents: 'none' }} />
       </g>
-
-      {/* ---- SAMURAI (front view) ---- */}
-      {/* feet — split-toe tabi & sandals */}
-      <ellipse cx="270" cy="468" rx="22" ry="8" {...reg(fills, onRegion, 'foot-l')} />
-      <ellipse cx="330" cy="468" rx="22" ry="8" {...reg(fills, onRegion, 'foot-r')} />
-      {/* legs — hakama (wide armored trousers) */}
-      <path d="M 232 360 L 268 360 L 280 458 L 250 458 Z" {...reg(fills, onRegion, 'hakama-l')} />
-      <path d="M 332 360 L 368 360 L 350 458 L 320 458 Z" {...reg(fills, onRegion, 'hakama-r')} />
-      {/* hakama center pleat */}
-      <path d="M 268 360 L 332 360 L 320 458 L 280 458 Z" {...reg(fills, onRegion, 'hakama-c')} />
-      <line x1="300" y1="364" x2="300" y2="454" stroke={STROKE} strokeWidth="1.4" />
-
-      {/* kusazuri (skirt-armor panels — five hanging plates) */}
-      {[-2,-1,0,1,2].map((i,k) => (
-        <rect key={`ku-${k}`} x={300 + i*32 - 16} y="316" width="32" height="50" {...reg(fills, onRegion, `kusazuri-${k}`)} />
-      ))}
-      {/* lacing lines on kusazuri — non-colorable */}
-      {[-2,-1,0,1,2].map((i,k) => (
-        <g key={`kl-${k}`} stroke={STROKE} strokeWidth="1.2" fill="none">
-          <line x1={300 + i*32 - 14} y1="328" x2={300 + i*32 + 14} y2="328" />
-          <line x1={300 + i*32 - 14} y1="342" x2={300 + i*32 + 14} y2="342" />
-          <line x1={300 + i*32 - 14} y1="356" x2={300 + i*32 + 14} y2="356" />
-        </g>
-      ))}
-
-      {/* belt (obi) */}
-      <rect x="232" y="304" width="136" height="18" {...reg(fills, onRegion, 'obi')} />
-      {/* belt knot */}
-      <rect x="284" y="308" width="32" height="14" {...reg(fills, onRegion, 'obi-knot')} />
-
-      {/* dō (chest armor) — segmented horizontal plates */}
-      <path d="M 232 226 L 368 226 L 368 304 L 232 304 Z" {...reg(fills, onRegion, 'do-plate')} />
-      {/* plate seam lines */}
-      <line x1="232" y1="252" x2="368" y2="252" stroke={STROKE} strokeWidth="1.6" />
-      <line x1="232" y1="276" x2="368" y2="276" stroke={STROKE} strokeWidth="1.6" />
-      {/* lacing dots */}
-      {[244,272,300,328,356].map((x,i) => <circle key={`r1-${i}`} cx={x} cy="240" r="2.2" fill={STROKE} stroke="none" />)}
-      {[244,272,300,328,356].map((x,i) => <circle key={`r2-${i}`} cx={x} cy="264" r="2.2" fill={STROKE} stroke="none" />)}
-      {[244,272,300,328,356].map((x,i) => <circle key={`r3-${i}`} cx={x} cy="288" r="2.2" fill={STROKE} stroke="none" />)}
-      {/* clan mon (crest) in center of chest */}
-      <circle cx="300" cy="266" r="13" {...reg(fills, onRegion, 'mon')} />
-      <path d="M 290 266 L 310 266 M 300 256 L 300 276 M 293 259 L 307 273 M 307 259 L 293 273" stroke={STROKE} strokeWidth="1.6" fill="none" />
-
-      {/* sode (shoulder armor) */}
-      <path d="M 196 226 L 240 226 L 240 290 L 196 290 Z" {...reg(fills, onRegion, 'sode-l')} />
-      <line x1="196" y1="242" x2="240" y2="242" stroke={STROKE} strokeWidth="1.4" />
-      <line x1="196" y1="258" x2="240" y2="258" stroke={STROKE} strokeWidth="1.4" />
-      <line x1="196" y1="274" x2="240" y2="274" stroke={STROKE} strokeWidth="1.4" />
-      <path d="M 360 226 L 404 226 L 404 290 L 360 290 Z" {...reg(fills, onRegion, 'sode-r')} />
-      <line x1="360" y1="242" x2="404" y2="242" stroke={STROKE} strokeWidth="1.4" />
-      <line x1="360" y1="258" x2="404" y2="258" stroke={STROKE} strokeWidth="1.4" />
-      <line x1="360" y1="274" x2="404" y2="274" stroke={STROKE} strokeWidth="1.4" />
-
-      {/* arms (armored sleeves — kote) */}
-      <path d="M 204 290 Q 196 320 200 360 L 220 360 Q 222 326 224 296 Z" {...reg(fills, onRegion, 'arm-l')} />
-      <path d="M 396 290 Q 404 320 400 360 L 380 360 Q 378 326 376 296 Z" {...reg(fills, onRegion, 'arm-r')} />
-      {/* hands */}
-      <ellipse cx="210" cy="370" rx="10" ry="8" {...reg(fills, onRegion, 'hand-l')} />
-      <ellipse cx="390" cy="370" rx="10" ry="8" {...reg(fills, onRegion, 'hand-r')} />
-
-      {/* katana held at left side, blade tip toward ground */}
-      {/* scabbard (saya) */}
-      <path d="M 184 358 L 210 358 L 240 470 L 218 470 Z" {...reg(fills, onRegion, 'saya')} />
-      <line x1="200" y1="392" x2="226" y2="392" stroke={STROKE} strokeWidth="1.4" />
-      <line x1="206" y1="424" x2="232" y2="424" stroke={STROKE} strokeWidth="1.4" />
-      {/* tsuba (guard) */}
-      <ellipse cx="200" cy="356" rx="22" ry="6" {...reg(fills, onRegion, 'tsuba')} />
-      {/* tsuka (hilt) */}
-      <rect x="184" y="320" width="32" height="36" {...reg(fills, onRegion, 'tsuka')} />
-      <line x1="184" y1="328" x2="216" y2="328" stroke={STROKE} strokeWidth="1.4" />
-      <line x1="184" y1="338" x2="216" y2="338" stroke={STROKE} strokeWidth="1.4" />
-      <line x1="184" y1="348" x2="216" y2="348" stroke={STROKE} strokeWidth="1.4" />
-      {/* pommel */}
-      <ellipse cx="200" cy="320" rx="16" ry="5" {...reg(fills, onRegion, 'pommel')} />
-
-      {/* neck */}
-      <path d="M 286 192 L 314 192 L 316 224 L 284 224 Z" {...reg(fills, onRegion, 'neck')} />
-
-      {/* face (visible above mempo line) */}
-      <ellipse cx="300" cy="172" rx="30" ry="32" {...reg(fills, onRegion, 'face')} />
-      {/* eyes — fierce */}
-      <path d="M 282 168 Q 290 162 298 168" fill="none" stroke={STROKE} strokeWidth="2.4" />
-      <path d="M 302 168 Q 310 162 318 168" fill="none" stroke={STROKE} strokeWidth="2.4" />
-      <circle cx="290" cy="172" r="2.4" fill={STROKE} stroke="none" />
-      <circle cx="310" cy="172" r="2.4" fill={STROKE} stroke="none" />
-      {/* eyebrows — angled, fierce */}
-      <path d="M 278 158 L 296 156" stroke={STROKE} strokeWidth="3" fill="none" />
-      <path d="M 304 156 L 322 158" stroke={STROKE} strokeWidth="3" fill="none" />
-      {/* mempo (lower face mask) — covers nose & mouth */}
-      <path d="M 274 180 Q 274 204 300 208 Q 326 204 326 180 Q 326 196 300 196 Q 274 196 274 180 Z" {...reg(fills, onRegion, 'mempo')} />
-      {/* mempo mustache details */}
-      <path d="M 282 196 Q 290 200 298 196" fill="none" stroke={STROKE} strokeWidth="1.6" />
-      <path d="M 302 196 Q 310 200 318 196" fill="none" stroke={STROKE} strokeWidth="1.6" />
-
-      {/* ---- kabuto (helmet) ---- */}
-      {/* helmet dome */}
-      <path d="M 260 140 Q 260 92 300 86 Q 340 92 340 140 Z" {...reg(fills, onRegion, 'kabuto-dome')} />
-      {/* shikoro (neck guard flaring out at sides under brim) */}
-      <path d="M 248 140 Q 240 178 252 196 L 270 192 L 270 140 Z" {...reg(fills, onRegion, 'shikoro-l')} />
-      <path d="M 352 140 Q 360 178 348 196 L 330 192 L 330 140 Z" {...reg(fills, onRegion, 'shikoro-r')} />
-      {/* helmet brim (front) */}
-      <path d="M 256 138 L 344 138 L 340 152 L 260 152 Z" {...reg(fills, onRegion, 'kabuto-brim')} />
-
-      {/* kuwagata (horns) — curving up and outward */}
+      {/* ---- SAMURAI ---- */}
+      {/* scabbard, worn at his left hip */}
+      <path d="M 366 338 L 382 328 L 474 446 L 458 458 Z" {...reg(fills, onRegion, 'saya')} />
+      {/* legs: wide trousers, shin guards and sandals */}
+      <path d="M 238 498 L 276 498 L 280 516 L 224 516 Q 226 500 238 498 Z" {...reg(fills, onRegion, 'foot-l')} />
+      <path d="M 238 498 L 276 498 L 280 516 L 224 516 Q 226 500 238 498 Z" transform="matrix(-1 0 0 1 600 0)" {...reg(fills, onRegion, 'foot-r')} />
+      <path d="M 236 452 L 280 452 L 274 502 L 242 502 Z" {...reg(fills, onRegion, 'shin-l')} />
+      <path d="M 236 452 L 280 452 L 274 502 L 242 502 Z" transform="matrix(-1 0 0 1 600 0)" {...reg(fills, onRegion, 'shin-r')} />
+      <path d="M 224 388 L 299 390 L 290 460 Q 256 476 222 460 Z" {...reg(fills, onRegion, 'hakama-l')} />
+      <path d="M 224 388 L 299 390 L 290 460 Q 256 476 222 460 Z" transform="matrix(-1 0 0 1 600 0)" {...reg(fills, onRegion, 'hakama-r')} />
+      <path d="M 246 398 L 242 462 M 270 398 L 268 464 M 354 398 L 358 462 M 330 398 L 332 464 M 252 474 L 254 500 M 264 474 L 263 500 M 348 474 L 346 500 M 336 474 L 337 500" fill="none" strokeWidth="1.6" style={{ pointerEvents: 'none' }} />
+      {/* armor skirt: five hanging plates */}
+      <path d="M 238.0 334 L 262.8 334 L 247.2 396 L 212.0 396 Z" {...reg(fills, onRegion, 'kusazuri-0')} />
+      <path d="M 262.8 334 L 287.6 334 L 282.4 396 L 247.2 396 Z" {...reg(fills, onRegion, 'kusazuri-1')} />
+      <path d="M 287.6 334 L 312.4 334 L 317.6 396 L 282.4 396 Z" {...reg(fills, onRegion, 'kusazuri-2')} />
+      <path d="M 312.4 334 L 337.2 334 L 352.8 396 L 317.6 396 Z" {...reg(fills, onRegion, 'kusazuri-3')} />
+      <path d="M 337.2 334 L 362.0 334 L 388.0 396 L 352.8 396 Z" {...reg(fills, onRegion, 'kusazuri-4')} />
+      <path d="M 233 348 L 367 348 M 227 363 L 373 363 M 220 379 L 380 379" fill="none" strokeWidth="1.6" style={{ pointerEvents: 'none' }} />
+      {/* chest armor with a family crest */}
+      <path d="M 246 228 Q 300 246 354 228 L 364 322 Q 300 336 236 322 Z" {...reg(fills, onRegion, 'do-plate')} />
+      <path d="M 244 254 Q 300 270 356 254 M 241 282 Q 300 298 359 282 M 238 306 Q 300 322 362 306" fill="none" strokeWidth="1.6" style={{ pointerEvents: 'none' }} />
+      <circle cx="300" cy="278" r="19" {...reg(fills, onRegion, 'mon')} />
+      <path d="M 300 278 m 0 -13 l 0 26 M 289 271.5 l 22 13 M 289 284.5 l 22 -13" fill="none" strokeWidth="2" style={{ pointerEvents: 'none' }} />
+      <path d="M 235 318 Q 300 334 365 318 L 367 338 Q 300 354 233 338 Z" {...reg(fills, onRegion, 'obi')} />
+      <path d="M 284 326 L 316 326 L 320 346 L 280 346 Z" {...reg(fills, onRegion, 'obi-knot')} />
+      {/* sword in his right hand */}
+      <path d="M 164 346 Q 162 214 130 96 Q 164 150 174 232 Q 182 290 180 346 Z" {...reg(fills, onRegion, 'katana-blade')} />
+      <path d="M 188 306 Q 164 338 164 372 L 190 392 Q 214 356 230 318 Z" {...reg(fills, onRegion, 'arm-l')} />
+      <path d="M 412 306 Q 432 340 424 380 L 400 384 Q 394 350 370 318 Z" {...reg(fills, onRegion, 'arm-r')} />
+      <path d="M 164 354 L 180 354 L 184 428 L 168 428 Z" {...reg(fills, onRegion, 'tsuka')} />
+      <path d="M 167 402 L 182 412 M 182 402 L 168 412 M 168 416 L 183 426 M 183 416 L 168 426" fill="none" strokeWidth="1.6" style={{ pointerEvents: 'none' }} />
+      <ellipse cx="172" cy="350" rx="21" ry="6" {...reg(fills, onRegion, 'tsuba')} />
+      <circle cx="176" cy="384" r="14" {...reg(fills, onRegion, 'hand-l')} />
+      <circle cx="412" cy="392" r="14" {...reg(fills, onRegion, 'hand-r')} />
+      <path d="M 166 380 L 187 380 M 165 387 L 188 387" fill="none" strokeWidth="1.4" style={{ pointerEvents: 'none' }} />
+      {/* shoulder guards */}
+      <path d="M 252 224 Q 208 220 192 242 L 178 316 Q 206 330 234 324 Z" {...reg(fills, onRegion, 'sode-l')} />
+      <path d="M 252 224 Q 208 220 192 242 L 178 316 Q 206 330 234 324 Z" transform="matrix(-1 0 0 1 600 0)" {...reg(fills, onRegion, 'sode-r')} />
+      <path d="M 189 256 Q 216 268 246 256 M 186 274 Q 212 286 242 276 M 182 294 Q 208 308 238 300 M 411 256 Q 384 268 354 256 M 414 274 Q 388 286 358 276 M 418 294 Q 392 308 362 300" fill="none" strokeWidth="1.6" style={{ pointerEvents: 'none' }} />
+      {/* face, with an iron mask over the mouth */}
+      <path d="M 274 206 L 326 206 L 334 236 Q 300 248 266 236 Z" {...reg(fills, onRegion, 'neck')} />
+      <path d="M 266 154 L 334 154 L 334 190 Q 300 204 266 190 Z" {...reg(fills, onRegion, 'face')} />
+      <path d="M 274 164 L 292 170 M 326 164 L 308 170" fill="none" strokeWidth="3.4" style={{ pointerEvents: 'none' }} />
+      <path d="M 276 178 Q 285 171 294 179 M 324 178 Q 315 171 306 179" fill="none" strokeWidth="2" style={{ pointerEvents: 'none' }} />
+      <circle cx="286" cy="178" r="2.8" fill={STROKE} stroke="none" style={{ pointerEvents: 'none' }} />
+      <circle cx="314" cy="178" r="2.8" fill={STROKE} stroke="none" style={{ pointerEvents: 'none' }} />
+      <path d="M 266 186 Q 284 196 294 184 L 300 178 L 306 184 Q 316 196 334 186 Q 334 220 300 230 Q 266 220 266 186 Z" {...reg(fills, onRegion, 'mempo')} />
+      <path d="M 286 206 Q 300 200 314 206 M 288 214 L 312 214" fill="none" strokeWidth="2" style={{ pointerEvents: 'none' }} />
+      {/* helmet */}
+      <path d="M 246 148 L 270 158 L 268 212 L 218 218 Q 234 186 246 148 Z" {...reg(fills, onRegion, 'shikoro-l')} />
+      <path d="M 246 148 L 270 158 L 268 212 L 218 218 Q 234 186 246 148 Z" transform="matrix(-1 0 0 1 600 0)" {...reg(fills, onRegion, 'shikoro-r')} />
+      <path d="M 240 170 L 269 176 M 230 194 L 268 196 M 360 170 L 331 176 M 370 194 L 332 196" fill="none" strokeWidth="1.6" style={{ pointerEvents: 'none' }} />
+      <path d="M 248 150 Q 246 82 300 76 Q 354 82 352 150 Z" {...reg(fills, onRegion, 'kabuto-dome')} />
+      <path d="M 278 82 Q 266 108 266 142 M 322 82 Q 334 108 334 142" fill="none" strokeWidth="1.6" style={{ pointerEvents: 'none' }} />
+      <path d="M 238 154 Q 300 124 362 154 L 354 170 Q 300 146 246 170 Z" {...reg(fills, onRegion, 'kabuto-brim')} />
       <g style={alive ? { animation: 'glow-pulse 2.6s ease-in-out infinite' } : null}>
-        <path d="M 268 110 Q 240 86 224 56 Q 246 76 268 96 Z" {...reg(fills, onRegion, 'horn-l')} />
-        <path d="M 332 110 Q 360 86 376 56 Q 354 76 332 96 Z" {...reg(fills, onRegion, 'horn-r')} />
+      <path d="M 292 134 Q 236 116 234 36 Q 256 92 300 114 Z" {...reg(fills, onRegion, 'horn-l')} />
+      <path d="M 292 134 Q 236 116 234 36 Q 256 92 300 114 Z" transform="matrix(-1 0 0 1 600 0)" {...reg(fills, onRegion, 'horn-r')} />
       </g>
-      {/* maedate — central front crest (sun disc) */}
-      <circle cx="300" cy="112" r="12" {...reg(fills, onRegion, 'maedate')} />
-
+      <circle cx="300" cy="118" r="16" {...reg(fills, onRegion, 'maedate')} />
       {/* banner */}
-      <rect x="170" y="540" width="260" height="34" rx="6" {...reg(fills, onRegion, 'banner')} />
-      <text x="300" y="563" textAnchor="middle" fontFamily="Fraunces, serif" fontSize="17" fontWeight="800" fill={STROKE} stroke="none" style={{ pointerEvents: 'none' }}>侍 · THE SAMURAI</text>
+      <rect x="185" y="530" width="230" height="38" rx="6" {...reg(fills, onRegion, 'banner')} />
+      <text x="300" y="556" textAnchor="middle" fontFamily="Fraunces, serif" fontSize="20" fontWeight="800" fill={STROKE} stroke="none" style={{ pointerEvents: 'none' }}>侍 · THE SAMURAI</text>
     </svg>
   );
 }
@@ -458,7 +403,7 @@ const JAPAN_PAGES = [
     readingLevel: { lexile: 800, gradeBand: '4–5', guidedReading: 'O', wordCount: 26, complexity: 'Challenging' },
     keyVocab: ['samurai', 'katana', 'shogun', 'honor', 'kabuto'],
     standards: ['RI.4.4', 'RI.4.1', 'L.4.4', 'SL.4.2'],
-    regions: ['background','bamboo','bamboo-leaf-1','bamboo-leaf-2','branch','blossom-1','blossom-2','blossom-3','blossom-4','tatami','foot-l','foot-r','hakama-l','hakama-r','hakama-c','kusazuri-0','kusazuri-1','kusazuri-2','kusazuri-3','kusazuri-4','obi','obi-knot','do-plate','mon','sode-l','sode-r','arm-l','arm-r','hand-l','hand-r','saya','tsuba','tsuka','pommel','neck','face','mempo','kabuto-dome','shikoro-l','shikoro-r','kabuto-brim','horn-l','horn-r','maedate','banner'],
+    regions: ['background','tatami','bamboo','bamboo-2','bamboo-leaf-1','bamboo-leaf-2','bamboo-leaf-3','bamboo-leaf-4','branch','blossom-1','blossom-2','blossom-3','blossom-4','saya','foot-l','foot-r','shin-l','shin-r','hakama-l','hakama-r','kusazuri-0','kusazuri-1','kusazuri-2','kusazuri-3','kusazuri-4','do-plate','mon','obi','obi-knot','katana-blade','arm-l','arm-r','tsuka','tsuba','hand-l','hand-r','sode-l','sode-r','neck','face','mempo','shikoro-l','shikoro-r','kabuto-dome','kabuto-brim','horn-l','horn-r','maedate','banner'],
     quest: {
       heading: 'The Code of the Warrior',
       author: 'Feudal Japan · Bushidō',

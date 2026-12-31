@@ -223,59 +223,44 @@ function RosieSVG({ fills, onRegion, alive }) {
       {/* poster yellow background */}
       <rect x="20" y="20" width="560" height="560" rx="28" {...reg(fills, onRegion, 'bg')} />
       {/* speech bubble */}
-      <path d="M 60 60 L 540 60 Q 560 60 560 80 L 560 162 Q 560 182 540 182 L 400 182 L 380 212 L 380 182 L 60 182 Q 40 182 40 162 L 40 80 Q 40 60 60 60 Z" {...reg(fills, onRegion, 'speech')} />
-      <text x="300" y="140" textAnchor="middle" fontFamily="Fraunces, serif" fontWeight="900" fontSize="44" fill={STROKE} stroke="none" letterSpacing="-0.02em" style={{ pointerEvents: 'none' }}>WE CAN DO IT!</text>
-      {/* denim shirt body */}
-      <path d="M 180 460 L 420 460 L 420 580 L 180 580 Z" {...reg(fills, onRegion, 'shirt-body')} />
-      {/* V-neck */}
-      <path d="M 248 460 L 300 522 L 352 460 Z" {...reg(fills, onRegion, 'shirt-vee')} />
-      <path d="M 224 460 L 248 460 L 300 510 L 268 470 Z" {...reg(fills, onRegion, 'collar-l')} />
-      <path d="M 376 460 L 352 460 L 300 510 L 332 470 Z" {...reg(fills, onRegion, 'collar-r')} />
-      {/* buttons (non-colorable) */}
-      <circle cx="300" cy="540" r="3" fill={STROKE} stroke="none" />
-      <circle cx="300" cy="562" r="3" fill={STROKE} stroke="none" />
-      {/* ---- flexed arm — gently bobs ---- */}
-      <g style={alive ? { animation: 'gentle-bob 2.8s ease-in-out infinite', transformOrigin: '420px 360px' } : null}>
-        {/* bicep — outer curve up */}
-        <path d="M 376 460 Q 484 444 504 348 Q 514 280 466 244 L 420 280 Q 462 304 462 350 Q 462 410 396 444 Z" {...reg(fills, onRegion, 'bicep')} />
-        {/* sleeve roll at shoulder/bicep base */}
-        <path d="M 360 432 Q 414 412 472 408 L 478 460 Q 432 472 360 466 Z" {...reg(fills, onRegion, 'sleeve-roll')} />
-        {/* forearm — back to the fist */}
-        <path d="M 466 244 Q 484 204 444 192 Q 406 184 388 232 Q 400 248 422 250 Q 444 248 466 244 Z" {...reg(fills, onRegion, 'forearm')} />
-        {/* fist */}
-        <circle cx="412" cy="196" r="22" {...reg(fills, onRegion, 'fist')} />
-        <line x1="402" y1="190" x2="416" y2="190" stroke={STROKE} strokeWidth="1.5" />
-        <line x1="402" y1="200" x2="416" y2="200" stroke={STROKE} strokeWidth="1.5" />
-        <line x1="402" y1="210" x2="416" y2="210" stroke={STROKE} strokeWidth="1.5" />
+      <path d="M 60 44 L 540 44 Q 560 44 560 64 L 560 136 Q 560 156 540 156 L 290 156 L 292 190 L 254 156 L 60 156 Q 40 156 40 136 L 40 64 Q 40 44 60 44 Z" {...reg(fills, onRegion, 'speech')} />
+      <text x="300" y="116" textAnchor="middle" fontFamily="Fraunces, serif" fontWeight="900" fontSize="44" fill={STROKE} stroke="none" letterSpacing="-0.02em" style={{ pointerEvents: 'none' }}>WE CAN DO IT!</text>
+      {/* work shirt */}
+      <path d="M 236 580 L 238 452 Q 262 432 306 426 L 378 426 Q 462 438 492 494 L 514 580 Z" {...reg(fills, onRegion, 'shirt-body')} />
+      <path d="M 462 580 Q 462 530 450 500" fill="none" strokeWidth="1.6" style={{ pointerEvents: 'none' }} />
+      {/* raised arm, bent at the elbow */}
+      <g style={alive ? { animation: 'gentle-bob 2.8s ease-in-out infinite' } : null}>
+      <path d="M 246 446 Q 216 410 184 440 L 118 452 Q 100 498 132 522 Q 178 544 250 534 Z" {...reg(fills, onRegion, 'bicep')} />
+      <path d="M 112 484 Q 102 398 134 324 L 180 324 Q 198 392 184 446 Q 172 486 142 496 Q 118 500 112 484 Z" {...reg(fills, onRegion, 'forearm')} />
+      <path d="M 124 330 Q 112 284 126 264 Q 156 248 188 262 Q 202 284 190 330 Q 156 342 124 330 Z" {...reg(fills, onRegion, 'fist')} />
+      <path d="M 140 260 L 141 290 M 157 256 L 157 290 M 174 258 L 173 290 M 124 290 Q 156 298 194 288 M 192 302 Q 168 298 150 310 Q 148 320 158 320" fill="none" strokeWidth="2" style={{ pointerEvents: 'none' }} />
+      <path d="M 236 440 Q 250 428 268 432 L 286 538 Q 268 550 246 544 Q 226 492 236 440 Z" {...reg(fills, onRegion, 'sleeve-roll')} />
+      <path d="M 250 434 Q 246 490 264 546" fill="none" strokeWidth="1.6" style={{ pointerEvents: 'none' }} />
       </g>
-      {/* face */}
-      <ellipse cx="266" cy="368" rx="52" ry="64" {...reg(fills, onRegion, 'face')} />
-      {/* hair under bandana */}
-      <path d="M 214 336 Q 214 302 236 302 L 266 302 L 266 340 Q 244 342 214 336 Z" {...reg(fills, onRegion, 'hair-l')} />
-      <path d="M 318 336 Q 318 302 296 302 L 266 302 L 266 340 Q 288 342 318 336 Z" {...reg(fills, onRegion, 'hair-r')} />
-      {/* bandana */}
-      <path d="M 210 294 Q 206 250 236 244 L 304 244 Q 332 250 326 294 L 320 336 L 216 336 Z" {...reg(fills, onRegion, 'bandana')} />
-      {/* knot at top */}
-      <path d="M 264 244 Q 268 222 286 220 Q 302 224 296 244 Q 286 236 264 244 Z" {...reg(fills, onRegion, 'bandana-knot')} />
+      {/* neck and collar */}
+      <path d="M 312 384 L 370 384 L 376 432 L 342 474 L 306 432 Z" {...reg(fills, onRegion, 'neck')} />
+      <path d="M 308 420 L 280 436 L 318 492 L 342 466 Z" {...reg(fills, onRegion, 'collar-l')} />
+      <path d="M 374 420 L 404 436 L 366 492 L 342 466 Z" {...reg(fills, onRegion, 'collar-r')} />
+      <circle cx="342" cy="506" r="3.4" fill={STROKE} stroke="none" style={{ pointerEvents: 'none' }} />
+      <circle cx="430" cy="486" r="17" {...reg(fills, onRegion, 'badge')} />
+      <StarShape cx={430} cy={487} size={11} id="badge-star" fills={fills} onRegion={onRegion} />
+      {/* head */}
+      <path d="M 288 312 Q 284 372 308 396 Q 340 422 372 396 Q 396 372 392 312 Q 340 280 288 312 Z" {...reg(fills, onRegion, 'face')} />
+      <path d="M 286 340 Q 270 284 340 278 Q 332 314 286 340 Z" {...reg(fills, onRegion, 'hair-l')} />
+      <path d="M 394 340 Q 410 284 340 278 Q 348 314 394 340 Z" {...reg(fills, onRegion, 'hair-r')} />
+      <path d="M 280 322 Q 262 224 340 218 Q 418 224 400 322 Q 396 292 340 288 Q 284 292 280 322 Z" {...reg(fills, onRegion, 'bandana')} />
+      <path d="M 340 224 Q 302 216 308 188 Q 332 180 341 210 Q 350 180 376 188 Q 380 216 340 224 Z" {...reg(fills, onRegion, 'bandana-knot')} />
       {/* polka dots — non-colorable */}
-      {[[228,266],[252,290],[278,266],[302,290],[262,312],[294,312]].map(([cx,cy], i) => (
-        <circle key={i} cx={cx} cy={cy} r="3.4" fill="#FFFDF5" stroke={STROKE} strokeWidth="1" />
-      ))}
-      {/* face features */}
-      <path d="M 240 354 Q 250 348 260 354" fill="none" stroke={STROKE} strokeWidth="2" />
-      <circle cx="252" cy="356" r="2.5" fill={STROKE} stroke="none" />
-      <path d="M 276 354 Q 286 348 296 354" fill="none" stroke={STROKE} strokeWidth="2" />
-      <circle cx="288" cy="356" r="2.5" fill={STROKE} stroke="none" />
-      {/* eyebrows */}
-      <path d="M 240 342 Q 252 338 262 344" fill="none" stroke={STROKE} strokeWidth="2.4" />
-      <path d="M 276 344 Q 286 338 300 342" fill="none" stroke={STROKE} strokeWidth="2.4" />
-      {/* nose */}
-      <path d="M 264 370 L 260 392 Q 266 396 272 392 L 268 370" fill="none" stroke={STROKE} strokeWidth="1.6" />
-      {/* lips */}
-      <path d="M 248 416 Q 266 422 284 416 Q 278 428 266 428 Q 254 428 248 416 Z" {...reg(fills, onRegion, 'lips')} />
+      {[[296, 268], [318, 244], [340, 266], [362, 244], [386, 268], [312, 284], [368, 282]].map(([cx, cy]) => <circle key={`${cx}-${cy}`} cx={cx} cy={cy} r="5" fill="#fff" strokeWidth="1.4" style={{ pointerEvents: 'none' }} />)}
+      <circle cx="318" cy="348" r="3.6" fill={STROKE} stroke="none" style={{ pointerEvents: 'none' }} />
+      <circle cx="364" cy="348" r="3.6" fill={STROKE} stroke="none" style={{ pointerEvents: 'none' }} />
+      <path d="M 304 334 Q 316 326 328 333 M 354 333 Q 366 326 378 334" fill="none" strokeWidth="3" style={{ pointerEvents: 'none' }} />
+      <path d="M 308 349 Q 318 339 329 348 M 353 348 Q 364 339 374 349 M 341 350 L 336 368 Q 341 372 347 368" fill="none" strokeWidth="2" style={{ pointerEvents: 'none' }} />
+      <path d="M 320 384 Q 332 376 341 381 Q 350 376 362 384 Q 341 402 320 384 Z" {...reg(fills, onRegion, 'lips')} />
+      <path d="M 322 384 Q 341 389 360 384" fill="none" strokeWidth="1.6" style={{ pointerEvents: 'none' }} />
       {/* banner */}
-      <rect x="190" y="546" width="220" height="30" rx="5" {...reg(fills, onRegion, 'banner')} />
-      <text x="300" y="567" textAnchor="middle" fontFamily="Fraunces, serif" fontSize="17" fontWeight="800" fill={STROKE} stroke="none" style={{ pointerEvents: 'none' }}>HOMEFRONT · 1942</text>
+      <rect x="185" y="530" width="230" height="38" rx="6" {...reg(fills, onRegion, 'banner')} />
+      <text x="300" y="556" textAnchor="middle" fontFamily="Fraunces, serif" fontSize="20" fontWeight="800" fill={STROKE} stroke="none" style={{ pointerEvents: 'none' }}>HOMEFRONT · 1942</text>
     </svg>
   );
 }
@@ -395,7 +380,7 @@ const US_HISTORY_PAGES = [
     bgPreview: '#FFD23F',
     fact: "During World War II, more than 6 million women joined the workforce, and many of them built planes, ships, and tanks. 'Rosie the Riveter' came to stand for all of them.",
     Component: RosieSVG,
-    regions: ['bg','speech','shirt-body','shirt-vee','collar-l','collar-r','bicep','sleeve-roll','forearm','fist','face','hair-l','hair-r','bandana','bandana-knot','lips','banner'],
+    regions: ['bg','speech','shirt-body','bicep','forearm','fist','sleeve-roll','neck','collar-l','collar-r','badge','badge-star','face','hair-l','hair-r','bandana','bandana-knot','lips','banner'],
     readingLevel: { lexile: 600, gradeBand: '2–3', guidedReading: 'K', wordCount: 18, complexity: 'Easy' },
     keyVocab: ['homefront', 'factory', 'rivet', 'together'],
     standards: ['RI.2.4', 'RI.2.1', 'SL.2.2'],

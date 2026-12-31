@@ -153,133 +153,70 @@ function MaasaiSVG({ fills, onRegion, alive }) {
     <svg viewBox="0 0 600 600" width="100%" height="100%" stroke={STROKE} strokeWidth={STROKE_W} strokeLinejoin="round" strokeLinecap="round">
       {/* sunset sky */}
       <rect x="20" y="20" width="560" height="560" rx="28" {...reg(fills, onRegion, 'sky')} />
-      {/* setting sun */}
-      <g style={alive ? { animation: 'sun-pulse 3s ease-in-out infinite', transformOrigin: '460px 300px' } : null}>
-        <circle cx="460" cy="300" r="62" {...reg(fills, onRegion, 'sun')} />
+      <g style={alive ? { animation: 'sun-pulse 3s ease-in-out infinite', transformOrigin: '108px 176px' } : null}>
+      <circle cx="108" cy="176" r="52" {...reg(fills, onRegion, 'sun')} />
       </g>
-
-      {/* Kilimanjaro silhouette far back */}
-      <path d="M 20 340 L 200 240 L 280 280 L 580 340 L 580 380 L 20 380 Z" {...reg(fills, onRegion, 'kilimanjaro')} />
-      {/* snow cap */}
-      <path d="M 184 252 L 216 252 L 222 268 L 178 268 Z" {...reg(fills, onRegion, 'snow-cap')} />
-
-      {/* savanna ground (rolling) */}
-      <path d="M 20 380 Q 200 360 380 380 Q 480 370 580 380 L 580 580 L 20 580 Z" {...reg(fills, onRegion, 'savanna')} />
-      {/* grass tufts — non-colorable */}
-      {[60,150,230,330,410,500].map((x,i) => (
-        <path key={`gt-${i}`} d={`M ${x} 478 L ${x+4} 466 L ${x+8} 478 L ${x+12} 466 L ${x+16} 478`} fill="none" stroke={STROKE} strokeWidth="1.6" />
-      ))}
-
-      {/* acacia tree — umbrella canopy, far right */}
-      <path d="M 530 540 Q 534 470 524 400 Q 538 470 546 540 Z" {...reg(fills, onRegion, 'acacia-trunk')} />
-      <path d="M 480 400 Q 480 376 504 372 Q 540 360 580 376 Q 580 400 540 400 Q 504 400 480 400 Z" {...reg(fills, onRegion, 'acacia-canopy')} />
-      {/* branch detail lines */}
-      <line x1="540" y1="404" x2="500" y2="384" stroke={STROKE} strokeWidth="1.4" />
-      <line x1="540" y1="404" x2="552" y2="382" stroke={STROKE} strokeWidth="1.4" />
-      <line x1="540" y1="404" x2="570" y2="386" stroke={STROKE} strokeWidth="1.4" />
-
-      {/* secondary acacia far away (left horizon) */}
-      <path d="M 90 380 Q 92 360 88 340 Q 94 360 96 380 Z" {...reg(fills, onRegion, 'acacia-trunk-far')} />
-      <path d="M 70 340 Q 70 326 84 324 Q 100 320 114 326 Q 114 340 100 340 Q 84 340 70 340 Z" {...reg(fills, onRegion, 'acacia-canopy-far')} />
-
-      {/* ---- MAASAI WARRIOR — tall slim figure, frontal ---- */}
-      {/* legs — bare */}
-      <rect x="248" y="372" width="20" height="98" {...reg(fills, onRegion, 'leg-l')} />
-      <rect x="282" y="372" width="20" height="98" {...reg(fills, onRegion, 'leg-r')} />
-      {/* knee lines */}
-      <line x1="248" y1="416" x2="268" y2="416" stroke={STROKE} strokeWidth="1.4" />
-      <line x1="282" y1="416" x2="302" y2="416" stroke={STROKE} strokeWidth="1.4" />
-      {/* feet/sandals */}
-      <ellipse cx="258" cy="478" rx="14" ry="6" {...reg(fills, onRegion, 'sandal-l')} />
-      <ellipse cx="292" cy="478" rx="14" ry="6" {...reg(fills, onRegion, 'sandal-r')} />
-      <line x1="252" y1="472" x2="266" y2="476" stroke={STROKE} strokeWidth="1.4" />
-      <line x1="286" y1="472" x2="300" y2="476" stroke={STROKE} strokeWidth="1.4" />
-      {/* anklet beads */}
-      <rect x="246" y="466" width="24" height="4" {...reg(fills, onRegion, 'anklet-l')} />
-      <rect x="280" y="466" width="24" height="4" {...reg(fills, onRegion, 'anklet-r')} />
-
-      {/* red shuka (cloth wrap from shoulder to thigh) */}
-      <path d="M 226 230 L 326 230 L 348 376 L 204 376 Z" {...reg(fills, onRegion, 'shuka')} />
-      {/* shuka plaid pattern lines (signature checkered red) — non-colorable */}
-      <line x1="220" y1="266" x2="346" y2="266" stroke={STROKE} strokeWidth="1.6" />
-      <line x1="218" y1="304" x2="350" y2="304" stroke={STROKE} strokeWidth="1.6" />
-      <line x1="216" y1="340" x2="352" y2="340" stroke={STROKE} strokeWidth="1.6" />
-      <line x1="248" y1="230" x2="244" y2="376" stroke={STROKE} strokeWidth="1.4" />
-      <line x1="280" y1="230" x2="280" y2="376" stroke={STROKE} strokeWidth="1.4" />
-      <line x1="312" y1="230" x2="316" y2="376" stroke={STROKE} strokeWidth="1.4" />
-
-      {/* one shoulder bare — drape over right shoulder only */}
-      <path d="M 314 224 L 332 224 L 330 250 L 308 246 Z" {...reg(fills, onRegion, 'shuka-shoulder')} />
-
-      {/* right arm — at side */}
-      <path d="M 326 240 Q 350 270 348 340 L 332 340 Q 326 290 320 268 Z" {...reg(fills, onRegion, 'arm-r')} />
-      <ellipse cx="340" cy="346" rx="9" ry="8" {...reg(fills, onRegion, 'hand-r')} />
-
-      {/* left arm — extended, holding spear */}
-      <path d="M 226 240 Q 200 250 198 296 L 214 296 Q 220 268 234 256 Z" {...reg(fills, onRegion, 'arm-l')} />
-      <ellipse cx="206" cy="304" rx="9" ry="8" {...reg(fills, onRegion, 'hand-l')} />
-
-      {/* spear — vertical, held in left hand */}
-      <line x1="208" y1="60" x2="208" y2="540" stroke={STROKE} strokeWidth="3" />
-      <path d="M 200 60 L 208 30 L 216 60 Z" {...reg(fills, onRegion, 'spear-tip')} />
-
-      {/* oval shield — large traditional Maasai shield, held in right arm */}
+      {/* Kilimanjaro, with snow on its flat top */}
+      <path d="M 20 392 L 20 380 Q 330 372 400 268 Q 416 254 440 256 Q 470 250 496 256 Q 512 254 524 268 Q 548 310 580 330 L 580 392 Z" {...reg(fills, onRegion, 'kilimanjaro')} />
+      <path d="M 400 268 Q 416 254 440 256 Q 470 250 496 256 Q 512 254 524 268 L 514 290 L 500 274 L 482 298 L 464 276 L 446 298 L 428 274 L 410 288 Z" {...reg(fills, onRegion, 'snow-cap')} />
+      {/* savanna */}
+      <path d="M 20 390 Q 200 372 380 388 Q 480 380 580 388 L 580 552 Q 580 580 552 580 L 48 580 Q 20 580 20 552 Z" {...reg(fills, onRegion, 'savanna')} />
+      <path d="M 60 470 L 64 456 L 68 470 L 74 454 L 78 470 M 130 512 L 134 498 L 138 512 L 144 496 L 148 512 M 400 500 L 404 486 L 408 500 L 414 484 L 418 500 M 430 444 L 434 430 L 438 444 L 444 428 L 448 444" fill="none" strokeWidth="1.6" style={{ pointerEvents: 'none' }} />
+      {/* acacia trees */}
+      <path d="M 84 412 Q 90 384 82 358 L 94 358 Q 98 386 96 412 Z" {...reg(fills, onRegion, 'acacia-trunk-far')} />
+      <path d="M 46 360 Q 46 344 66 342 Q 88 330 112 340 Q 134 342 134 360 Q 90 368 46 360 Z" {...reg(fills, onRegion, 'acacia-canopy-far')} />
+      <path d="M 500 520 Q 510 470 498 434 L 474 408 L 488 404 L 507 424 L 528 402 L 542 406 L 518 436 Q 522 476 524 520 Z" {...reg(fills, onRegion, 'acacia-trunk')} />
+      <path d="M 440 410 Q 434 390 460 384 Q 480 366 510 370 Q 544 364 556 382 Q 578 388 572 410 Q 506 420 440 410 Z" {...reg(fills, onRegion, 'acacia-canopy')} />
+      {/* ---- MAASAI WARRIOR ---- */}
+      {/* spear */}
+      <path d="M 202 104 L 202 520" fill="none" strokeWidth="5" style={{ pointerEvents: 'none' }} />
+      <path d="M 202 34 Q 186 74 202 112 Q 218 74 202 34 Z" {...reg(fills, onRegion, 'spear-tip')} />
+      <path d="M 260 388 L 286 392 L 282 496 L 264 496 Z" {...reg(fills, onRegion, 'leg-l')} />
+      <path d="M 320 388 L 294 392 L 298 496 L 316 496 Z" {...reg(fills, onRegion, 'leg-r')} />
+      <ellipse cx="271" cy="504" rx="19" ry="8" {...reg(fills, onRegion, 'sandal-l')} />
+      <ellipse cx="309" cy="504" rx="19" ry="8" {...reg(fills, onRegion, 'sandal-r')} />
+      <rect x="260" y="474" width="26" height="11" rx="3" {...reg(fills, onRegion, 'anklet-l')} />
+      <rect x="294" y="474" width="26" height="11" rx="3" {...reg(fills, onRegion, 'anklet-r')} />
+      <path d="M 252 214 Q 222 234 208 284 L 194 298 L 210 312 L 226 298 Q 238 266 256 250 Z" {...reg(fills, onRegion, 'arm-l')} />
+      <circle cx="202" cy="304" r="12" {...reg(fills, onRegion, 'hand-l')} />
+      <path d="M 328 214 Q 358 232 368 290 L 348 298 Q 342 266 324 250 Z" {...reg(fills, onRegion, 'arm-r')} />
+      {/* shuka: a bright checked cloth, tied at one shoulder */}
+      <path d="M 248 216 Q 290 200 332 216 L 344 394 Q 290 408 236 394 Z" {...reg(fills, onRegion, 'shuka')} />
+      <path d="M 245 250 Q 290 260 335 250 M 243 288 Q 290 298 337 288 M 240 326 Q 290 338 340 326 M 238 362 Q 290 374 342 362 M 270 210 L 262 400 M 311 210 L 318 400" fill="none" strokeWidth="1.6" style={{ pointerEvents: 'none' }} />
+      <path d="M 306 208 L 334 218 Q 312 316 268 402 L 236 394 Q 292 310 306 208 Z" {...reg(fills, onRegion, 'shuka-shoulder')} />
+      {/* shield */}
       <g style={alive ? { animation: 'gentle-bob 3.4s ease-in-out infinite' } : null}>
-        <ellipse cx="404" cy="350" rx="44" ry="62" {...reg(fills, onRegion, 'shield')} />
-        {/* shield central stripe */}
-        <rect x="396" y="290" width="16" height="120" {...reg(fills, onRegion, 'shield-stripe')} />
-        {/* shield outer band */}
-        <ellipse cx="404" cy="350" rx="44" ry="62" fill="none" stroke={STROKE} strokeWidth="2.4" />
-        <ellipse cx="404" cy="350" rx="34" ry="50" fill="none" stroke={STROKE} strokeWidth="1.6" />
-        {/* shield triangle accents */}
-        <path d="M 388 314 L 376 304 L 388 304 Z" fill={STROKE} stroke="none" />
-        <path d="M 420 314 L 432 304 L 420 304 Z" fill={STROKE} stroke="none" />
-        <path d="M 388 386 L 376 396 L 388 396 Z" fill={STROKE} stroke="none" />
-        <path d="M 420 386 L 432 396 L 420 396 Z" fill={STROKE} stroke="none" />
+      <ellipse cx="390" cy="326" rx="46" ry="76" {...reg(fills, onRegion, 'shield')} />
+      <path d="M 366 286 Q 346 326 366 366 Z M 414 286 Q 434 326 414 366 Z" {...reg(fills, onRegion, 'shield-mark')} />
+      <path d="M 382 251 Q 390 249 398 251 L 398 401 Q 390 403 382 401 Z" {...reg(fills, onRegion, 'shield-stripe')} />
       </g>
-
-      {/* broad beaded collar — Maasai signature */}
+      {/* beaded collar */}
       <g style={alive ? { animation: 'glow-pulse 2.6s ease-in-out infinite' } : null}>
-        <path d="M 244 218 Q 276 240 308 238 Q 332 228 332 222 Q 332 240 308 250 Q 276 256 244 244 Z" {...reg(fills, onRegion, 'collar')} />
-        {/* collar band rows */}
-        <path d="M 250 230 Q 280 246 310 240" fill="none" stroke={STROKE} strokeWidth="1.4" />
-        <path d="M 254 244 Q 282 252 308 246" fill="none" stroke={STROKE} strokeWidth="1.4" />
-        {/* radial bead dots */}
-        {[256,272,288,304].map((x,i) => (
-          <circle key={`bd-${i}`} cx={x} cy={232 + Math.abs(x-280)*0.1} r="2" fill={STROKE} stroke="none" />
-        ))}
+      <ellipse cx="290" cy="212" rx="50" ry="20" {...reg(fills, onRegion, 'collar')} />
+      <ellipse cx="290" cy="209" rx="34" ry="12" {...reg(fills, onRegion, 'collar-inner')} />
       </g>
-
-      {/* neck */}
-      <path d="M 268 196 L 296 196 L 298 222 L 266 222 Z" {...reg(fills, onRegion, 'neck')} />
-
-      {/* head */}
-      <ellipse cx="282" cy="172" rx="28" ry="32" {...reg(fills, onRegion, 'head')} />
-      {/* hair — red-ochre dyed, close-cropped */}
-      <path d="M 256 156 Q 256 140 282 138 Q 308 140 308 156 Q 296 148 282 148 Q 268 148 256 156 Z" {...reg(fills, onRegion, 'hair')} />
-      {/* face features */}
-      <circle cx="272" cy="172" r="2" fill={STROKE} stroke="none" />
-      <circle cx="292" cy="172" r="2" fill={STROKE} stroke="none" />
-      <path d="M 268 162 Q 274 158 280 162" fill="none" stroke={STROKE} strokeWidth="1.4" />
-      <path d="M 284 162 Q 290 158 296 162" fill="none" stroke={STROKE} strokeWidth="1.4" />
-      <path d="M 282 178 L 280 188 Q 282 192 286 190 L 286 180" fill="none" stroke={STROKE} strokeWidth="1.4" />
-      <path d="M 272 196 Q 282 200 292 196" fill="none" stroke={STROKE} strokeWidth="1.6" />
-
-      {/* large stretched earrings (Maasai tradition) */}
-      <ellipse cx="254" cy="186" rx="6" ry="10" {...reg(fills, onRegion, 'earring-l')} />
-      <ellipse cx="310" cy="186" rx="6" ry="10" {...reg(fills, onRegion, 'earring-r')} />
-      {/* earring beads */}
-      <circle cx="254" cy="194" r="2" fill={STROKE} stroke="none" />
-      <circle cx="310" cy="194" r="2" fill={STROKE} stroke="none" />
-
-      {/* small bird flying */}
+      <circle cx="332.0" cy="211.0" r="2" fill={STROKE} stroke="none" style={{ pointerEvents: 'none' }} />
+      <circle cx="326.4" cy="219.0" r="2" fill={STROKE} stroke="none" style={{ pointerEvents: 'none' }} />
+      <circle cx="311.0" cy="224.9" r="2" fill={STROKE} stroke="none" style={{ pointerEvents: 'none' }} />
+      <circle cx="290.0" cy="227.0" r="2" fill={STROKE} stroke="none" style={{ pointerEvents: 'none' }} />
+      <circle cx="269.0" cy="224.9" r="2" fill={STROKE} stroke="none" style={{ pointerEvents: 'none' }} />
+      <circle cx="253.6" cy="219.0" r="2" fill={STROKE} stroke="none" style={{ pointerEvents: 'none' }} />
+      <circle cx="248.0" cy="211.0" r="2" fill={STROKE} stroke="none" style={{ pointerEvents: 'none' }} />
+      <path d="M 278 170 L 302 170 L 304 208 Q 290 215 276 208 Z" {...reg(fills, onRegion, 'neck')} />
+      <path d="M 262 142 Q 262 112 290 110 Q 318 112 318 142 Q 318 178 290 186 Q 262 178 262 142 Z" {...reg(fills, onRegion, 'head')} />
+      <path d="M 261 140 Q 258 104 290 102 Q 322 104 319 140 Q 312 122 290 121 Q 268 122 261 140 Z" {...reg(fills, onRegion, 'hair')} />
+      <ellipse cx="258" cy="166" rx="7" ry="12" {...reg(fills, onRegion, 'earring-l')} />
+      <ellipse cx="322" cy="166" rx="7" ry="12" {...reg(fills, onRegion, 'earring-r')} />
+      <circle cx="279" cy="146" r="2.4" fill={STROKE} stroke="none" style={{ pointerEvents: 'none' }} />
+      <circle cx="301" cy="146" r="2.4" fill={STROKE} stroke="none" style={{ pointerEvents: 'none' }} />
+      <path d="M 272 137 Q 279 133 286 137 M 294 137 Q 301 133 308 137 M 290 147 L 286 158 Q 290 161 294 158 M 280 169 Q 290 176 300 169" fill="none" strokeWidth="1.8" style={{ pointerEvents: 'none' }} />
+      {/* bird */}
       <g style={alive ? { animation: 'gentle-bob 2.6s ease-in-out infinite' } : null}>
-        <path d="M 120 180 Q 130 172 140 180 Q 150 172 160 180" fill="none" stroke={STROKE} strokeWidth="2" />
+      <path d="M 440 150 Q 452 140 464 150 Q 476 140 488 150" fill="none" strokeWidth="2.4" style={{ pointerEvents: 'none' }} />
       </g>
-
       {/* banner */}
-      <rect x="170" y="540" width="260" height="34" rx="6" {...reg(fills, onRegion, 'banner')} />
-      <text x="300" y="563" textAnchor="middle" fontFamily="Fraunces, serif" fontSize="17" fontWeight="800" fill={STROKE} stroke="none" style={{ pointerEvents: 'none' }}>MAASAI WARRIOR · EAST AFRICA</text>
+      <rect x="160" y="530" width="260" height="38" rx="6" {...reg(fills, onRegion, 'banner')} />
+      <text x="290" y="556" textAnchor="middle" fontFamily="Fraunces, serif" fontSize="20" fontWeight="800" fill={STROKE} stroke="none" style={{ pointerEvents: 'none' }}>MAASAI · EAST AFRICA</text>
     </svg>
   );
 }
@@ -555,7 +492,7 @@ const AFRICA_PAGES = [
     readingLevel: { lexile: 780, gradeBand: '3–4', guidedReading: 'O', wordCount: 30, complexity: 'Moderate' },
     keyVocab: ['warrior', 'shuka', 'plains', 'cattle', 'acacia'],
     standards: ['RI.3.7', 'RI.4.4', 'L.4.4', 'SL.3.2'],
-    regions: ['sky','sun','kilimanjaro','snow-cap','savanna','acacia-trunk','acacia-canopy','acacia-trunk-far','acacia-canopy-far','leg-l','leg-r','sandal-l','sandal-r','anklet-l','anklet-r','shuka','shuka-shoulder','arm-r','hand-r','arm-l','hand-l','spear-tip','shield','shield-stripe','collar','neck','head','hair','earring-l','earring-r','banner'],
+    regions: ['sky','sun','kilimanjaro','snow-cap','savanna','acacia-trunk-far','acacia-canopy-far','acacia-trunk','acacia-canopy','spear-tip','leg-l','leg-r','sandal-l','sandal-r','anklet-l','anklet-r','arm-l','hand-l','arm-r','shuka','shuka-shoulder','shield','shield-mark','shield-stripe','collar','collar-inner','neck','head','hair','earring-l','earring-r','banner'],
     quest: {
       heading: 'Warrior of the Plains',
       author: 'Maasai Tradition',
