@@ -22,6 +22,9 @@ function shuffle(arr) {
 //                      questSolved, quest, opens, lastOpenedAt, timeMs,
 //                      dice: regions filled by Random and not colored over yet,
 //                      brushed: regions mostly covered by brush strokes }
+// quest: { correct, wrong, solved, first: { blank number: 'right' | 'hint' | 'wrong' } }
+//   first = the first answer ever given for that blank ('hint' = right, after a hint).
+//   Later guesses and replays don't change it.
 
 // How many regions the child colored: filled by hand (white counts) or mostly
 // brushed over. Random's fills don't count until they are colored over.
@@ -128,11 +131,14 @@ function useProgressStore() {
       });
     },
     // Called by the Word Quest on every blank answered (correct or wrong) and on solve.
-    recordQuestEvent(id, type) {
+    recordQuestEvent(id, type, { blank, hinted } = {}) {
       edit(id, m => {
         const cur = m[id] || {};
         const q = cur.quest || { correct: 0, wrong: 0, solved: false };
         const next = { ...q };
+        if (blank !== undefined && !q.solved && !(q.first && q.first[blank])) {
+          next.first = { ...q.first, [blank]: type === 'wrong' ? 'wrong' : hinted ? 'hint' : 'right' };
+        }
         if (type === 'correct') next.correct = q.correct + 1;
         else if (type === 'wrong') next.wrong = q.wrong + 1;
         else if (type === 'solved') next.solved = true;
@@ -203,6 +209,17 @@ function useTimeOnTask(active, pageId, addTime) {
       commit();
     };
   }, [active, pageId]);
+}
+
+// ── Grown-ups PIN ────────────────────────────────────────────
+// Optional 4 digits, set in the dashboard and kept only on this device. It
+// keeps children out; it is not real security (browser tools can read it).
+const PIN_KEY = 'hcb-parent-pin';
+function getParentPin() {
+  try { const p = localStorage.getItem(PIN_KEY); return /^\d{4}$/.test(p) ? p : null; } catch (e) { return null; }
+}
+function setParentPin(pin) { // null removes it; false = this browser can't save
+  try { if (pin) localStorage.setItem(PIN_KEY, pin); else localStorage.removeItem(PIN_KEY); return true; } catch (e) { return false; }
 }
 
 // ── Brush coverage ───────────────────────────────────────────
@@ -453,7 +470,7 @@ function useDialog(onClose) {
     const onKey = (e) => {
       if (e.key === 'Escape') { e.preventDefault(); closeRef.current && closeRef.current(); return; }
       if (e.key !== 'Tab' || !el) return;
-      const items = [...el.querySelectorAll('button, [tabindex="0"]')].filter(n => !n.disabled && n.offsetParent !== null);
+      const items = [...el.querySelectorAll('button, input, [tabindex="0"]')].filter(n => !n.disabled && n.offsetParent !== null);
       if (!items.length) return;
       const first = items[0], last = items[items.length - 1];
       if (e.shiftKey && (document.activeElement === first || document.activeElement === el)) { e.preventDefault(); last.focus(); }
@@ -504,6 +521,7 @@ function useWordQuest({ page, tweaks, onSolved, onQuestEvent }) {
   const [showHint, setShowHint] = React.useState(false);
   const [playingLine, setPlayingLine] = React.useState(null);
   const [isReading, setIsReading] = React.useState(false);
+  const hinted = React.useRef(new Set()); // blanks a hint was shown for
   const [result, setResult] = React.useState(''); // latest news for screen readers
 
   // Speakable version of each line — fill blanks with the picked word or
@@ -557,7 +575,7 @@ function useWordQuest({ page, tweaks, onSolved, onQuestEvent }) {
     setFocusIdx(bi);
     if (word === quest.blanks[bi].answer) {
       if (window.sfx) window.sfx.correct();
-      if (onQuestEvent) onQuestEvent(page.id, 'correct');
+      if (onQuestEvent) onQuestEvent(page.id, 'correct', { blank: bi, hinted: hinted.current.has(bi) });
       const next = { ...picks, [bi]: word };
       setPicks(next);
       setShowHint(false);
@@ -574,7 +592,7 @@ function useWordQuest({ page, tweaks, onSolved, onQuestEvent }) {
       }
     } else {
       if (window.sfx) window.sfx.wrong();
-      if (onQuestEvent) onQuestEvent(page.id, 'wrong');
+      if (onQuestEvent) onQuestEvent(page.id, 'wrong', { blank: bi });
       setWrongIdx(bi);
       setResult(`${word} is not the word for blank ${bi + 1}. Try again.${wrongCount % 2 ? '\u00A0' : ''}`); // the extra space makes a repeated message read out again
       setWrongCount(n => n + 1);
@@ -585,7 +603,9 @@ function useWordQuest({ page, tweaks, onSolved, onQuestEvent }) {
   const currentBlank = quest.blanks[focusIdx];
   const hintLetters = currentBlank.answer.replace(/[^\p{L}]/gu, '').length;
   React.useEffect(() => {
-    if (showHint) setResult(`Hint: the word starts with ${currentBlank.answer[0]} and has ${hintLetters} letters.`);
+    if (!showHint) return;
+    hinted.current.add(focusIdx);
+    setResult(`Hint: the word starts with ${currentBlank.answer[0]} and has ${hintLetters} letters.`);
   }, [showHint, focusIdx]);
   return {
     quest, picks, focusIdx, focusBlank, wrongIdx, solved, wrongCount,
@@ -599,5 +619,6 @@ function useWordQuest({ page, tweaks, onSolved, onQuestEvent }) {
 
 Object.assign(window, {
   shuffle, useProgressStore, useAudioTweaks, applyTheme, useTimeOnTask,
+  getParentPin, setParentPin,
   useColoring, countColored, hasStarted, ScreenReaderStatus, useWordQuest, speakFamousWords, questFullLines, useDialog,
 });

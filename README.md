@@ -33,7 +33,7 @@ History Coloring Books turns famous moments in history into interactive coloring
 | 🔊 **Read-Aloud Narration** | Web Speech API voices, tuned per historical figure (Lincoln, MLK, Cleopatra, and more) |
 | 📜 **Word Quests** | Fill-in-the-blank on famous speeches; tap-choice or drag-and-drop; line-by-line read-aloud |
 | 🏅 **Sticker Rewards** | Animated sticker reveals (waving flags, spinning suns, confetti) after completing each page |
-| 📊 **Teacher Dashboard** | KPIs, Lexile reading-level map, era coverage, per-page progress table, time on task — behind a grown-ups times-table question |
+| 📊 **Teacher Dashboard** | Pages finished, first-try Word Quest answers, coloring time, rough reading-level map, era coverage, per-page table and a one-page printed report — behind a times-table question or an optional PIN |
 | 📱 **Mobile Version** | iPhone-frame preview with bottom dock, slide-up sheets, and touch-first controls |
 | ⌨️ **Accessibility** | Color with the keyboard (Tab to a region, Enter or Space to fill); screen-reader names for regions and buttons; pop-ups take focus and close with Escape; animations finish instantly with the system "reduce motion" setting |
 | 🎛️ **Settings** | Theme, animation style, sound, auto-narrate, voice speed/pitch, age density (K–2 / Grade 3–5). Desktop: in the Grown-ups dashboard. Mobile: the ⚙️ button on the library screen |

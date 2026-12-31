@@ -141,13 +141,16 @@ function MobileApp() {
             onChange={(v) => setTweak('auto_narrate', v)}
           />
         </TweakSection>
-        <TweakSection label="Quick actions">
-          <TweakButton label="Reset all progress" onClick={() => {
-            if (!confirm('Erase all coloring progress?')) return;
-            progress.resetAll();
-            goLibrary();
-          }} />
-        </TweakSection>
+        {/* With a PIN set, resetting is left to the Grown-Ups dashboard */}
+        {!getParentPin() && (
+          <TweakSection label="Quick actions">
+            <TweakButton label="Reset all progress" onClick={() => {
+              if (!confirm('Erase all coloring progress?')) return;
+              progress.resetAll();
+              goLibrary();
+            }} />
+          </TweakSection>
+        )}
       </TweaksPanel>
     </div>
   );
