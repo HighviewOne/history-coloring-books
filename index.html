@@ -4,6 +4,16 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>History Coloring Books</title>
+<script>
+  // A link to one picture (…/?page=liberty-bell, copied from the Grown-Ups dashboard)
+  // skips the version choice. Phones get the phone version, upright or sideways.
+  (function () {
+    var id = /[?&]page=([\w-]+)/.exec(location.search);
+    if (!id) return;
+    var phone = matchMedia('(max-width: 600px), (max-height: 500px) and (orientation: landscape) and (pointer: coarse)').matches;
+    location.replace((phone ? 'History%20Coloring%20Books%20Mobile.html' : 'History%20Coloring%20Books.html') + '?page=' + id[1]);
+  })();
+</script>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#2C2418">
 <link rel="icon" href="icons/icon.svg" type="image/svg+xml">

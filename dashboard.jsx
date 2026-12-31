@@ -422,6 +422,9 @@ function DashboardScreen({ progressMap, pages, tweaks, setTweak, voiceList, onBa
             </div>
           }
         >
+          <div style={{ fontSize: 13, color: 'var(--ink-soft)', lineHeight: 1.5, marginBottom: 10 }}>
+            <b>Copy link</b> gives you a web address that opens straight to that picture, on a phone, tablet or computer. The child's progress stays on the device that opens it, so it won't show up here.
+          </div>
           <div style={{ overflowX: 'auto' }}>
             <table style={{ width: '100%', borderCollapse: 'collapse', minWidth: 720 }}>
               <thead>

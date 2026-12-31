@@ -311,6 +311,41 @@ function ScreenReaderStatus({ children }) {
   );
 }
 
+// ── Links to one assigned page ───────────────────────────────
+// A link like …/history-coloring-books/?page=liberty-bell opens that picture.
+// index.html reads it and sends phones and bigger screens to their own version,
+// with the same ?page= on the end. The link holds only the page id, nothing about a child.
+const assignedLink = (id) => new URL('./?page=' + encodeURIComponent(id), location.href).href;
+
+function useAssignedPage(markOpened) {
+  const [start] = React.useState(() => {
+    const id = new URLSearchParams(location.search).get('page');
+    if (!id) return { id: null, bad: false };
+    const found = PAGES_DATA.some(p => p.id === id);
+    return { id: found ? id : null, bad: !found };
+  });
+  const [badLink, setBadLink] = React.useState(start.bad);
+  React.useEffect(() => { if (start.id) markOpened(start.id); }, []);
+  // Once the child moves on, a reload should not jump back to the assigned page.
+  const clearLink = () => {
+    setBadLink(false);
+    if (location.search) try { history.replaceState(null, '', location.pathname); } catch (e) {}
+  };
+  return { assignedId: start.id, badLink, clearLink };
+}
+
+function BadLinkNotice() {
+  return (
+    <div role="status" style={{
+      position: 'absolute', bottom: 16, left: 0, right: 0, margin: '0 auto', width: 'fit-content', zIndex: 190, pointerEvents: 'none',
+      maxWidth: 'min(92%, 520px)', padding: '10px 16px',
+      background: 'var(--ink)', color: 'var(--paper)',
+      border: '2.5px solid var(--paper)', borderRadius: 12,
+      fontSize: 15, fontWeight: 700, lineHeight: 1.4, textAlign: 'center',
+    }}>That link doesn't match a picture. Pick any one you like!</div>
+  );
+}
+
 // ── Coloring ─────────────────────────────────────────────────
 function useColoring({ page, progress, onProgress, onComplete, defaultBrushWidth = 12, clearPrompt }) {
   const [color, setColor] = React.useState(CRAYONS[0].hex);
@@ -640,6 +675,6 @@ function useWordQuest({ page, tweaks, onSolved, onQuestEvent }) {
 
 Object.assign(window, {
   shuffle, useProgressStore, useAudioTweaks, applyTheme, useTimeOnTask,
-  getParentPin, setParentPin,
+  getParentPin, setParentPin, assignedLink, useAssignedPage, BadLinkNotice,
   useColoring, countColored, hasStarted, ScreenReaderStatus, useWordQuest, speakFamousWords, questFullLines, useDialog,
 });

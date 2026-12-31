@@ -57,7 +57,8 @@ async function networkFirst(event) {
   const cache = await caches.open(CACHE);
   const network = fetch(request).then((response) => {
     stalledUntil = 0;
-    if (response.ok) event.waitUntil(cache.put(request, response.clone()).catch(() => {}));
+    // Saved without the ?page=… of an assigned link, so there is one copy of each file
+    if (response.ok) event.waitUntil(cache.put(request.url.split('?')[0], response.clone()).catch(() => {}));
     return response;
   });
   event.waitUntil(network.catch(() => {}));

@@ -380,6 +380,39 @@ function ReadingLevelMap({ pages, progressMap }) {
 // -----------------------------------------------------------------
 // Per-page row
 // -----------------------------------------------------------------
+// Copies a link that opens this one picture. If the browser won't copy,
+// the link is shown ready to copy by hand.
+function CopyLinkButton({ page }) {
+  const [state, setState] = useStateDB(null); // null | 'copied' | 'manual'
+  const link = assignedLink(page.id);
+  useEffectDB(() => {
+    if (state !== 'copied') return;
+    const t = setTimeout(() => setState(null), 2500);
+    return () => clearTimeout(t);
+  }, [state]);
+  const copy = () => {
+    if (!navigator.clipboard) { setState('manual'); return; }
+    navigator.clipboard.writeText(link).then(() => setState('copied'), () => setState('manual'));
+  };
+  return (
+    <>
+      <button onClick={copy} aria-label={`Copy link to ${page.title}`} style={{
+        padding: '6px 10px', minWidth: 88,
+        background: state === 'copied' ? '#2D6A4F' : 'var(--paper)', color: state === 'copied' ? '#fff' : 'var(--ink)',
+        border: '2px solid var(--ink)', borderRadius: 8,
+        fontFamily: 'var(--font-display)', fontWeight: 700, fontSize: 12,
+      }}>{state === 'copied' ? '✓ Copied' : 'Copy link'}</button>
+      <ScreenReaderStatus>{state === 'copied' ? `Link to ${page.title} copied` : ''}</ScreenReaderStatus>
+      {state === 'manual' && (
+        <input readOnly autoFocus value={link} aria-label={`Link to ${page.title}`} onFocus={e => e.target.select()} style={{
+          order: 1, flexBasis: '100%', width: 220, padding: '6px 8px',
+          background: 'var(--paper)', color: 'var(--ink)', border: '2px solid var(--ink)', borderRadius: 8, fontSize: 12,
+        }} />
+      )}
+    </>
+  );
+}
+
 function PageRow({ page, progress, onOpen, onReset }) {
   const total = page.regions.length;
   const fills = progress?.fills || {};
@@ -455,13 +488,14 @@ function PageRow({ page, progress, onOpen, onReset }) {
         <div style={{ fontSize: 11 }}>{lastOpenedLabel}</div>
       </td>
       <td style={{ padding: '12px 8px', whiteSpace: 'nowrap' }}>
-        <div style={{ display: 'flex', gap: 6 }}>
+        <div style={{ position: 'relative', display: 'flex', flexWrap: 'wrap', gap: 6, width: 232 }}>
           <button onClick={() => onOpen(page.id)} style={{
             padding: '6px 10px',
             background: 'var(--ink)', color: 'var(--paper)',
             border: '2px solid var(--ink)', borderRadius: 8,
             fontFamily: 'var(--font-display)', fontWeight: 700, fontSize: 12,
           }}>Open</button>
+          <CopyLinkButton page={page} />
           <button onClick={() => onReset(page.id)} style={{
             padding: '6px 10px',
             background: 'var(--paper)', color: 'var(--ink-soft)',
